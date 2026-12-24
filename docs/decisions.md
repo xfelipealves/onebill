@@ -60,3 +60,16 @@ secret. It is simpler, but then a bug in the part that reads strangers' PDFs can
 `evals/wrong-reader.ts` breaks a perfect reading on purpose. The first run showed that a wrong invoice number passed
 every check when it was some other code on the page. Now the same text cannot support two fields, and an amount or a
 date cannot be an identifier. That took the misses from 168 to 34. The rest is left to the person, who sees the marker.
+
+## 10. Every approval asks the rules again
+
+The screen sends back a hash of what it showed: the bill and every reason. If anything changed since then, the approval
+is refused and the person looks again. This matters most for a parked bill, because somebody may have typed it into the
+ERP by hand in the meantime. **Rejected:** approving the hash of the bill alone. A note written for one warning would
+then cover another one that nobody saw.
+
+## 11. Code gives a second opinion on the document type
+
+No quote proves that a page is an invoice, so a credit note that the model calls an invoice would pass the evidence
+check. Code looks for the titles of other documents and sends those pages to a person. The list is in English. For
+another language only the model's answer is left, so the list has to grow with the languages.

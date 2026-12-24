@@ -29,8 +29,8 @@
 | `posting` | A poster claimed it. If its lease ends, the outcome counts as unknown | `posted`, `unknown`, `parked`, `refused` |
 | `unknown` | The bill may exist | `posting`, which looks it up first |
 | `posted` | The ERP has the bill | |
-| `parked` | A person has to look: too many tries, or the approval was not accepted | `approved`, with the same operation ID |
-| `refused` | The ERP does not accept this bill | |
+| `parked` | A person has to look: too many tries, or the approval was not accepted | `approved` with the same operation ID, after the rules are asked again, or `refused` if the person closes it |
+| `refused` | The ERP does not accept this bill, or a person closed it | |
 
 The maps are drawn by `docs/architecture/draw.py` and `draw_flows.py`. To rebuild them, run `docs/architecture/render.sh`
 with `CHROME` set to a Chrome binary.
