@@ -5,8 +5,7 @@ import type { Extractor } from "./extractor.ts";
 import { listPrice } from "./prices.ts";
 import { EFFORT, PROMPT_VERSION, SYSTEM, userMessage } from "./prompt.ts";
 
-export function apiExtractor(model: string): Extractor {
-  const client = new Anthropic({ timeout: 120_000 });
+export function apiExtractor(model: string, client = new Anthropic({ timeout: 120_000 })): Extractor {
   // If a safety classifier declines a request, the API tries another model inside the same call. Haiku has no such fallback.
   const fallback = model.includes("haiku") ? {} : { betas: ["server-side-fallback-2026-07-01" as const], fallbacks: "default" as const };
   return async (segments) => {
