@@ -6,6 +6,8 @@ import { connect, type Sql } from "../db.ts";
 import { number, required } from "../env.ts";
 import { type Fault, Faults } from "./faults.ts";
 
+const MOST_BILLS = 500;
+
 /**
  * A stand-in for an accounting system. It does two useful things and no more: it keeps the caller's
  * reference unique, and it can look a bill up by that reference. It does not stop two bills with the
@@ -59,14 +61,18 @@ export function buildErp(sql: Sql, options: { apiKey: string; faults?: boolean }
     return reply.code(status).send(status === 409 ? { error: "this reference belongs to a different bill" } : { bill });
   });
 
-  app.get<{ Querystring: { external_ref?: string; supplier_id?: string } }>("/bills", async (request) => {
-    const { external_ref = null, supplier_id = null } = request.query;
+  /** Invoice numbers match whatever their spaces, dashes and case. */
+  app.get<{ Querystring: { external_ref?: string; supplier_id?: string; invoice_number?: string; total_cents?: string } }>("/bills", async (request, reply) => {
+    const { external_ref = null, supplier_id = null, invoice_number = null, total_cents = null } = request.query;
     const bills = await sql<Bill[]>`
       select ${columns} from bills
       where (${external_ref}::text is null or external_ref = ${external_ref})
         and (${supplier_id}::text is null or supplier_id = ${supplier_id})
-      order by id desc limit 500`;
-    return { bills };
+        and (${invoice_number}::text is null or regexp_replace(upper(invoice_number), '[^A-Z0-9]', '', 'g') = regexp_replace(upper(${invoice_number}), '[^A-Z0-9]', '', 'g'))
+        and (${total_cents}::bigint is null or total_cents = ${total_cents}::bigint)
+      order by id desc limit ${MOST_BILLS + 1}`;
+    // Part of a list looks the same as a whole one, and a duplicate could be in the missing part.
+    return bills.length > MOST_BILLS ? reply.code(422).send({ error: "too many bills match" }) : { bills };
   });
 
   if (options.faults) {

@@ -3,7 +3,7 @@ import type { Bill, BillArgs } from "../domain/bill.ts";
 import { FindBillResult, PostBillResult } from "./schema.ts";
 
 export interface Erp {
-  findBills(query: { operation_id: string } | { supplier_id: string }): Promise<Bill[]>;
+  findBills(query: { operation_id: string } | { supplier_id: string; invoice_number: string } | { supplier_id: string; total_cents: number }): Promise<Bill[]>;
   postBill(operationId: string, bill: BillArgs, grant: string): Promise<PostBillResult>;
 }
 

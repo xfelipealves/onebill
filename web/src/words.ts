@@ -3,7 +3,7 @@ import type { InvoiceRow } from "./api.ts";
 export type Tone = "good" | "wait" | "bad" | "busy" | "done";
 
 export function statusOf(row: Pick<InvoiceRow, "status" | "rejected_by" | "state" | "decision">): { text: string; tone: Tone } {
-  if (row.rejected_by) return { text: "Rejected", tone: "bad" };
+  if (row.rejected_by) return { text: row.state ? "Closed" : "Rejected", tone: "bad" };
   switch (row.state) {
     case "approved":
     case "posting":
@@ -52,12 +52,14 @@ export const REASON_TITLE: Record<string, string> = {
   BANK_ACCOUNT_CHANGED: "Bank account changed",
   CURRENCY_MISMATCH: "Wrong currency",
   DATE_READS_DIFFERENTLY: "Date can mean another day",
+  DUE_BEFORE_INVOICE: "Due before it was issued",
   PO_NOT_FOUND: "No such purchase order",
   PO_WRONG_SUPPLIER: "Order of another supplier",
   PO_EXCEEDED: "Above the purchase order",
   POSSIBLE_DUPLICATE: "Looks like a posted bill",
   DATE_IN_FUTURE: "Dated in the future",
-  INSTRUCTIONS_IN_DOCUMENT: "Hidden orders in the document",
+  INSTRUCTIONS_IN_DOCUMENT: "Text that gives orders",
+  TITLE_OF_ANOTHER_DOCUMENT: "Looks like another document",
 };
 
 export const money = (cents: number, currency: string): string => new Intl.NumberFormat("en-US", { style: "currency", currency, currencyDisplay: "code" }).format(cents / 100).replace(/\u00a0/g, " ");

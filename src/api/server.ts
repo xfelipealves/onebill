@@ -14,7 +14,7 @@ import type { Extractor, ReaderInfo } from "../extract/extractor.ts";
 import { type Erp, erpClient } from "../mcp/client.ts";
 
 const Id = z.uuid();
-const Approve = z.strictObject({ args_hash: z.string(), approver: z.string().trim().min(1).max(80), note: z.string().max(500).optional(), crash_demo: z.boolean().optional() });
+const Approve = z.strictObject({ seen: z.string(), approver: z.string().trim().min(1).max(80), note: z.string().max(500).optional(), crash_demo: z.boolean().optional() });
 const Reject = z.strictObject({ approver: z.string().trim().min(1).max(80), note: z.string().trim().min(1).max(500) });
 const LOCAL = new Set(["127.0.0.1", "localhost"]);
 
@@ -90,7 +90,9 @@ export function buildApi({ sql, desk, erp, demo = false, webRoot }: { sql: Sql; 
     const fields = extraction ? checkEvidence(extraction, segments ?? []) : [];
     const [operation = null] = await sql<NonNullable<InvoiceDetail["operation"]>[]>`select id, state, attempt, approver, note, bill_id, last_error from operations where invoice_id = ${id}`;
     const events = await sql<InvoiceDetail["events"]>`select id, kind, actor, detail, at from events where invoice_id = ${id} order by id`;
-    const erp_bills = operation ? await erp.findBills({ operation_id: operation.id }).catch(() => null) : [];
+    // By invoice number and not by operation, so a bill that somebody typed in by hand shows up too.
+    const bill = invoice.decision?.bill;
+    const erp_bills = operation && bill ? await erp.findBills({ supplier_id: bill.supplier_id, invoice_number: bill.invoice_number }).catch(() => null) : [];
     const detail: InvoiceDetail = { ...rest, fields, instructions: (segments ?? []).filter((s) => extraction?.instruction_segments.includes(s.id)), operation, events: [...events], erp_bills };
     return detail;
   });

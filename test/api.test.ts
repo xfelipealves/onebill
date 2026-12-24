@@ -30,10 +30,10 @@ it("takes a PDF once, shows where each value is, and approves what was on the sc
   const invoice = await detail(id);
   expect(invoice.fields.find((f) => f.field === "total")).toMatchObject({ value: "281.56", problem: null, segment: { page: 1 } });
   const approve = (body: object) => app.inject({ method: "POST", url: `/api/invoices/${id}/approve`, payload: body });
-  expect((await approve({ args_hash: "x", approver: "Dana" })).statusCode).toBe(409);
-  expect((await approve({ args_hash: invoice.decision!.args_hash, approver: "  " })).statusCode).toBe(400);
+  expect((await approve({ seen: "x", approver: "Dana" })).statusCode).toBe(409);
+  expect((await approve({ seen: invoice.decision!.seen, approver: "  " })).statusCode).toBe(400);
   // Asking for a crash does nothing outside the demo.
-  expect((await approve({ args_hash: invoice.decision!.args_hash, approver: "Dana", crash_demo: true })).statusCode).toBe(200);
+  expect((await approve({ seen: invoice.decision!.seen, approver: "Dana", crash_demo: true })).statusCode).toBe(200);
   const [operation] = await s.sql`select crash_demo from operations where invoice_id = ${id}`;
   expect(operation).toEqual({ crash_demo: false });
   expect((await detail(id)).operation).toMatchObject({ state: "approved", approver: "Dana" });

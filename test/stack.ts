@@ -1,8 +1,7 @@
 import { readFileSync } from "node:fs";
 import type { AddressInfo } from "node:net";
-import { openDesk } from "../src/agent/desk.ts";
+import { openDesk, type StoredDecision } from "../src/agent/desk.ts";
 import { connect, prepareDatabase } from "../src/db.ts";
-import type { Bill } from "../src/domain/bill.ts";
 import { loadPrivateKey, loadPublicKey, newKeyPair } from "../src/domain/grant.ts";
 import type { Fault } from "../src/erp/faults.ts";
 import { buildErp } from "../src/erp/server.ts";
@@ -43,7 +42,7 @@ export async function startStack(name: string, options: { grantTtlMs?: number; m
     const desk = deskFor(label);
     const { id: invoiceId } = await desk.receive(label.file, copy ? Buffer.concat([pdfOf(label), Buffer.from("\n% copy\n")]) : pdfOf(label));
     await desk.read(invoiceId);
-    const [row] = await sql<{ decision: { decision: string; args_hash: string | null; bill: Bill | null }; status: string; error: string | null }[]>`select decision, status, error from invoices where id = ${invoiceId}`;
+    const [row] = await sql<{ decision: StoredDecision; status: string; error: string | null }[]>`select decision, status, error from invoices where id = ${invoiceId}`;
     return { desk, invoiceId, ...row! };
   }
   const arm = (fault: Fault) => erpApp.inject({ method: "POST", url: "/_fault", headers: { "x-api-key": "erp-key" }, payload: fault });
@@ -53,6 +52,7 @@ export async function startStack(name: string, options: { grantTtlMs?: number; m
     release: (invoice_number: string, save: boolean) => erpApp.inject({ method: "POST", url: "/_fault/release", headers: { "x-api-key": "erp-key" }, payload: { invoice_number, save } }),
     billsFor: async (invoiceNumber: string): Promise<number> => (await erpSql`select 1 from bills where invoice_number = ${invoiceNumber}`).length,
     operation: async (invoiceId: string) => (await sql<{ id: string; state: string; attempt: number; bill_id: string | null; last_error: string | null; grant_token: string }[]>`select * from operations where invoice_id = ${invoiceId}`)[0]!,
+    decision: async (invoiceId: string) => (await sql<{ decision: StoredDecision }[]>`select decision from invoices where id = ${invoiceId}`)[0]!.decision,
     events: async (invoiceId: string) => (await sql<{ kind: string }[]>`select kind from events where invoice_id = ${invoiceId} order by id`).map((e) => e.kind),
     async stop() {
       mcp.closeAllConnections();

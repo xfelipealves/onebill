@@ -28,15 +28,21 @@ type Ending =
   | { state: "refused" | "parked" | "unknown"; detail: string };
 
 /** Takes one due operation. The claim is saved before anything is sent, so a crash always leaves a trace. */
-async function claim(sql: Sql, options: PosterOptions): Promise<Claim | undefined> {
+async function claim(sql: Sql, options: PosterOptions): Promise<Claim | "parked" | undefined> {
   return sql.begin(async (tx) => {
-    const [due] = await tx<{ id: string; state: string; attempt: number }[]>`
-      select id, state, attempt from operations
+    const [due] = await tx<{ id: string; invoice_id: string; state: string; attempt: number; tries_left: number }[]>`
+      select id, invoice_id, state, attempt, tries_left from operations
       where (state in ('approved', 'unknown') and next_attempt_at <= now())
          or (state = 'posting' and lease_until < now())
       order by created_at limit 1
       for update skip locked`;
     if (!due) return undefined;
+    if (due.tries_left <= 0) {
+      const detail = "The poster stopped during the last try. The bill may exist.";
+      await tx`update operations set state = 'parked', last_error = ${detail}, lease_until = null where id = ${due.id}`;
+      await event(tx, due, "parked", options.name, detail);
+      return "parked";
+    }
     const [claimed] = await tx<Claim[]>`
       update operations
       set state = 'posting', attempt = attempt + 1, tries_left = tries_left - 1, lease_until = now() + ${options.leaseMs} * interval '1 millisecond'
@@ -49,7 +55,7 @@ async function claim(sql: Sql, options: PosterOptions): Promise<Claim | undefine
   });
 }
 
-const event = (sql: Pick<Sql, "unsafe">, op: Claim, kind: string, actor: string, detail: string) =>
+const event = (sql: Pick<Sql, "unsafe">, op: Pick<Claim, "invoice_id">, kind: string, actor: string, detail: string) =>
   sql.unsafe("insert into events (invoice_id, kind, actor, detail) values ($1, $2, $3, $4)", [op.invoice_id, kind, actor, detail]);
 
 /** Decides how one attempt ends. Any error it throws means the outcome is not known. */
@@ -72,6 +78,7 @@ async function attempt(op: Claim, erp: Erp, log: (kind: string, detail: string) 
 export async function postNext(sql: Sql, erp: Erp, options: PosterOptions): Promise<boolean> {
   const op = await claim(sql, options);
   if (!op) return false;
+  if (op === "parked") return true;
   let ending: Ending;
   try {
     ending = await attempt(op, erp, (kind, detail) => event(sql, op, kind, options.name, detail));

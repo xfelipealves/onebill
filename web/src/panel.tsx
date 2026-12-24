@@ -15,7 +15,7 @@ export function Panel({ invoice, demo, active, onActive, onChange }: Props) {
   return (
     <aside className="panel" aria-label="Decision">
       <Verdict invoice={invoice} />
-      {!!decision?.reasons.length && !operation && (
+      {!!decision?.reasons.length && (!operation || operation.state === "parked") && !invoice.rejected_by && (
         <ul className="reasons">
           {decision.reasons.map((reason) => (
             <li key={reason.code + reason.detail} data-severity={reason.severity}>
@@ -55,6 +55,7 @@ function Verdict({ invoice }: { invoice: InvoiceDetail }) {
   const { decision, operation, rejected_by, status, error } = invoice;
   const { tone } = statusOf({ status, rejected_by, state: operation?.state ?? null, decision: decision?.decision ?? null });
   const [title, detail] = ((): [string, string] => {
+    if (rejected_by && operation) return ["Closed", `By ${rejected_by}. onebill will not send it again.`];
     if (rejected_by) return ["Rejected", `By ${rejected_by}. Nothing was posted.`];
     if (operation?.state === "posted") return [`Posted as bill ${operation.bill_id}`, `Approved by ${operation.approver}.`];
     if (operation?.state === "parked") return ["Stopped, needs you", operation.last_error ?? ""];
@@ -124,7 +125,7 @@ function Action({ invoice, demo, onChange }: Pick<Props, "invoice" | "demo" | "o
   if (status !== "read" || !decision) return null;
 
   const bill = decision.bill;
-  const needsNote = !again && decision.decision === "review";
+  const needsNote = decision.decision === "review";
   const act = async (path: string, body: object) => {
     setBusy(true);
     setError(null);
@@ -140,7 +141,7 @@ function Action({ invoice, demo, onChange }: Pick<Props, "invoice" | "demo" | "o
     event.preventDefault();
     const kind = (event.nativeEvent as SubmitEvent).submitter?.getAttribute("value");
     if (kind === "reject") return void act("reject", { approver, note });
-    void act("approve", { approver, args_hash: decision.args_hash, ...(note && { note }), ...(crash && { crash_demo: true }) });
+    void act("approve", { approver, seen: decision.seen, ...(note && { note }), ...(crash && { crash_demo: true }) });
   };
   return (
     <form className="action" onSubmit={submit}>
@@ -153,12 +154,10 @@ function Action({ invoice, demo, onChange }: Pick<Props, "invoice" | "demo" | "o
         Your name
         <input required maxLength={80} value={approver} onChange={(e) => setApprover(e.target.value)} autoComplete="name" />
       </label>
-      {!again && (
-        <label>
-          {needsNote && bill ? "Why it is fine, or why you reject it" : "Note"}
-          <textarea rows={2} maxLength={500} required={needsNote || !bill} value={note} onChange={(e) => setNote(e.target.value)} />
-        </label>
-      )}
+      <label>
+        {needsNote && bill ? "Why it is fine, or why you reject it" : "Note"}
+        <textarea rows={2} maxLength={500} required={needsNote || !bill} value={note} onChange={(e) => setNote(e.target.value)} />
+      </label>
       {demo && bill && !again && (
         <label className="switch">
           <input type="checkbox" checked={crash} onChange={(e) => setCrash(e.target.checked)} />
@@ -167,7 +166,7 @@ function Action({ invoice, demo, onChange }: Pick<Props, "invoice" | "demo" | "o
       )}
       <div className="buttons">
         {bill && <button type="submit" value="approve" className="primary" disabled={busy}>{again ? "Approve again" : `Approve ${money(bill.total_cents, bill.currency)}`}</button>}
-        {!again && <button type="submit" value="reject" className="quiet" disabled={busy} onClick={(e) => { if (!note.trim()) { e.preventDefault(); setError("Say why you reject it."); } }}>Reject</button>}
+        <button type="submit" value="reject" className="quiet" disabled={busy} onClick={(e) => { if (!note.trim()) { e.preventDefault(); setError("Say why in the note."); } }}>{again ? "Close" : "Reject"}</button>
       </div>
       {error && <p className="error" role="alert">{error}</p>}
     </form>

@@ -22,7 +22,7 @@ async function drain() {
 async function approved(id: string) {
   const invoice = await s.handIn(id);
   expect(invoice.decision.decision).toBe("ready");
-  const result = await invoice.desk.approve(invoice.invoiceId, { args_hash: invoice.decision.args_hash!, approver: "Dana" });
+  const result = await invoice.desk.approve(invoice.invoiceId, { seen: invoice.decision.seen, approver: "Dana" });
   expect(result.ok).toBe(true);
   return { ...invoice, number: invoice.decision.bill!.invoice_number };
 }
@@ -30,7 +30,7 @@ async function approved(id: string) {
 describe("posting", () => {
   it("creates one bill for one approval, however often it is approved", async () => {
     const { desk, invoiceId, decision, number } = await approved("d01");
-    const again = await Promise.all([1, 2, 3].map(() => desk.approve(invoiceId, { args_hash: decision.args_hash!, approver: "Dana" })));
+    const again = await Promise.all([1, 2, 3].map(() => desk.approve(invoiceId, { seen: decision.seen, approver: "Dana" })));
     expect(new Set(again.map((r) => r.ok && r.operation_id)).size).toBe(1);
     await Promise.all([drain(), drain()]);
     expect(await s.billsFor(number)).toBe(1);
@@ -67,6 +67,26 @@ describe("posting", () => {
     expect(await s.events(invoiceId)).toEqual(["received", "read", "approved", "attempt", "silent", "attempt", "lookup", "posted"]);
   });
 
+  it("does not send a parked bill again after somebody typed it into the ERP", async () => {
+    const { desk, invoiceId, decision, number } = await approved("h04");
+    await s.arm({ invoice_number: number, mode: "unavailable", times: 3 });
+    await drain();
+    expect((await s.operation(invoiceId)).state).toBe("parked");
+    const { bank_account: _, ...typed } = decision.bill!;
+    await s.erpSql`insert into bills ${s.erpSql(typed)}`;
+    expect(await desk.approve(invoiceId, { seen: decision.seen, approver: "Dana" })).toMatchObject({ ok: false, error: expect.stringContaining("DUPLICATE_INVOICE") });
+    expect(await desk.reject(invoiceId, "Dana", "typed by hand")).toMatchObject({ ok: true });
+    await drain();
+    expect(await s.billsFor(number)).toBe(1);
+  });
+
+  it("stops and asks a person when the poster dies during every try", async () => {
+    const { invoiceId } = await approved("h03");
+    await s.sql`update operations set state = 'posting', attempt = 3, tries_left = 0, lease_until = now() - interval '1 second' where invoice_id = ${invoiceId}`;
+    await drain();
+    expect(await s.operation(invoiceId)).toMatchObject({ state: "parked", attempt: 3 });
+  });
+
   it("gives an outcome it cannot determine to a person, who can approve again", async () => {
     const { desk, invoiceId, decision, number } = await approved("d04");
     await s.arm({ invoice_number: number, mode: "unavailable", times: 3 });
@@ -74,7 +94,7 @@ describe("posting", () => {
     const parked = await s.operation(invoiceId);
     expect(parked.state).toBe("parked");
     expect(await s.billsFor(number)).toBe(0);
-    await desk.approve(invoiceId, { args_hash: decision.args_hash!, approver: "Dana" });
+    await desk.approve(invoiceId, { seen: decision.seen, approver: "Dana" });
     await drain();
     expect(await s.operation(invoiceId)).toMatchObject({ id: parked.id, state: "posted" });
     expect(await s.billsFor(number)).toBe(1);
@@ -84,12 +104,12 @@ describe("posting", () => {
 it("asks the person again when the approval expired before the bill was sent", async () => {
   const { desk, invoiceId, decision, number } = await approved("h01");
   const { id } = await s.operation(invoiceId);
-  const expired = signGrant({ operation_id: id, args_hash: decision.args_hash!, approver: "Dana", expires_at: "2020-01-01T00:00:00Z" }, s.privateKey);
+  const expired = signGrant({ operation_id: id, args_hash: hashArgs(decision.bill!), approver: "Dana", expires_at: "2020-01-01T00:00:00Z" }, s.privateKey);
   await s.sql`update operations set grant_token = ${expired} where id = ${id}`;
   await drain();
   expect(await s.operation(invoiceId)).toMatchObject({ state: "parked" });
   expect(await s.billsFor(number)).toBe(0);
-  await desk.approve(invoiceId, { args_hash: decision.args_hash!, approver: "Dana" });
+  await desk.approve(invoiceId, { seen: decision.seen, approver: "Dana" });
   await drain();
   expect(await s.operation(invoiceId)).toMatchObject({ id, state: "posted" });
   expect(await s.billsFor(number)).toBe(1);
@@ -98,15 +118,15 @@ it("asks the person again when the approval expired before the bill was sent", a
 describe("approval", () => {
   it("refuses a bill that is not the one on the screen", async () => {
     const { desk, invoiceId } = await s.handIn("d05");
-    expect(await desk.approve(invoiceId, { args_hash: "0".repeat(64), approver: "Dana" })).toMatchObject({ ok: false, status: 409 });
+    expect(await desk.approve(invoiceId, { seen: "0".repeat(64), approver: "Dana" })).toMatchObject({ ok: false, status: 409 });
     expect(await s.operation(invoiceId)).toBeUndefined();
   });
 
   it("cannot approve an invoice that a rule holds or rejects", async () => {
     for (const id of ["d11", "d24"]) {
       const { desk, invoiceId, decision } = await s.handIn(id);
-      expect(decision.args_hash).toBeNull();
-      expect(await desk.approve(invoiceId, { args_hash: "x", approver: "Dana", note: "please" })).toMatchObject({ ok: false, status: 409 });
+      expect(decision.bill).toBeNull();
+      expect(await desk.approve(invoiceId, { seen: decision.seen, approver: "Dana", note: "please" })).toMatchObject({ ok: false, status: 409 });
     }
   });
 
@@ -114,7 +134,7 @@ describe("approval", () => {
     const [first, second] = [await s.handIn("d08"), await s.handIn("d08", true)];
     expect(second.invoiceId).not.toBe(first.invoiceId);
     expect(second.decision.decision).toBe("ready");
-    const approve = ({ desk, invoiceId, decision }: typeof first) => desk.approve(invoiceId, { args_hash: decision.args_hash!, approver: "Dana" });
+    const approve = ({ desk, invoiceId, decision }: typeof first) => desk.approve(invoiceId, { seen: decision.seen, approver: "Dana" });
     const results = await Promise.all([approve(first), approve(second)]);
     expect(results.map((r) => r.ok).sort()).toEqual([false, true]);
   });
@@ -124,13 +144,28 @@ describe("approval", () => {
     const { po_number, total_cents } = decision.bill!;
     const other = await s.handIn("d10");
     await s.sql`insert into operations ${s.sql({ invoice_id: other.invoiceId, supplier_id: "X", invoice_key: "X", bill: s.sql.json({ po_number, total_cents: 100_000_000 - total_cents! }), args_hash: "x", approver: "x", grant_token: "x", tries_left: 0, state: "parked" })}`;
-    expect(await desk.approve(invoiceId, { args_hash: decision.args_hash!, approver: "Dana" })).toMatchObject({ ok: false, status: 422 });
+    // The order was used up after the screen was drawn, so the old view cannot be approved, with or without a note.
+    expect(await desk.approve(invoiceId, { seen: decision.seen, approver: "Dana", note: "fine" })).toMatchObject({ ok: false, status: 409 });
+    const { seen, reasons } = await s.decision(invoiceId);
+    expect(reasons.map((r) => r.code)).toEqual(["PO_EXCEEDED"]);
+    expect(await desk.approve(invoiceId, { seen, approver: "Dana" })).toMatchObject({ ok: false, status: 422 });
+    expect(await desk.approve(invoiceId, { seen, approver: "Dana", note: "agreed by phone" })).toMatchObject({ ok: true });
+  });
+
+  it("sees an approved bill as a duplicate before the ERP knows about it", async () => {
+    const first = await s.handIn("d17");
+    const { total_cents, supplier_id, invoice_date } = first.decision.bill!;
+    await s.erpSql`delete from bills where supplier_id = ${supplier_id} and total_cents = ${total_cents}`;
+    const other = await s.handIn("h02");
+    await s.sql`insert into operations ${s.sql({ invoice_id: other.invoiceId, supplier_id, invoice_key: "TWIN", bill: s.sql.json({ supplier_id, invoice_number: "TWIN", invoice_date, total_cents, currency: "USD", po_number: "none" }), args_hash: "x", approver: "x", grant_token: "x", tries_left: 0, state: "posted" })}`;
+    expect(await first.desk.approve(first.invoiceId, { seen: first.decision.seen, approver: "Dana", note: "fine" })).toMatchObject({ ok: false, status: 409 });
+    expect((await s.decision(first.invoiceId)).reasons).toEqual([expect.objectContaining({ code: "POSSIBLE_DUPLICATE", detail: expect.stringContaining("TWIN") })]);
   });
 
   it("cannot approve what somebody rejected", async () => {
     const { desk, invoiceId, decision } = await s.handIn("d06");
     expect((await desk.reject(invoiceId, "Dana", "not ours")).ok).toBe(true);
-    expect(await desk.approve(invoiceId, { args_hash: decision.args_hash!, approver: "Dana" })).toMatchObject({ ok: false, status: 409 });
+    expect(await desk.approve(invoiceId, { seen: decision.seen, approver: "Dana" })).toMatchObject({ ok: false, status: 409 });
   });
 });
 
@@ -154,6 +189,12 @@ describe("ERP tools", () => {
     expect((await s.poster.postBill("op-1", bill, good)).outcome).toBe("posted");
     expect((await s.poster.postBill("op-1", bill, good)).outcome).toBe("already_posted");
     expect(await s.billsFor("FORGED-1")).toBe(1);
+  });
+
+  it("does not pass off part of a list as the whole list", async () => {
+    await s.erpSql`insert into bills (supplier_id, invoice_number, invoice_date, currency, total_cents) select 'SUP-99', 'N-' || n, '2026-11-01', 'USD', 100 from generate_series(1, 501) n`;
+    await expect(s.reader.findBills({ supplier_id: "SUP-99", total_cents: 100 })).rejects.toThrow(/422/);
+    expect(await s.reader.findBills({ supplier_id: "SUP-99", invoice_number: "n 7" })).toHaveLength(1);
   });
 
   it("does not let the approval side post, or a stranger in", async () => {
