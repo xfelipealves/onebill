@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post, crash, recover</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { padding: 32px; background: #e9ebf2; color: #171b2e; font-family: 'Mona Sans Variable', system-ui, sans-serif; }
+    h1 { max-width: 960px; margin: 0 auto 16px; font-size: 28px; font-weight: 750; font-stretch: 112%; letter-spacing: -0.02em; }
+    .diagram-container { max-width: 960px; margin: 0 auto; overflow-x: auto; }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <h1>Post, crash, recover</h1>
+  <div class="diagram-container">
+    <svg viewBox="0 0 960 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="recover-title recover-desc" font-family="'Mona Sans Variable', system-ui, sans-serif">
+      <title id="recover-title">Post, crash, recover</title>
+      <desc id="recover-desc">The ERP saves the bill and the poster is killed before it records the answer. The next poster asks for the operation ID, finds the bill and sends nothing.</desc>
+      <defs>
+        <marker id="arrow" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0, 9 4, 0 8" fill="#535a75"/></marker>
+        <marker id="arrow-accent" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0, 11 5, 0 10" fill="#2438a6"/></marker>
+      </defs>
+      <rect width="100%" height="100%" fill="#e9ebf2"/>
+      <line x1="96" y1="80" x2="96" y2="616" stroke="#71788f" stroke-dasharray="3 4"/>
+      <line x1="288" y1="80" x2="288" y2="288" stroke="#71788f" stroke-dasharray="3 4"/>
+      <line x1="480" y1="80" x2="480" y2="616" stroke="#71788f" stroke-dasharray="3 4"/>
+      <line x1="672" y1="80" x2="672" y2="616" stroke="#71788f" stroke-dasharray="3 4"/>
+      <line x1="864" y1="80" x2="864" y2="616" stroke="#71788f" stroke-dasharray="3 4"/>
+      <rect x="284" y="112" width="8" height="176" fill="#ffffff" stroke="#535a75"/>
+      <rect x="668" y="152" width="8" height="136" fill="#ffffff" stroke="#535a75"/>
+      <rect x="860" y="192" width="8" height="12" fill="#ffffff" stroke="#535a75"/>
+      <rect x="860" y="236" width="8" height="12" fill="#ffffff" stroke="#535a75"/>
+      <rect x="476" y="376" width="8" height="216" fill="#ffffff" stroke="#535a75"/>
+      <rect x="668" y="416" width="8" height="120" fill="#ffffff" stroke="#535a75"/>
+      <rect x="860" y="456" width="8" height="40" fill="#ffffff" stroke="#535a75"/>
+      <path d="M284,112 H101" fill="none" stroke="#535a75" stroke-width="1.4" marker-end="url(#arrow)"/>
+      <text x="192" y="104" font-size="14" font-weight="450" fill="#171b2e" text-anchor="middle">claim</text>
+      <path d="M292,152 H667" fill="none" stroke="#535a75" stroke-width="1.4" marker-end="url(#arrow)"/>
+      <text x="384" y="144" font-size="14" font-weight="450" fill="#171b2e" text-anchor="middle">post_bill, approval</text>
+      <path d="M676,192 H859" fill="none" stroke="#535a75" stroke-width="1.4" marker-end="url(#arrow)"/>
+      <text x="768" y="184" font-size="14" font-weight="450" fill="#171b2e" text-anchor="middle">save, operation ID</text>
+      <path d="M860,248 H677" fill="none" stroke="#535a75" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+      <text x="768" y="240" font-size="14" font-weight="450" fill="#171b2e" text-anchor="middle">saved</text>
+      <path d="M668,288 H302" fill="none" stroke="#535a75" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+      <text x="576" y="280" font-size="14" font-weight="450" fill="#171b2e" text-anchor="middle">the answer</text>
+      <path d="M281,281 L295,295 M295,281 L281,295" stroke="#a30f3c" stroke-width="3" stroke-linecap="round"/>
+      <text x="272" y="293" font-size="14" font-weight="650" fill="#a30f3c" text-anchor="end">killed</text>
+      <line x1="16" y1="328" x2="944" y2="328" stroke="#71788f" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/>
+      <text x="112" y="320" font-size="13" font-weight="450" fill="#535a75" text-anchor="start">no word from it: the claim runs out</text>
+      <path d="M476,376 H101" fill="none" stroke="#535a75" stroke-width="1.4" marker-end="url(#arrow)"/>
+      <text x="288" y="368" font-size="14" font-weight="450" fill="#171b2e" text-anchor="middle">claim</text>
+      <path d="M484,416 H667" fill="none" stroke="#535a75" stroke-width="1.4" marker-end="url(#arrow)"/>
+      <text x="576" y="408" font-size="14" font-weight="450" fill="#171b2e" text-anchor="middle">find_bill by ID</text>
+      <path d="M676,456 H859" fill="none" stroke="#535a75" stroke-width="1.4" marker-end="url(#arrow)"/>
+      <text x="768" y="448" font-size="14" font-weight="450" fill="#171b2e" text-anchor="middle">look for that ID</text>
+      <path d="M860,496 H677" fill="none" stroke="#535a75" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+      <text x="768" y="488" font-size="14" font-weight="450" fill="#171b2e" text-anchor="middle">1 bill</text>
+      <path d="M668,536 H485" fill="none" stroke="#535a75" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+      <text x="576" y="528" font-size="14" font-weight="450" fill="#171b2e" text-anchor="middle">it is there</text>
+      <path d="M476,592 H101" fill="none" stroke="#2438a6" stroke-width="2" marker-end="url(#arrow-accent)"/>
+      <text x="288" y="584" font-size="14" font-weight="650" fill="#2438a6" text-anchor="middle">posted, nothing sent again</text>
+      <rect x="16" y="24" width="160" height="56" rx="2" fill="#dde0eb" stroke="#71788f"/>
+      <text x="96" y="48" font-size="16" font-weight="650" fill="#171b2e" text-anchor="middle">Postgres</text>
+      <text x="96" y="67" font-size="12" font-weight="450" fill="#535a75" text-anchor="middle">operations</text>
+      <rect x="208" y="24" width="160" height="56" rx="2" fill="#ffffff" stroke="#171b2e"/>
+      <text x="288" y="48" font-size="16" font-weight="650" fill="#171b2e" text-anchor="middle">Poster</text>
+      <text x="288" y="67" font-size="12" font-weight="450" fill="#535a75" text-anchor="middle">attempt 1</text>
+      <rect x="400" y="24" width="160" height="56" rx="2" fill="#ffffff" stroke="#171b2e"/>
+      <text x="480" y="48" font-size="16" font-weight="650" fill="#171b2e" text-anchor="middle">Next poster</text>
+      <text x="480" y="67" font-size="12" font-weight="450" fill="#535a75" text-anchor="middle">attempt 2</text>
+      <rect x="592" y="24" width="160" height="56" rx="2" fill="#ffffff" stroke="#171b2e"/>
+      <text x="672" y="48" font-size="16" font-weight="650" fill="#171b2e" text-anchor="middle">MCP server</text>
+      <text x="672" y="67" font-size="12" font-weight="450" fill="#535a75" text-anchor="middle">checks the approval</text>
+      <rect x="784" y="24" width="160" height="56" rx="2" fill="#e9ebf2" stroke="#71788f" stroke-dasharray="4 3"/>
+      <text x="864" y="48" font-size="16" font-weight="650" fill="#171b2e" text-anchor="middle">ERP (mock)</text>
+      <text x="864" y="67" font-size="12" font-weight="450" fill="#535a75" text-anchor="middle">one bill per ID</text>
+      <rect x="832" y="204" width="64" height="32" rx="2" fill="#2438a6"/>
+      <text x="864" y="224.5" font-size="13" font-weight="650" fill="#ffffff" text-anchor="middle">1 bill</text>
+    </svg>
+  </div>
+</body>
+</html>

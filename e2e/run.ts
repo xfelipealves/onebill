@@ -27,7 +27,7 @@ async function startApp(): Promise<ChildProcess> {
 
 const pause = (page: Page, ms: number) => (record ? page.waitForTimeout(ms) : Promise.resolve());
 const labels = JSON.parse(readFileSync(`${root}data/labels.json`, "utf8")) as { id: string; fields: { invoice_number: { value: string } } }[];
-const open = (page: Page, id: string) => page.getByRole("navigation").getByRole("button").filter({ hasText: labels.find((l) => l.id === id)!.fields.invoice_number.value }).click();
+const open = (page: Page, id: string) => page.getByRole("navigation").getByRole("link").filter({ hasText: labels.find((l) => l.id === id)!.fields.invoice_number.value }).click();
 const verdict = (page: Page) => page.locator(".verdict h2");
 
 const browser = await chromium.launch().catch(() => {
@@ -50,9 +50,10 @@ try {
   await pause(page, 1200);
   for (const field of ["Invoice number", "Total", "Pay to account"]) {
     await page.locator(`.mark[title="${field}"]`).hover();
-    await page.locator("tr[data-active]", { hasText: field }).waitFor();
-    if (record && field === "Total") await page.screenshot({ path: `${media}ready.png` });
+    await page.locator(".fields button[data-active]", { hasText: field }).waitFor();
+    await page.locator('.thread[data-shown="true"]').waitFor();
     await pause(page, 900);
+    if (record && field === "Total") await page.screenshot({ path: `${media}ready.png` });
   }
   await page.getByLabel("Your name").pressSequentially("Dana Reyes", { delay: record ? 60 : 0 });
   await page.getByLabel(/Kill the poster/).check();
@@ -63,12 +64,14 @@ try {
   assert.match(log, /Attempt 1 never reported back/);
   assert.match(log, /Found bill \d+ from an earlier attempt\. Nothing was sent again/);
   assert.equal(await page.locator(".count b").innerText(), "1");
+  assert.match(await page.locator(".passage").innerText(), /Attempt 1\s+Sent the bill\s+Died before the answer\s+Attempt 2\s+Looked first\s+It was there\. Sent nothing\./);
   await pause(page, 3000);
   if (record) await page.screenshot({ path: `${media}recovered.png` });
 
   // 2. A changed bank account cannot be approved at all.
   await open(page, "d15");
-  await page.getByText("Bank account changed").waitFor();
+  await page.locator(".reasons", { hasText: "Bank account changed" }).waitFor();
+  await page.locator('.mark[title="Pay to account"][data-active]').waitFor();
   assert.equal(await page.getByRole("button", { name: /^Approve/ }).count(), 0);
   await pause(page, 2500);
   if (record) await page.screenshot({ path: `${media}held.png` });
@@ -79,7 +82,7 @@ try {
   other.on("pageerror", (e) => problems.push(e.message));
   await other.goto(url);
   await open(other, "d18");
-  await other.getByText("Above the purchase order").waitFor();
+  await other.locator(".reasons", { hasText: "Above the purchase order" }).waitFor();
   await other.getByLabel("Your name").fill("Dana Reyes");
   await other.getByRole("button", { name: /^Approve/ }).click();
   assert.equal(await other.locator("textarea:invalid").count(), 1);
@@ -89,6 +92,7 @@ try {
   assert.ok(await other.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "the page scrolls sideways on a phone");
 
   // 4. Somebody rejects one, and it stays rejected.
+  await other.getByRole("link", { name: "All invoices" }).click();
   await open(other, "d16");
   await verdict(other).filter({ hasText: "Do not pay" }).waitFor();
   await other.getByLabel("Your name").fill("Dana Reyes");

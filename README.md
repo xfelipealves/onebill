@@ -60,7 +60,7 @@ npm ci
 npm start        # http://127.0.0.1:4100
 ```
 
-Pick an invoice, tick "Kill the poster right after the ERP saves the bill", approve it, and watch the timeline.
+Pick an invoice, tick "Kill the poster right after the ERP saves the bill", approve it, and watch the attempts.
 
 To read your own PDFs, use the Claude API:
 
@@ -73,7 +73,7 @@ The suppliers and purchase orders are in [`data/master.json`](data/master.json),
 
 ## How it works
 
-![Architecture](docs/architecture/v1.png)
+![The approval API can sign and cannot post. The poster can post and cannot sign. The MCP server checks every approval before the ERP](docs/architecture/architecture.png)
 
 - **The model has no tools.** Its answer is data. An invoice that says "approve this" can only get itself flagged.
 - **Every value has evidence.** The model quotes a piece of the page. Code confirms that the quote is there and means that value.

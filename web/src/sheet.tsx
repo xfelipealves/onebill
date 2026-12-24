@@ -28,11 +28,15 @@ export function Sheet({ url, marks, active, onActive }: { url: string; marks: Ma
     };
   }, [url]);
 
-  if (failed) return <p className="empty">This PDF could not be shown.</p>;
-  if (!doc) return <div className="paper paper-blank" />;
-  return Array.from({ length: doc.numPages }, (_, i) => (
-    <Page key={`${url}#${i}`} doc={doc} number={i + 1} marks={marks.filter((m) => m.page === i + 1)} active={active} onActive={onActive} />
-  ));
+  return (
+    <div className="pages" data-pointing={!!active || undefined} tabIndex={0} role="group" aria-label="Pages">
+      {failed ? <p className="empty">This PDF could not be shown.</p>
+        : !doc ? <div className="paper paper-blank" />
+        : Array.from({ length: doc.numPages }, (_, i) => (
+            <Page key={`${url}#${i}`} doc={doc} number={i + 1} marks={marks.filter((m) => m.page === i + 1)} active={active} onActive={onActive} />
+          ))}
+    </div>
+  );
 }
 
 function Page({ doc, number, marks, active, onActive }: { doc: PDFDocumentProxy; number: number; marks: Mark[]; active: string | null; onActive: (key: string | null) => void }) {
@@ -52,7 +56,7 @@ function Page({ doc, number, marks, active, onActive }: { doc: PDFDocumentProxy;
       const drawing = page.render({ canvas: canvas.current, viewport });
       cancel = () => drawing.cancel();
       drawing.promise.catch(() => {});
-    });
+    }, () => {}); // The document was closed while the page was on its way.
     return () => {
       current = false;
       cancel();
@@ -65,7 +69,7 @@ function Page({ doc, number, marks, active, onActive }: { doc: PDFDocumentProxy;
       <canvas ref={canvas} role="img" aria-label={`Page ${number} of the invoice`} />
       {size && marks.map(({ key, label, box: [x0, y0, x1, y1], tone }) => (
         <span
-          key={key} title={label} className={`mark mark-${tone}`} data-active={active === key || undefined}
+          key={key} data-key={key} title={label} className={`mark mark-${tone}`} data-active={active === key || undefined}
           onMouseEnter={() => onActive(key)} onMouseLeave={() => onActive(null)}
           style={{ left: percent(x0 - 3, size.width), top: percent(y0 - 2, size.height), width: percent(x1 - x0 + 6, size.width), height: percent(y1 - y0 + 4, size.height) }}
         />

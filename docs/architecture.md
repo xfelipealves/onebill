@@ -1,6 +1,6 @@
 # Architecture
 
-![The parts of onebill and who talks to whom](architecture/v1.png)
+![The approval API can sign and cannot post. The poster can post and cannot sign. The MCP server checks every approval before the ERP](architecture/architecture.png)
 
 | Process | Code | Holds | Cannot |
 |---|---|---|---|
@@ -15,11 +15,11 @@
 
 ### 1. Read and approve
 
-<img src="architecture/flows/1-approve.png" width="760" alt="The clerk sends a PDF, the model returns quotes, code checks them, and the approval is stored with a signed grant">
+<img src="architecture/approve.png" width="860" alt="The clerk sends a PDF, the model returns quotes, code checks them, and the approval is stored with a signed grant">
 
 ### 2. Post, crash, recover
 
-<img src="architecture/flows/2-recover.png" width="760" alt="A poster is killed after the ERP saves the bill. The next poster finds the bill by its operation ID and sends nothing">
+<img src="architecture/recover.png" width="860" alt="A poster is killed after the ERP saves the bill. The next poster finds the bill by its operation ID and sends nothing">
 
 ## States of an operation
 
@@ -32,5 +32,5 @@
 | `parked` | A person has to look: too many tries, or the approval was not accepted | `approved` with the same operation ID, after the rules are asked again, or `refused` if the person closes it |
 | `refused` | The ERP does not accept this bill, or a person closed it | |
 
-The maps are drawn by `docs/architecture/draw.py` and `draw_flows.py`. To rebuild them, run `docs/architecture/render.sh`
-with `CHROME` set to a Chrome binary.
+Each map is an HTML file in [`docs/architecture`](architecture). After a change, run `node docs/architecture/render.ts` to write
+the PNG files again.

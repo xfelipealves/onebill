@@ -25,8 +25,11 @@ export interface InvoiceRow {
   error: string | null;
   decision: StoredDecision["decision"] | null;
   reasons: string[];
+  /** Whether there is a bill that a person could approve. */
+  approvable: boolean;
   supplier: string | null;
   invoice_number: string | null;
+  due_date: string | null;
   total: string | null;
   currency: string | null;
   rejected_by: string | null;
@@ -70,11 +73,13 @@ export function buildApi({ sql, desk, erp, demo = false, webRoot }: { sql: Sql; 
     invoices: await sql<InvoiceRow[]>`
       select i.id, i.filename, i.status, i.error, i.rejected_by, i.decision->>'decision' as decision,
              coalesce(jsonb_path_query_array(i.decision, '$.reasons[*].code'), '[]') as reasons,
-             f.supplier, f.invoice_number, f.total, f.currency, o.state, o.bill_id
+             coalesce(jsonb_typeof(i.decision->'bill') = 'object', false) as approvable,
+             f.supplier, f.invoice_number, f.due_date, f.total, f.currency, o.state, o.bill_id
       from invoices i
       left join operations o on o.invoice_id = i.id
       left join lateral (
         select max(value) filter (where field = 'supplier_name') as supplier, max(value) filter (where field = 'invoice_number') as invoice_number,
+               max(value) filter (where field = 'due_date') as due_date,
                max(value) filter (where field = 'total') as total, max(value) filter (where field = 'currency') as currency
         from jsonb_to_recordset(coalesce(i.extraction->'fields', '[]')) as x(field text, value text)
       ) f on true
