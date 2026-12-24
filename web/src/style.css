@@ -206,6 +206,7 @@ li[data-ended="silent"] .outcome, li[data-ended="unclear"] .outcome, li[data-end
   .desk[data-view="list"] :is(.sheet, .copy), .desk[data-view="invoice"] .queue, .desk[data-view="list"] .thread { display: none; }
   .desk[data-view="list"] .queue { max-width: 720px; min-height: 100dvh; margin: 0 auto; }
   .queue nav { overflow: visible; }
+  .queue h2 { padding-top: 8px; }
   .queue li a { padding-block: 11px; }
   .desk[data-view="list"] .queue li a[aria-current] { background: none; box-shadow: none; }
   .sheet-head { flex-wrap: wrap; row-gap: 4px; }
