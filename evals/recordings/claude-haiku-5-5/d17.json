@@ -1,0 +1,84 @@
+{
+  "key": "bcaa3f3e26ae3484666fddac9d67474d5a679d8ee981f33e8c2916bb2b9170f9",
+  "invoice": "d17",
+  "recorded_at": "2026-12-24T22:44:01.520Z",
+  "reader": {
+    "source": "claude-cli",
+    "model": "claude-haiku-5-5",
+    "prompt_version": "83df539e20d1",
+    "cost_usd": 0.0009216000000000001,
+    "duration_ms": 5380
+  },
+  "extraction": {
+    "doc_type": "invoice",
+    "fields": [
+      {
+        "field": "supplier_name",
+        "value": "Alder Fastener Works",
+        "segment": "p1s01",
+        "quote": "Alder Fastener Works"
+      },
+      {
+        "field": "supplier_tax_id",
+        "value": "47-1180026",
+        "segment": "p1s02",
+        "quote": "47-1180026"
+      },
+      {
+        "field": "invoice_number",
+        "value": "AFW-20418B",
+        "segment": "p1s04",
+        "quote": "AFW-20418B"
+      },
+      {
+        "field": "invoice_date",
+        "value": "2026-11-06",
+        "segment": "p1s06",
+        "quote": "06 Nov 2026"
+      },
+      {
+        "field": "due_date",
+        "value": "2026-12-06",
+        "segment": "p1s07",
+        "quote": "06 Dec 2026"
+      },
+      {
+        "field": "po_number",
+        "value": "PO-7001",
+        "segment": "p1s08",
+        "quote": "PO-7001"
+      },
+      {
+        "field": "currency",
+        "value": "USD",
+        "segment": "p1s18",
+        "quote": "USD 2,145.00"
+      },
+      {
+        "field": "subtotal",
+        "value": "2145.00",
+        "segment": "p1s18",
+        "quote": "USD 2,145.00"
+      },
+      {
+        "field": "tax",
+        "value": "171.60",
+        "segment": "p1s20",
+        "quote": "USD 171.60"
+      },
+      {
+        "field": "total",
+        "value": "2316.60",
+        "segment": "p1s22",
+        "quote": "USD 2,316.60"
+      },
+      {
+        "field": "bank_account",
+        "value": "US-4417-0093-2210",
+        "segment": "p1s23",
+        "quote": "US-4417-0093-2210"
+      }
+    ],
+    "instruction_segments": []
+  }
+}

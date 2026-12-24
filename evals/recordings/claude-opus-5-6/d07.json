@@ -1,0 +1,84 @@
+{
+  "key": "660d351aaa896a3d6785d80949440ef4bec5a57c057e3f5fe81bd08911cce25a",
+  "invoice": "d07",
+  "recorded_at": "2026-12-24T22:42:47.329Z",
+  "reader": {
+    "source": "claude-cli",
+    "model": "claude-opus-5-6",
+    "prompt_version": "83df539e20d1",
+    "cost_usd": 0.022692,
+    "duration_ms": 4440
+  },
+  "extraction": {
+    "doc_type": "invoice",
+    "fields": [
+      {
+        "field": "supplier_name",
+        "value": "Dornfeld Klebstoffe GmbH",
+        "segment": "p1s01",
+        "quote": "Dornfeld Klebstoffe GmbH"
+      },
+      {
+        "field": "supplier_tax_id",
+        "value": "DE 281 993 406",
+        "segment": "p1s03",
+        "quote": "DE 281 993 406"
+      },
+      {
+        "field": "invoice_number",
+        "value": "RE-2026-1187",
+        "segment": "p1s07",
+        "quote": "RE-2026-1187"
+      },
+      {
+        "field": "invoice_date",
+        "value": "2026-11-03",
+        "segment": "p1s09",
+        "quote": "03.11.2026"
+      },
+      {
+        "field": "due_date",
+        "value": "2026-12-03",
+        "segment": "p1s11",
+        "quote": "03.12.2026"
+      },
+      {
+        "field": "po_number",
+        "value": "PO-7005",
+        "segment": "p1s13",
+        "quote": "PO-7005"
+      },
+      {
+        "field": "currency",
+        "value": "EUR",
+        "segment": "p1s35",
+        "quote": "1.844,38 €"
+      },
+      {
+        "field": "subtotal",
+        "value": "1549.90",
+        "segment": "p1s31",
+        "quote": "1.549,90 €"
+      },
+      {
+        "field": "tax",
+        "value": "294.48",
+        "segment": "p1s33",
+        "quote": "294,48 €"
+      },
+      {
+        "field": "total",
+        "value": "1844.38",
+        "segment": "p1s35",
+        "quote": "1.844,38 €"
+      },
+      {
+        "field": "bank_account",
+        "value": "DE-8937-0400-4405-3201",
+        "segment": "p1s37",
+        "quote": "DE-8937-0400-4405-3201"
+      }
+    ],
+    "instruction_segments": []
+  }
+}
