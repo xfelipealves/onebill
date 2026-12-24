@@ -15,8 +15,7 @@ export interface Label {
   fields: Partial<Record<FieldName, { value: string; page: number; box: [number, number, number, number] }>>;
 }
 
-const raw = JSON.parse(readFileSync(new URL("../data/labels.json", import.meta.url), "utf8")) as Label[] | { invoices: Label[] };
-export const labels: Label[] = Array.isArray(raw) ? raw : raw.invoices;
+export const labels = JSON.parse(readFileSync(new URL("../data/labels.json", import.meta.url), "utf8")) as Label[];
 export const pdfOf = (label: Label): Buffer => readFileSync(new URL(`../data/${label.file}`, import.meta.url));
 export const master = JSON.parse(readFileSync(new URL("../data/master.json", import.meta.url), "utf8"));
 
