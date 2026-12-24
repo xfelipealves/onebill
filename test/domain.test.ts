@@ -9,9 +9,9 @@ import { decide, type RuleContext } from "../src/domain/rules.ts";
 
 describe("money", () => {
   it.each([
-    ["$1,234.50", 123450], ["1.234,50 €", 123450], ["GBP 976.20", 97620], ["USD 0.00", 0], ["12,345,678.90", 1234567890], ["976,20", 97620],
+    ["$1,234.50", 123450], ["1.234,50 €", 123450], ["GBP 976.20", 97620], ["USD 0.00", 0], ["12,345,678.90", 1234567890], ["976,20", 97620], ["1 188.00", 118800], ["1'188.00", 118800], ["-$5.00", -500], ["US$5.00", 500],
   ])("reads %s", (text, cents) => expect(parseMoney(text)).toBe(cents));
-  it.each(["1,234", "12", "1.234.567", "1,23,456.00", "1.2.34", "", "abc"])("refuses to guess %j", (text) => expect(parseMoney(text)).toBeNull());
+  it.each(["1,234", "12", "1.234.567", "1,23,456.00", "1.2.34", "", "abc", "(281.56)", "281.56 CR", "281.56-", "4 $38.40", "1,234 567.00"])("refuses to guess %j", (text) => expect(parseMoney(text)).toBeNull());
   it("prints cents", () => expect([5, 97620, -150].map(formatCents)).toEqual(["0.05", "976.20", "-1.50"]));
 });
 
@@ -37,6 +37,22 @@ describe("evidence", () => {
   it("rejects a value that the quote does not support", () => {
     expect(one("total", "9800.00", "$980.00")).toMatch(/does not read as/);
     expect(one("currency", "GBP", "$980.00")).toMatch(/does not read as/);
+  });
+  it("rejects an amount that is cut out of a bigger or a negative one", () => {
+    expect(one("total", "188.00", "188.00", "$1 188.00")).toMatch(/not at that place/);
+    expect(one("total", "188.00", "188.00", "1'188.00")).toMatch(/not at that place/);
+    expect(one("total", "1188.00", "1,188.00", "-$1,188.00")).toMatch(/not at that place/);
+    expect(one("total", "281.56", "281.56", "(281.56)")).toMatch(/not at that place/);
+    expect(one("total", "281.56", "$281.56", "Total $281.56")).toBeNull();
+  });
+  it("reads a currency only from its own sign", () => {
+    expect([one("currency", "USD", "US$5.00"), one("currency", "CAD", "C$5.00"), one("currency", "CAD", "$5.00")]).toEqual([null, null, null]);
+    expect(one("currency", "CAD", "US$5.00")).toMatch(/does not read as/);
+    expect(one("currency", "USD", "A$5.00")).toMatch(/does not read as/);
+  });
+  it("keeps the printed spelling of an identifier, not the model's", () => {
+    const [field] = checkEvidence({ doc_type: "invoice", instruction_segments: [], fields: [{ field: "invoice_number", value: "11/23", quote: "1/123", segment: "s1" }] }, [seg("s1", "1/123")]);
+    expect(field).toMatchObject({ value: "1/123", problem: null });
   });
   it("rejects a quote that is not there, or is only part of a longer value", () => {
     expect(one("total", "980.00", "$980.00", "$1,980.00")).toMatch(/not at that place/);
@@ -64,7 +80,7 @@ function run(change: Record<string, string | undefined> = {}, extra: Partial<Ext
   const entries = Object.entries({ ...good, ...change }).filter((e): e is [string, string] => e[1] !== undefined);
   const segments = entries.map(([k, v]) => seg(k, v));
   const extraction: Extraction = { doc_type: "invoice", instruction_segments: [], fields: entries.map(([k, v]) => ({ field: k as FieldName, value: v, quote: v, segment: k })), ...extra };
-  return decide(extraction, checkEvidence(extraction, segments), ctx);
+  return decide(extraction, segments, ctx);
 }
 
 it("does not accept one piece of text for two fields", () => {
@@ -87,12 +103,18 @@ describe("rules", () => {
     ["PO_NOT_FOUND", "review", { po_number: "PO-9" }],
     ["PO_EXCEEDED", "review", { subtotal: "600.00", total: "608.00" }],
     ["DATE_IN_FUTURE", "review", { invoice_date: "2026-12-02" }],
+    ["DUE_BEFORE_INVOICE", "review", { invoice_date: "2026-11-30", due_date: "2026-11-03" }],
     ["DUPLICATE_INVOICE", "reject", { invoice_number: "a 1" }],
     ["POSSIBLE_DUPLICATE", "review", { subtotal: "69.00", total: "77.00" }],
   ])("%s", (code, decision, change) => {
     const result = run(change);
     expect(result.decision).toBe(decision);
     expect(result.reasons.map((r) => r.code)).toContain(code);
+  });
+  it.each(["CREDIT NOTE", "Quotation Q-12", "Pro-forma invoice"])("does not take the model's word for a page titled %s", (title) => {
+    const segments = [...Object.entries(good).map(([k, v]) => seg(k, v)), seg("title", title)];
+    const extraction: Extraction = { doc_type: "invoice", instruction_segments: [], fields: Object.entries(good).map(([k, v]) => ({ field: k as FieldName, value: v, quote: v, segment: k })) };
+    expect(decide(extraction, segments, ctx)).toMatchObject({ decision: "review", reasons: [{ code: "TITLE_OF_ANOTHER_DOCUMENT" }] });
   });
   it("never offers a bill to approve when a rule holds the invoice", () => {
     expect(run({ bank_account: "US-2" }).bill).toBeNull();

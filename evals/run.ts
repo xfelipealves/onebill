@@ -35,7 +35,7 @@ for (const model of readdirSync(recordings)) {
       }
     }
     const fields = answer.extraction ? checkEvidence(answer.extraction, segments) : [];
-    const { decision, reasons, bill } = decide(answer.extraction, fields, master);
+    const { decision, reasons, bill } = decide(answer.extraction, segments, master);
     predictions.push({
       id, decision, reasons: reasons.map((r) => r.code), bill, doc_type: answer.extraction?.doc_type ?? null,
       fields: fields.map(({ field, value, segment, problem }) => ({ field, value, page: segment?.page ?? null, box: segment?.box ?? null, accepted: problem === null })),
