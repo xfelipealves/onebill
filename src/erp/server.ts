@@ -1,4 +1,5 @@
 import { timingSafeEqual } from "node:crypto";
+import { setTimeout as sleep } from "node:timers/promises";
 import Fastify, { type FastifyReply } from "fastify";
 import { type Bill, BillArgs, sameBill } from "../domain/bill.ts";
 import { connect, type Sql } from "../db.ts";
@@ -46,7 +47,10 @@ export function buildErp(sql: Sql, options: { apiKey: string; faults?: boolean }
       fault.reached += 1;
       if (!(await fault.released)) return hangUp(reply);
     }
+    if (fault?.mode === "slow") await sleep(fault.delay_ms);
     const { status, bill } = await save(ref, args);
+    if (fault?.mode === "slow") await sleep(fault.delay_ms);
+    if (fault) fault.finished += 1;
     if (fault?.mode === "drop_response") return hangUp(reply);
     if (fault?.mode === "hold_after_save") {
       fault.reached += 1;
@@ -67,7 +71,7 @@ export function buildErp(sql: Sql, options: { apiKey: string; faults?: boolean }
 
   if (options.faults) {
     app.post<{ Body: Fault }>("/_fault", async (request) => (faults.arm(request.body), { ok: true }));
-    app.get<{ Querystring: { invoice_number: string } }>("/_fault", async (request) => ({ reached: faults.reached(request.query.invoice_number) }));
+    app.get<{ Querystring: { invoice_number: string } }>("/_fault", async (request) => faults.progress(request.query.invoice_number));
     app.post<{ Body: { invoice_number: string; save: boolean } }>("/_fault/release", async (request) => (faults.release(request.body.invoice_number, request.body.save), { ok: true }));
   }
   return app;
