@@ -19,7 +19,8 @@ function containsWhole(text: string, quote: string): boolean {
 function readsAs(kind: (typeof KIND)[keyof typeof KIND], quote: string, value: string): boolean {
   switch (kind) {
     case "text":
-      return normalizeId(quote) !== "" && normalizeId(quote) === normalizeId(value);
+      // An amount or a date is not a name or a number of something.
+      return normalizeId(quote) !== "" && normalizeId(quote) === normalizeId(value) && parseMoney(quote) === null && !readDate(quote).length;
     case "money":
       return /^-?\d+\.\d{2}$/.test(value) && parseMoney(quote) === parseMoney(value);
     case "date":
@@ -33,6 +34,7 @@ function readsAs(kind: (typeof KIND)[keyof typeof KIND], quote: string, value: s
 export function checkEvidence(extraction: Extraction, segments: readonly Segment[]): CheckedField[] {
   const byId = new Map(segments.map((s) => [s.id, s]));
   const seen = new Set<string>();
+  const used = new Set<string>();
   return extraction.fields.map(({ field, value, quote: raw, segment: id }) => {
     const segment = byId.get(id) ?? null;
     const quote = squash(raw);
@@ -41,7 +43,10 @@ export function checkEvidence(extraction: Extraction, segments: readonly Segment
     else if (!segment) problem = "The model pointed to text that does not exist";
     else if (!quote || !containsWhole(squash(segment.text), quote)) problem = "The quoted text is not at that place on the page";
     else if (!readsAs(KIND[field], quote, value)) problem = `The page says "${quote}", which does not read as "${value}"`;
+    // One piece of text answers one question. The currency is the exception: it is read from an amount.
+    else if (field !== "currency" && used.has(`${id} ${quote}`)) problem = "The same text was already used for another field";
     seen.add(field);
+    if (field !== "currency") used.add(`${id} ${quote}`);
     return { field, value, quote, segment, problem };
   });
 }

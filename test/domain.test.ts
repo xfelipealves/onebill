@@ -67,6 +67,12 @@ function run(change: Record<string, string | undefined> = {}, extra: Partial<Ext
   return decide(extraction, checkEvidence(extraction, segments), ctx);
 }
 
+it("does not accept one piece of text for two fields", () => {
+  const field = (name: FieldName) => ({ field: name, value: "PO-7001", quote: "PO-7001", segment: "s1" });
+  const checked = checkEvidence({ doc_type: "invoice", instruction_segments: [], fields: [field("po_number"), field("invoice_number")] }, [seg("s1", "PO-7001")]);
+  expect(checked.map((f) => f.problem)).toEqual([null, "The same text was already used for another field"]);
+});
+
 describe("rules", () => {
   it("is ready only when nothing is wrong", () => {
     expect(run()).toMatchObject({ decision: "ready", reasons: [], bill: { total_cents: 10800, supplier_id: "S1" } });
