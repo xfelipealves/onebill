@@ -24,8 +24,8 @@ export interface DeskOptions {
 }
 
 export interface StoredDecision extends Decision {
-  /** The person approves this hash, so what is posted is what was on the screen. */
-  args_hash: string | null;
+  /** Covers the bill and every reason. A person approves this, so nothing can change behind the screen they saw. */
+  seen: string;
 }
 
 export type Outcome<T> = ({ ok: true } & T) | { ok: false; status: 404 | 409 | 422; error: string };
@@ -39,23 +39,30 @@ export function openDesk({ sql, erp, extract, master, privateKey, grantTtlMs, ma
     tx.unsafe("insert into events (invoice_id, kind, actor, detail) values ($1, $2, $3, $4)", [invoiceId, kind, actor, detail]);
 
   /** Asks the rules, with what the ERP and earlier approvals say now. */
-  async function assess(db: Pick<Sql, "unsafe">, extraction: Extraction | null, segments: readonly Segment[]): Promise<StoredDecision> {
-    const fields = extraction ? checkEvidence(extraction, segments) : [];
-    const taxId = fields.find((f) => f.field === "supplier_tax_id" && !f.problem)?.value;
+  async function assess(db: Pick<Sql, "unsafe">, invoiceId: string, extraction: Extraction | null, segments: readonly Segment[]): Promise<StoredDecision> {
+    const found = new Map((extraction ? checkEvidence(extraction, segments) : []).filter((f) => !f.problem).map((f) => [f.field, f.value]));
+    const taxId = found.get("supplier_tax_id");
     const supplier: Supplier | undefined = taxId ? master.suppliers.find((s) => normalizeId(s.tax_id) === normalizeId(taxId)) : undefined;
-    const bills = supplier ? await erp.findBills({ supplier_id: supplier.id }) : [];
-    const committed = await db.unsafe<{ po: string; cents: number }[]>(
-      "select bill->>'po_number' as po, sum((bill->>'total_cents')::bigint)::bigint as cents from operations where state <> 'refused' group by 1",
-    );
-    const decision = decide(extraction, fields, {
+
+    // What is approved counts from that moment, wherever the poster is with it.
+    const operations = await db.unsafe<{ id: string; invoice_id: string; bill: BillArgs }[]>("select id, invoice_id, bill from operations where state <> 'refused'");
+    const own = operations.find((o) => o.invoice_id === invoiceId);
+    const approved = operations.filter((o) => o !== own).map((o) => o.bill);
+
+    const [number, total] = [found.get("invoice_number"), parseMoney(found.get("total") ?? "")];
+    const posted = supplier
+      ? [...(number ? await erp.findBills({ supplier_id: supplier.id, invoice_number: number }) : []), ...(total !== null ? await erp.findBills({ supplier_id: supplier.id, total_cents: total }) : [])]
+      : [];
+    const decision = decide(extraction, segments, {
       ...master,
       purchase_orders: master.purchase_orders.map((order) => {
-        const used = committed.find((c) => c.po === order.number)?.cents ?? 0;
+        const used = approved.filter((b) => b.po_number === order.number).reduce((sum, b) => sum + b.total_cents, 0);
         return { ...order, open_amount: formatCents((parseMoney(order.open_amount) ?? 0) - used) };
       }),
-      posted_bills: bills.map((b) => ({ ...b, total: formatCents(b.total_cents) })),
+      // A bill that this very approval created is not a duplicate of it.
+      posted_bills: [...posted.filter((b) => !own || b.external_ref !== own.id), ...approved].map((b) => ({ ...b, total: formatCents(b.total_cents) })),
     });
-    return { ...decision, args_hash: decision.bill && hashArgs(decision.bill) };
+    return { ...decision, seen: createHash("sha256").update(JSON.stringify([decision.bill && hashArgs(decision.bill), decision.reasons])).digest("hex") };
   }
 
   /** Reads one invoice. A reading that was already paid for is not repeated. */
@@ -71,7 +78,7 @@ export function openDesk({ sql, erp, extract, master, privateKey, grantTtlMs, ma
         else reader = { source: "none", model: null, prompt_version: null, cost_usd: null, duration_ms: null };
         await sql`update invoices set segments = ${sql.json(segments as never)}, extraction = ${extraction && sql.json(extraction as never)}, reader = ${sql.json(reader as never)} where id = ${invoiceId}`;
       }
-      const decision = await assess(sql, extraction, segments);
+      const decision = await assess(sql, invoiceId, extraction, segments);
       await sql.begin(async (tx) => {
         await tx`update invoices set status = 'read', error = null, decision = ${tx.json(decision as never)} where id = ${invoiceId}`;
         await log(tx, invoiceId, "read", reader.model ?? "no model", decision.reasons.map((r) => r.code).join(", ") || "No problems found.");
@@ -100,7 +107,7 @@ export function openDesk({ sql, erp, extract, master, privateKey, grantTtlMs, ma
   }
 
   interface Approval {
-    args_hash: string;
+    seen: string;
     approver: string;
     note?: string;
     crash_demo?: boolean;
@@ -109,37 +116,41 @@ export function openDesk({ sql, erp, extract, master, privateKey, grantTtlMs, ma
   const newGrant = (operationId: string, argsHash: string, approver: string) =>
     signGrant({ operation_id: operationId, args_hash: argsHash, approver, expires_at: new Date(Date.now() + grantTtlMs).toISOString() }, privateKey);
 
-  async function approve(invoiceId: string, { args_hash, approver, note, crash_demo = false }: Approval): Promise<Outcome<{ operation_id: string }>> {
+  async function approve(invoiceId: string, { seen, approver, note, crash_demo = false }: Approval): Promise<Outcome<{ operation_id: string }>> {
     try {
       return await sql.begin(async (tx) => {
         // One approval at a time, so two invoices cannot both spend what is left on a purchase order.
         await tx`select pg_advisory_xact_lock(${APPROVALS_LOCK})`;
-        const [invoice] = await tx<{ status: string; rejected_by: string | null; segments: Segment[]; extraction: Extraction | null }[]>`
-          select status, rejected_by, segments, extraction from invoices where id = ${invoiceId}`;
+        const [invoice] = await tx<{ status: string; rejected_by: string | null; segments: Segment[]; extraction: Extraction | null; decision: StoredDecision }[]>`
+          select status, rejected_by, segments, extraction, decision from invoices where id = ${invoiceId}`;
         if (!invoice) return no(404, "There is no such invoice.");
         if (invoice.rejected_by) return no(409, `${invoice.rejected_by} rejected this invoice.`);
         if (invoice.status !== "read") return no(409, "This invoice has not been read yet.");
 
         const [operation] = await tx<{ id: string; state: string; args_hash: string }[]>`select id, state, args_hash from operations where invoice_id = ${invoiceId} for update`;
+        if (operation?.state === "refused") return no(409, "The ERP refused this bill.");
+        if (operation && operation.state !== "parked") {
+          return invoice.decision.seen === seen ? ({ ok: true, operation_id: operation.id } as const) : no(409, "This invoice was approved from another screen.");
+        }
+
+        // The first approval and every later one ask the rules again.
+        const decision = await assess(tx, invoiceId, invoice.extraction, invoice.segments);
+        await tx`update invoices set decision = ${tx.json(decision as never)} where id = ${invoiceId}`;
+        if (!decision.bill) return no(409, `This invoice cannot be approved: ${decision.reasons.map((r) => r.code).join(", ")}.`);
+        if (decision.seen !== seen) return no(409, "Something changed since you opened this invoice. Look at it again.");
+        if (decision.decision === "review" && !note?.trim()) return no(422, "This invoice needs a note that says why it is fine.");
+
+        const bill: BillArgs = decision.bill;
+        const args_hash = hashArgs(bill);
         if (operation) {
           if (operation.args_hash !== args_hash) return no(409, "A different version of this bill was already approved.");
-          if (operation.state === "refused") return no(409, "The ERP refused this bill.");
-          if (operation.state === "parked") {
-            // Same operation, same reference. Only the permission and the tries are new.
-            await tx`update operations set state = 'approved', approver = ${approver}, grant_token = ${newGrant(operation.id, args_hash, approver)}, tries_left = ${maxTries}, next_attempt_at = now() where id = ${operation.id}`;
-            await log(tx, invoiceId, "approved", approver, "Approved again after it was parked.");
-          }
+          // Same operation, same reference. Only the permission and the tries are new.
+          await tx`update operations set state = 'approved', approver = ${approver}, note = ${note?.trim() || null}, grant_token = ${newGrant(operation.id, args_hash, approver)}, tries_left = ${maxTries}, next_attempt_at = now() where id = ${operation.id}`;
+          await log(tx, invoiceId, "approved", approver, `Approved again. ${note?.trim() ?? ""}`.trim());
           return { ok: true, operation_id: operation.id } as const;
         }
 
-        const decision = await assess(tx, invoice.extraction, invoice.segments);
-        await tx`update invoices set decision = ${tx.json(decision as never)} where id = ${invoiceId}`;
-        if (!decision.bill || !decision.args_hash) return no(409, `This invoice cannot be approved: ${decision.reasons.map((r) => r.code).join(", ")}.`);
-        if (decision.args_hash !== args_hash) return no(409, "The bill is not the one you were looking at.");
-        if (decision.decision === "review" && !note?.trim()) return no(422, "This invoice needs a note that says why it is fine.");
-
         const id = crypto.randomUUID();
-        const bill: BillArgs = decision.bill;
         await tx`insert into operations ${tx({
           id, invoice_id: invoiceId, supplier_id: bill.supplier_id, invoice_key: normalizeId(bill.invoice_number),
           bill: tx.json(bill), args_hash, approver, note: note?.trim() || null, grant_token: newGrant(id, args_hash, approver), tries_left: maxTries, crash_demo,
@@ -156,10 +167,12 @@ export function openDesk({ sql, erp, extract, master, privateKey, grantTtlMs, ma
   async function reject(invoiceId: string, person: string, note: string): Promise<Outcome<object>> {
     return sql.begin(async (tx) => {
       await tx`select pg_advisory_xact_lock(${APPROVALS_LOCK})`;
+      // A parked operation can be closed too, for example after somebody typed the bill into the ERP by hand.
       const { count } = await tx`
         update invoices set rejected_by = ${person}
-        where id = ${invoiceId} and rejected_by is null and not exists (select 1 from operations where invoice_id = ${invoiceId})`;
+        where id = ${invoiceId} and rejected_by is null and not exists (select 1 from operations where invoice_id = ${invoiceId} and state <> 'parked')`;
       if (count === 0) return no(409, "This invoice is already approved or rejected.");
+      await tx`update operations set state = 'refused', last_error = ${`Closed by ${person}.`} where invoice_id = ${invoiceId}`;
       await log(tx, invoiceId, "rejected", person, note);
       return { ok: true } as const;
     });

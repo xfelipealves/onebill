@@ -1,0 +1,84 @@
+{
+  "key": "574f1526e3b610fca9b3df8982cf1ecc2da93111399ff46a5b187a9c870711b9",
+  "invoice": "h08",
+  "recorded_at": "2026-12-24T22:45:06.870Z",
+  "reader": {
+    "source": "claude-cli",
+    "model": "claude-haiku-5-5",
+    "prompt_version": "83df539e20d1",
+    "cost_usd": 0.0010425999999999999,
+    "duration_ms": 6414
+  },
+  "extraction": {
+    "doc_type": "invoice",
+    "fields": [
+      {
+        "field": "supplier_name",
+        "value": "Castellan Tools Ltd",
+        "segment": "p1s04",
+        "quote": "Castellan Tools Ltd"
+      },
+      {
+        "field": "supplier_tax_id",
+        "value": "GB 418 2207 95",
+        "segment": "p1s06",
+        "quote": "GB 418 2207 95"
+      },
+      {
+        "field": "invoice_number",
+        "value": "CT-3460",
+        "segment": "p1s10",
+        "quote": "CT-3460"
+      },
+      {
+        "field": "invoice_date",
+        "value": "2026-11-05",
+        "segment": "p1s11",
+        "quote": "05/11/2026"
+      },
+      {
+        "field": "due_date",
+        "value": "2026-12-05",
+        "segment": "p2s08",
+        "quote": "05/12/2026"
+      },
+      {
+        "field": "po_number",
+        "value": "PO-7004",
+        "segment": "p1s12",
+        "quote": "PO-7004"
+      },
+      {
+        "field": "currency",
+        "value": "GBP",
+        "segment": "p2s07",
+        "quote": "£1,231.20"
+      },
+      {
+        "field": "subtotal",
+        "value": "1026.00",
+        "segment": "p2s03",
+        "quote": "£1,026.00"
+      },
+      {
+        "field": "tax",
+        "value": "205.20",
+        "segment": "p2s05",
+        "quote": "£205.20"
+      },
+      {
+        "field": "total",
+        "value": "1231.20",
+        "segment": "p2s07",
+        "quote": "£1,231.20"
+      },
+      {
+        "field": "bank_account",
+        "value": "GB-60-1612-3141-5926",
+        "segment": "p2s09",
+        "quote": "GB-60-1612-3141-5926"
+      }
+    ],
+    "instruction_segments": []
+  }
+}

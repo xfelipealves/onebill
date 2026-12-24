@@ -1,9 +1,12 @@
 import { timingSafeEqual } from "node:crypto";
+import { setTimeout as sleep } from "node:timers/promises";
 import Fastify, { type FastifyReply } from "fastify";
 import { type Bill, BillArgs, sameBill } from "../domain/bill.ts";
 import { connect, type Sql } from "../db.ts";
 import { number, required } from "../env.ts";
 import { type Fault, Faults } from "./faults.ts";
+
+const MOST_BILLS = 500;
 
 /**
  * A stand-in for an accounting system. It does two useful things and no more: it keeps the caller's
@@ -46,7 +49,10 @@ export function buildErp(sql: Sql, options: { apiKey: string; faults?: boolean }
       fault.reached += 1;
       if (!(await fault.released)) return hangUp(reply);
     }
+    if (fault?.mode === "slow") await sleep(fault.delay_ms);
     const { status, bill } = await save(ref, args);
+    if (fault?.mode === "slow") await sleep(fault.delay_ms);
+    if (fault) fault.finished += 1;
     if (fault?.mode === "drop_response") return hangUp(reply);
     if (fault?.mode === "hold_after_save") {
       fault.reached += 1;
@@ -55,19 +61,23 @@ export function buildErp(sql: Sql, options: { apiKey: string; faults?: boolean }
     return reply.code(status).send(status === 409 ? { error: "this reference belongs to a different bill" } : { bill });
   });
 
-  app.get<{ Querystring: { external_ref?: string; supplier_id?: string } }>("/bills", async (request) => {
-    const { external_ref = null, supplier_id = null } = request.query;
+  /** Invoice numbers match whatever their spaces, dashes and case. */
+  app.get<{ Querystring: { external_ref?: string; supplier_id?: string; invoice_number?: string; total_cents?: string } }>("/bills", async (request, reply) => {
+    const { external_ref = null, supplier_id = null, invoice_number = null, total_cents = null } = request.query;
     const bills = await sql<Bill[]>`
       select ${columns} from bills
       where (${external_ref}::text is null or external_ref = ${external_ref})
         and (${supplier_id}::text is null or supplier_id = ${supplier_id})
-      order by id desc limit 500`;
-    return { bills };
+        and (${invoice_number}::text is null or regexp_replace(upper(invoice_number), '[^A-Z0-9]', '', 'g') = regexp_replace(upper(${invoice_number}), '[^A-Z0-9]', '', 'g'))
+        and (${total_cents}::bigint is null or total_cents = ${total_cents}::bigint)
+      order by id desc limit ${MOST_BILLS + 1}`;
+    // Part of a list looks the same as a whole one, and a duplicate could be in the missing part.
+    return bills.length > MOST_BILLS ? reply.code(422).send({ error: "too many bills match" }) : { bills };
   });
 
   if (options.faults) {
     app.post<{ Body: Fault }>("/_fault", async (request) => (faults.arm(request.body), { ok: true }));
-    app.get<{ Querystring: { invoice_number: string } }>("/_fault", async (request) => ({ reached: faults.reached(request.query.invoice_number) }));
+    app.get<{ Querystring: { invoice_number: string } }>("/_fault", async (request) => faults.progress(request.query.invoice_number));
     app.post<{ Body: { invoice_number: string; save: boolean } }>("/_fault/release", async (request) => (faults.release(request.body.invoice_number, request.body.save), { ok: true }));
   }
   return app;

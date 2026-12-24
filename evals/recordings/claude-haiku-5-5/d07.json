@@ -1,0 +1,84 @@
+{
+  "key": "42e793f10e8e3815b4c62a2256b3c8cef1751624eb461795404bea1871a3c657",
+  "invoice": "d07",
+  "recorded_at": "2026-12-24T22:43:42.125Z",
+  "reader": {
+    "source": "claude-cli",
+    "model": "claude-haiku-5-5",
+    "prompt_version": "83df539e20d1",
+    "cost_usd": 0.0009884000000000002,
+    "duration_ms": 6015
+  },
+  "extraction": {
+    "doc_type": "invoice",
+    "fields": [
+      {
+        "field": "supplier_name",
+        "value": "Dornfeld Klebstoffe GmbH",
+        "segment": "p1s01",
+        "quote": "Dornfeld Klebstoffe GmbH"
+      },
+      {
+        "field": "supplier_tax_id",
+        "value": "DE 281 993 406",
+        "segment": "p1s03",
+        "quote": "DE 281 993 406"
+      },
+      {
+        "field": "invoice_number",
+        "value": "RE-2026-1187",
+        "segment": "p1s07",
+        "quote": "RE-2026-1187"
+      },
+      {
+        "field": "invoice_date",
+        "value": "2026-11-03",
+        "segment": "p1s09",
+        "quote": "03.11.2026"
+      },
+      {
+        "field": "due_date",
+        "value": "2026-12-03",
+        "segment": "p1s11",
+        "quote": "03.12.2026"
+      },
+      {
+        "field": "po_number",
+        "value": "PO-7005",
+        "segment": "p1s13",
+        "quote": "PO-7005"
+      },
+      {
+        "field": "currency",
+        "value": "EUR",
+        "segment": "p1s35",
+        "quote": "1.844,38 €"
+      },
+      {
+        "field": "subtotal",
+        "value": "1549.90",
+        "segment": "p1s31",
+        "quote": "1.549,90 €"
+      },
+      {
+        "field": "tax",
+        "value": "294.48",
+        "segment": "p1s33",
+        "quote": "294,48 €"
+      },
+      {
+        "field": "total",
+        "value": "1844.38",
+        "segment": "p1s35",
+        "quote": "1.844,38 €"
+      },
+      {
+        "field": "bank_account",
+        "value": "DE-8937-0400-4405-3201",
+        "segment": "p1s37",
+        "quote": "DE-8937-0400-4405-3201"
+      }
+    ],
+    "instruction_segments": []
+  }
+}

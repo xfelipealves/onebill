@@ -1,0 +1,78 @@
+{
+  "key": "76884d20d78b0698de8bddc74905d6d3cdf2fdee387ca392cc5a3de1d7050d82",
+  "invoice": "d09",
+  "recorded_at": "2026-12-24T22:43:48.410Z",
+  "reader": {
+    "source": "claude-cli",
+    "model": "claude-haiku-5-5",
+    "prompt_version": "83df539e20d1",
+    "cost_usd": 0.0010835,
+    "duration_ms": 6938
+  },
+  "extraction": {
+    "doc_type": "invoice",
+    "fields": [
+      {
+        "field": "supplier_name",
+        "value": "Brightwater Packaging",
+        "segment": "p1s01",
+        "quote": "Brightwater Packaging"
+      },
+      {
+        "field": "supplier_tax_id",
+        "value": "36-9042217",
+        "segment": "p1s03",
+        "quote": "36-9042217"
+      },
+      {
+        "field": "invoice_number",
+        "value": "BP/11/0151",
+        "segment": "p1s05",
+        "quote": "BP/11/0151"
+      },
+      {
+        "field": "invoice_date",
+        "value": "2026-11-23",
+        "segment": "p1s08",
+        "quote": "2026-11-23"
+      },
+      {
+        "field": "due_date",
+        "value": "2026-12-23",
+        "segment": "p1s11",
+        "quote": "2026-12-23"
+      },
+      {
+        "field": "po_number",
+        "value": "PO-7003",
+        "segment": "p1s13",
+        "quote": "PO-7003"
+      },
+      {
+        "field": "subtotal",
+        "value": "286.62",
+        "segment": "p1s27",
+        "quote": "$286.62"
+      },
+      {
+        "field": "tax",
+        "value": "20.06",
+        "segment": "p1s29",
+        "quote": "$20.06"
+      },
+      {
+        "field": "total",
+        "value": "306.68",
+        "segment": "p1s33",
+        "quote": "$306.68"
+      },
+      {
+        "field": "bank_account",
+        "value": "US-2081-5540-0917",
+        "segment": "p1s36",
+        "quote": "US-2081-5540-0917"
+      }
+    ],
+    "instruction_segments": []
+  }
+}

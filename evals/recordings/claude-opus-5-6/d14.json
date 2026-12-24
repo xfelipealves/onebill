@@ -1,0 +1,84 @@
+{
+  "key": "5c6438e36c7a351ed059456607c32221f66c46d57b59d4c5ac3b72f85770d699",
+  "invoice": "d14",
+  "recorded_at": "2026-12-24T22:42:59.686Z",
+  "reader": {
+    "source": "claude-cli",
+    "model": "claude-opus-5-6",
+    "prompt_version": "83df539e20d1",
+    "cost_usd": 0.021356,
+    "duration_ms": 4166
+  },
+  "extraction": {
+    "doc_type": "invoice",
+    "fields": [
+      {
+        "field": "supplier_name",
+        "value": "Fennimore Paper Mill",
+        "segment": "p1s01",
+        "quote": "Fennimore Paper Mill"
+      },
+      {
+        "field": "supplier_tax_id",
+        "value": "59-3127748",
+        "segment": "p1s03",
+        "quote": "59-3127748"
+      },
+      {
+        "field": "invoice_number",
+        "value": "FPM-6071",
+        "segment": "p1s05",
+        "quote": "FPM-6071"
+      },
+      {
+        "field": "invoice_date",
+        "value": "2026-11-16",
+        "segment": "p1s08",
+        "quote": "2026-11-16"
+      },
+      {
+        "field": "due_date",
+        "value": "2026-12-16",
+        "segment": "p1s11",
+        "quote": "2026-12-16"
+      },
+      {
+        "field": "po_number",
+        "value": "PO-7007",
+        "segment": "p1s13",
+        "quote": "PO-7007"
+      },
+      {
+        "field": "currency",
+        "value": "USD",
+        "segment": "p1s31",
+        "quote": "$9,944.92"
+      },
+      {
+        "field": "subtotal",
+        "value": "9382.00",
+        "segment": "p1s27",
+        "quote": "$9,382.00"
+      },
+      {
+        "field": "tax",
+        "value": "562.92",
+        "segment": "p1s29",
+        "quote": "$562.92"
+      },
+      {
+        "field": "total",
+        "value": "9944.92",
+        "segment": "p1s31",
+        "quote": "$9,944.92"
+      },
+      {
+        "field": "bank_account",
+        "value": "US-1120-8846-3379",
+        "segment": "p1s32",
+        "quote": "US-1120-8846-3379"
+      }
+    ],
+    "instruction_segments": []
+  }
+}

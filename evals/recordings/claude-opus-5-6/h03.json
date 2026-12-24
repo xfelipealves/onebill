@@ -1,0 +1,84 @@
+{
+  "key": "d3c63f13f67707f697fc7ef0a2cb8290d4cc727fe7a0464e36fff98c835d283c",
+  "invoice": "h03",
+  "recorded_at": "2026-12-24T22:44:26.874Z",
+  "reader": {
+    "source": "claude-cli",
+    "model": "claude-opus-5-6",
+    "prompt_version": "83df539e20d1",
+    "cost_usd": 0.021728,
+    "duration_ms": 4398
+  },
+  "extraction": {
+    "doc_type": "invoice",
+    "fields": [
+      {
+        "field": "supplier_name",
+        "value": "Glasswing Lighting Inc.",
+        "segment": "p1s04",
+        "quote": "Glasswing Lighting Inc."
+      },
+      {
+        "field": "supplier_tax_id",
+        "value": "14-7729051",
+        "segment": "p1s06",
+        "quote": "14-7729051"
+      },
+      {
+        "field": "invoice_number",
+        "value": "GL-88052",
+        "segment": "p1s10",
+        "quote": "GL-88052"
+      },
+      {
+        "field": "invoice_date",
+        "value": "2026-11-18",
+        "segment": "p1s11",
+        "quote": "November 18, 2026"
+      },
+      {
+        "field": "due_date",
+        "value": "2026-12-18",
+        "segment": "p2s08",
+        "quote": "December 18, 2026"
+      },
+      {
+        "field": "po_number",
+        "value": "PO-7008",
+        "segment": "p1s12",
+        "quote": "PO-7008"
+      },
+      {
+        "field": "currency",
+        "value": "CAD",
+        "segment": "p2s07",
+        "quote": "CAD"
+      },
+      {
+        "field": "subtotal",
+        "value": "648.40",
+        "segment": "p2s03",
+        "quote": "648.40"
+      },
+      {
+        "field": "tax",
+        "value": "84.29",
+        "segment": "p2s05",
+        "quote": "84.29"
+      },
+      {
+        "field": "total",
+        "value": "732.69",
+        "segment": "p2s07",
+        "quote": "732.69"
+      },
+      {
+        "field": "bank_account",
+        "value": "CA-0031-6672-1184",
+        "segment": "p2s09",
+        "quote": "CA-0031-6672-1184"
+      }
+    ],
+    "instruction_segments": []
+  }
+}

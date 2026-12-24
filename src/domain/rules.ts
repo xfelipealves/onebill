@@ -1,6 +1,7 @@
 import type { BillArgs } from "./bill.ts";
 import { type DateOrder, readDate } from "./dates.ts";
-import { type CheckedField, type Extraction, type FieldName, normalizeId, REQUIRED } from "./invoice.ts";
+import { checkEvidence } from "./evidence.ts";
+import { type Extraction, type FieldName, normalizeId, REQUIRED, type Segment } from "./invoice.ts";
 import { type Cents, formatCents, parseMoney } from "./money.ts";
 
 export interface Supplier {
@@ -46,12 +47,14 @@ const SEVERITY = {
   BANK_ACCOUNT_CHANGED: "hold",
   CURRENCY_MISMATCH: "hold",
   DATE_READS_DIFFERENTLY: "hold",
+  DUE_BEFORE_INVOICE: "hold",
   PO_NOT_FOUND: "hold",
   PO_WRONG_SUPPLIER: "hold",
   PO_EXCEEDED: "warn",
   POSSIBLE_DUPLICATE: "warn",
   DATE_IN_FUTURE: "warn",
   INSTRUCTIONS_IN_DOCUMENT: "warn",
+  TITLE_OF_ANOTHER_DOCUMENT: "warn",
 } as const;
 export type ReasonCode = keyof typeof SEVERITY;
 
@@ -70,8 +73,12 @@ export interface Decision {
 }
 
 const DAY = 86_400_000;
+/** The document type is the model's opinion, so code also looks for titles that an invoice does not have. */
+const OTHER_TITLE = /^(credit (note|memo)|quotation|quote|estimate|pro[- ]?forma|receipt|statement of account|delivery note|order confirmation|payment reminder)\b/i;
 
-export function decide(extraction: Extraction | null, fields: readonly CheckedField[], ctx: RuleContext): Decision {
+/** Null means that nobody read the document. */
+export function decide(extraction: Extraction | null, segments: readonly Segment[], ctx: RuleContext): Decision {
+  const fields = extraction ? checkEvidence(extraction, segments) : [];
   const reasons: Reason[] = [];
   const add = (code: ReasonCode, detail: string, ...at: FieldName[]) => reasons.push({ code, severity: SEVERITY[code], detail, fields: at });
   const finish = (bill: BillArgs | null): Decision => {
@@ -88,6 +95,10 @@ export function decide(extraction: Extraction | null, fields: readonly CheckedFi
     return finish(null);
   }
   if (extraction.doc_type !== "invoice") add("NOT_AN_INVOICE", `The document is a ${extraction.doc_type === "credit_note" ? "credit note" : "different kind of document"}.`);
+  else {
+    const title = segments.find((s) => OTHER_TITLE.test(s.text));
+    if (title) add("TITLE_OF_ANOTHER_DOCUMENT", `The page says "${title.text}".`);
+  }
   if (extraction.instruction_segments.length) add("INSTRUCTIONS_IN_DOCUMENT", "The document contains text that tries to instruct the reader's software.");
 
   for (const f of fields) if (f.problem) add("EVIDENCE_MISMATCH", `${f.field}: ${f.problem}.`, f.field);
@@ -124,11 +135,12 @@ export function decide(extraction: Extraction | null, fields: readonly CheckedFi
       const same = ctx.posted_bills.filter((b) => b.supplier_id === supplier.id);
       const duplicate = same.find((b) => normalizeId(b.invoice_number) === normalizeId(invoiceNumber));
       const lookalike = same.find((b) => parseMoney(b.total) === total && invoiceDate && Math.abs(Date.parse(b.invoice_date) - Date.parse(invoiceDate)) <= 7 * DAY);
-      if (duplicate) add("DUPLICATE_INVOICE", `Invoice ${duplicate.invoice_number} was already posted.`, "invoice_number");
+      if (duplicate) add("DUPLICATE_INVOICE", `Invoice ${duplicate.invoice_number} was already posted or approved.`, "invoice_number");
       else if (lookalike) add("POSSIBLE_DUPLICATE", `Invoice ${lookalike.invoice_number} has the same total and a date within a week.`, "invoice_number", "total");
     }
   }
 
+  if (invoiceDate && dueDate && dueDate < invoiceDate) add("DUE_BEFORE_INVOICE", `It is due on ${dueDate}, before its own date ${invoiceDate}.`, "due_date", "invoice_date");
   if (invoiceDate && invoiceDate > ctx.as_of) add("DATE_IN_FUTURE", `The invoice is dated ${invoiceDate}.`, "invoice_date");
 
   const order = po ? ctx.purchase_orders.find((o) => normalizeId(o.number) === normalizeId(po)) : undefined;

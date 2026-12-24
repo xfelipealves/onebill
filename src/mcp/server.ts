@@ -30,7 +30,7 @@ export function buildMcp(options: McpOptions) {
 
   async function postBill(operationId: string, bill: BillArgs, grant: string): Promise<PostBillResult> {
     const check = verifyGrant(grant, operationId, bill, options.publicKey);
-    if (!check.ok) return { outcome: "refused", bill_id: null, reason: check.reason };
+    if (!check.ok) return { outcome: "not_approved", bill_id: null, reason: check.reason };
     try {
       const response = await erp("/bills", { method: "POST", body: JSON.stringify({ external_ref: operationId, bill }) });
       if (response.status === 201 || response.status === 200) {
@@ -50,16 +50,20 @@ export function buildMcp(options: McpOptions) {
     server.registerTool(
       "find_bill",
       {
-        description: "Finds bills in the ERP by the operation that created them, or by supplier. Use it before repeating a post whose outcome is unknown.",
-        inputSchema: z.strictObject({ operation_id: z.string().optional(), supplier_id: z.string().optional() }).refine((q) => q.operation_id || q.supplier_id, "Give an operation_id or a supplier_id."),
+        description: "Finds bills in the ERP by the operation that created them, or by supplier with an invoice number or a total. Use it before repeating a post whose outcome is unknown.",
+        inputSchema: z
+          .strictObject({ operation_id: z.string().optional(), supplier_id: z.string().optional(), invoice_number: z.string().optional(), total_cents: z.int().optional() })
+          .refine((q) => q.operation_id || (q.supplier_id && (q.invoice_number || q.total_cents !== undefined)), "Give an operation_id, or a supplier_id with an invoice_number or a total_cents."),
         outputSchema: FindBillResult,
         annotations: { readOnlyHint: true },
         scopeChallenge: requireScopes("ap:read"),
       },
-      async ({ operation_id, supplier_id }) => {
+      async ({ operation_id, supplier_id, invoice_number, total_cents }) => {
         const query = new URLSearchParams();
         if (operation_id) query.set("external_ref", operation_id);
         if (supplier_id) query.set("supplier_id", supplier_id);
+        if (invoice_number) query.set("invoice_number", invoice_number);
+        if (total_cents !== undefined) query.set("total_cents", String(total_cents));
         const response = await erp(`/bills?${query}`);
         if (!response.ok) throw new Error(`The ERP answered ${response.status}.`);
         const found = FindBillResult.parse(await response.json());

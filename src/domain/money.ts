@@ -1,18 +1,22 @@
 /** Money is an integer number of cents. Floats never hold an amount. */
 export type Cents = number;
 
+const CURRENCY = "(?:[A-Z]{3}|[A-Z]{0,2}[$£€])";
+const AMOUNT = new RegExp(`^(-)?\\s*${CURRENCY}?\\s*(-)?\\s*(\\d{1,3}([.,' ])\\d{3}(?:\\4\\d{3})*|\\d+)([.,])(\\d{2})\\s*${CURRENCY}?$`);
+
 /**
- * Reads one printed amount: `$1,234.50`, `1.234,50 €`, `GBP 976.20`.
- * The last separator with two digits after it is the decimal one. Anything else is null, never a guess.
+ * Reads one printed amount: `$1,234.50`, `1.234,50 €`, `GBP 976.20`, `-$5.00`.
+ * Anything that is not exactly one amount is null: `(5.00)` and `5.00 CR` mean something else, and it does not guess.
  */
 export function parseMoney(text: string): Cents | null {
-  const digits = text.replace(/[^\d.,-]/g, "");
-  const match = /^(-?)(\d{1,3}(?:([.,])\d{3})*|\d+)([.,])(\d{2})$/.exec(digits);
+  const plain = text.replace(/[\u00a0\u2009\u202f]/g, " ").replace(/’/g, "'").replace(/[−–]/g, "-").trim();
+  const match = AMOUNT.exec(plain);
   if (!match) return null;
-  const [, sign, whole = "", thousands, decimal, cents = ""] = match;
-  if (thousands && thousands === decimal) return null;
-  const value = Number(whole.replace(/[.,]/g, "")) * 100 + Number(cents);
-  return Number.isSafeInteger(value) ? (sign ? -value : value) : null;
+  const [, sign, innerSign, whole = "", thousands, decimal, cents = ""] = match;
+  if (thousands === decimal || (sign && innerSign)) return null;
+  const value = Number(whole.replace(/\D/g, "")) * 100 + Number(cents);
+  if (!Number.isSafeInteger(value)) return null;
+  return sign || innerSign ? -value : value;
 }
 
 export function formatCents(cents: Cents): string {

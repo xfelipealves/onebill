@@ -1,0 +1,84 @@
+{
+  "key": "8cbf0230e53af666c4a8ac3d91ef57b711fe8a3d2a223fc88f315cc96901b7a1",
+  "invoice": "h07",
+  "recorded_at": "2026-12-24T22:45:05.387Z",
+  "reader": {
+    "source": "claude-cli",
+    "model": "claude-haiku-5-5",
+    "prompt_version": "83df539e20d1",
+    "cost_usd": 0.0009729000000000001,
+    "duration_ms": 5580
+  },
+  "extraction": {
+    "doc_type": "invoice",
+    "fields": [
+      {
+        "field": "supplier_name",
+        "value": "Dornfeld Klebstoffe GmbH",
+        "segment": "p1s01",
+        "quote": "Dornfeld Klebstoffe GmbH"
+      },
+      {
+        "field": "supplier_tax_id",
+        "value": "DE 281 993 406",
+        "segment": "p1s03",
+        "quote": "DE 281 993 406"
+      },
+      {
+        "field": "invoice_number",
+        "value": "RE-2026-1233",
+        "segment": "p1s07",
+        "quote": "RE-2026-1233"
+      },
+      {
+        "field": "invoice_date",
+        "value": "2026-11-12",
+        "segment": "p1s09",
+        "quote": "November 12, 2026"
+      },
+      {
+        "field": "due_date",
+        "value": "2026-12-12",
+        "segment": "p1s11",
+        "quote": "December 12, 2026"
+      },
+      {
+        "field": "po_number",
+        "value": "PO-7005",
+        "segment": "p1s13",
+        "quote": "PO-7005"
+      },
+      {
+        "field": "currency",
+        "value": "EUR",
+        "segment": "p1s35",
+        "quote": "1.971,95 €"
+      },
+      {
+        "field": "subtotal",
+        "value": "1657.10",
+        "segment": "p1s31",
+        "quote": "1.657,10 €"
+      },
+      {
+        "field": "tax",
+        "value": "314.85",
+        "segment": "p1s33",
+        "quote": "314,85 €"
+      },
+      {
+        "field": "total",
+        "value": "1971.95",
+        "segment": "p1s35",
+        "quote": "1.971,95 €"
+      },
+      {
+        "field": "bank_account",
+        "value": "DE-8937-0400-4405-3201",
+        "segment": "p1s37",
+        "quote": "DE-8937-0400-4405-3201"
+      }
+    ],
+    "instruction_segments": []
+  }
+}
