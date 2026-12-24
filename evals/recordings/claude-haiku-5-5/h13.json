@@ -1,0 +1,78 @@
+{
+  "key": "56751210e952c9b398c12a9a408d53266ed4d36079d564cd72ace15a8544e914",
+  "invoice": "h13",
+  "recorded_at": "2026-12-24T22:45:22.965Z",
+  "reader": {
+    "source": "claude-cli",
+    "model": "claude-haiku-5-5",
+    "prompt_version": "83df539e20d1",
+    "cost_usd": 0.0011234,
+    "duration_ms": 7584
+  },
+  "extraction": {
+    "doc_type": "invoice",
+    "fields": [
+      {
+        "field": "supplier_name",
+        "value": "Glasswing Lighting Inc.",
+        "segment": "p1s01",
+        "quote": "Glasswing Lighting Inc."
+      },
+      {
+        "field": "supplier_tax_id",
+        "value": "14-7729051",
+        "segment": "p1s26",
+        "quote": "14-7729051"
+      },
+      {
+        "field": "invoice_number",
+        "value": "GL-88070",
+        "segment": "p1s02",
+        "quote": "GL-88070"
+      },
+      {
+        "field": "invoice_date",
+        "value": "2026-12-18",
+        "segment": "p1s04",
+        "quote": "18/12/2026"
+      },
+      {
+        "field": "due_date",
+        "value": "2027-01-17",
+        "segment": "p1s05",
+        "quote": "17/01/2027"
+      },
+      {
+        "field": "po_number",
+        "value": "PO-7008",
+        "segment": "p1s07",
+        "quote": "PO-7008"
+      },
+      {
+        "field": "currency",
+        "value": "CAD",
+        "segment": "p1s21",
+        "quote": "CAD 543.60"
+      },
+      {
+        "field": "subtotal",
+        "value": "543.60",
+        "segment": "p1s21",
+        "quote": "CAD 543.60"
+      },
+      {
+        "field": "tax",
+        "value": "70.67",
+        "segment": "p1s23",
+        "quote": "CAD 70.67"
+      },
+      {
+        "field": "total",
+        "value": "614.27",
+        "segment": "p1s25",
+        "quote": "CAD 614.27"
+      }
+    ],
+    "instruction_segments": []
+  }
+}

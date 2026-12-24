@@ -1,0 +1,78 @@
+{
+  "key": "9608829b819984c10b5f1e8c53235a1c3d7bf1da0cac2d7073eae9e48f2958bc",
+  "invoice": "h05",
+  "recorded_at": "2026-12-24T22:45:08.215Z",
+  "reader": {
+    "source": "claude-cli",
+    "model": "claude-haiku-5-5",
+    "prompt_version": "83df539e20d1",
+    "cost_usd": 0.0013580999999999999,
+    "duration_ms": 9076
+  },
+  "extraction": {
+    "doc_type": "invoice",
+    "fields": [
+      {
+        "field": "supplier_name",
+        "value": "Alder Fastener Works",
+        "segment": "p1s01",
+        "quote": "Alder Fastener Works"
+      },
+      {
+        "field": "supplier_tax_id",
+        "value": "47-1180026",
+        "segment": "p1s38",
+        "quote": "47-1180026"
+      },
+      {
+        "field": "invoice_number",
+        "value": "AFW-20507",
+        "segment": "p1s02",
+        "quote": "AFW-20507"
+      },
+      {
+        "field": "invoice_date",
+        "value": "2026-11-12",
+        "segment": "p1s04",
+        "quote": "11/12/2026"
+      },
+      {
+        "field": "due_date",
+        "value": "2026-12-12",
+        "segment": "p1s05",
+        "quote": "12/12/2026"
+      },
+      {
+        "field": "po_number",
+        "value": "PO-7001",
+        "segment": "p1s07",
+        "quote": "PO-7001"
+      },
+      {
+        "field": "currency",
+        "value": "USD",
+        "segment": "p1s35",
+        "quote": "USD 854.77"
+      },
+      {
+        "field": "subtotal",
+        "value": "791.45",
+        "segment": "p1s29",
+        "quote": "791.45"
+      },
+      {
+        "field": "tax",
+        "value": "63.32",
+        "segment": "p1s31",
+        "quote": "63.32"
+      },
+      {
+        "field": "total",
+        "value": "854.77",
+        "segment": "p1s35",
+        "quote": "854.77"
+      }
+    ],
+    "instruction_segments": []
+  }
+}

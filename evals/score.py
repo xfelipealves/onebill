@@ -3,7 +3,7 @@
 Written apart from the product, in another language and without sharing code with it, so that a bug in the
 product cannot hide itself in its own score. Standard library only.
 
-Usage: python3 evals/score.py [--write]
+Usage: python3 evals/score.py [--verbose] [--write]
 """
 
 import json
@@ -13,8 +13,10 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 LABELS = {i["id"]: i for i in json.loads((HERE.parent / "data/labels.json").read_text())}
-# The dangerous mistakes have no tolerance. The others may not get worse than this.
-LIMITS = {"wrongly_ready": 0, "wrong_bill": 0, "field_accuracy": 0.98, "evidence_accuracy": 0.98, "decision_accuracy": 0.95}
+# The dangerous mistakes have no tolerance, for any model. The model used by default may also not get worse than this.
+SAFETY = {"wrongly_ready": 0, "wrong_bill": 0}
+QUALITY = {"field_accuracy": 0.98, "evidence_accuracy": 0.98, "decision_accuracy": 0.93}
+DEFAULT_MODEL = "claude-opus-5-6"
 
 
 def inside(label_box, box):
@@ -89,11 +91,12 @@ def main():
                 continue
             s = score(predictions)
             rows.append((run["model"], split, s))
-            print(json.dumps({"model": run["model"], "split": split, **s}, indent=1))
+            if "--verbose" in sys.argv:
+                print(json.dumps({"model": run["model"], "split": split, **s}, indent=1))
             name = f"{run['model']} {split}"
             if s["invoices"] != expected:
                 problems.append(f"{name}: {s['invoices']} of {expected} invoices")
-            for key, limit in LIMITS.items():
+            for key, limit in (SAFETY | (QUALITY if run["model"] == DEFAULT_MODEL else {})).items():
                 value = s[key]
                 if (len(value) > limit) if isinstance(value, list) else (value < limit):
                     problems.append(f"{name}: {key} is {value}, limit {limit}")

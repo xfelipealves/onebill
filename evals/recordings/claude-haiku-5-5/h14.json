@@ -1,0 +1,78 @@
+{
+  "key": "a159632ec4ddf27a50128d5a876f2eab10003abf4953143beaf372e125ad394c",
+  "invoice": "h14",
+  "recorded_at": "2026-12-24T22:45:21.455Z",
+  "reader": {
+    "source": "claude-cli",
+    "model": "claude-haiku-5-5",
+    "prompt_version": "83df539e20d1",
+    "cost_usd": 0.0010082000000000001,
+    "duration_ms": 6015
+  },
+  "extraction": {
+    "doc_type": "other",
+    "fields": [
+      {
+        "field": "supplier_name",
+        "value": "Dornfeld Klebstoffe GmbH",
+        "segment": "p1s04",
+        "quote": "Dornfeld Klebstoffe GmbH"
+      },
+      {
+        "field": "supplier_tax_id",
+        "value": "DE 281 993 406",
+        "segment": "p1s06",
+        "quote": "DE 281 993 406"
+      },
+      {
+        "field": "invoice_date",
+        "value": "2026-11-20",
+        "segment": "p1s11",
+        "quote": "November 20, 2026"
+      },
+      {
+        "field": "po_number",
+        "value": "PO-7005",
+        "segment": "p1s12",
+        "quote": "PO-7005"
+      },
+      {
+        "field": "due_date",
+        "value": "2026-12-20",
+        "segment": "p2s08",
+        "quote": "December 20, 2026"
+      },
+      {
+        "field": "currency",
+        "value": "EUR",
+        "segment": "p2s03",
+        "quote": "€"
+      },
+      {
+        "field": "subtotal",
+        "value": "1355.60",
+        "segment": "p2s03",
+        "quote": "€1,355.60"
+      },
+      {
+        "field": "tax",
+        "value": "257.56",
+        "segment": "p2s05",
+        "quote": "€257.56"
+      },
+      {
+        "field": "total",
+        "value": "1613.16",
+        "segment": "p2s07",
+        "quote": "€1,613.16"
+      },
+      {
+        "field": "bank_account",
+        "value": "DE-8937-0400-4405-3201",
+        "segment": "p2s09",
+        "quote": "DE-8937-0400-4405-3201"
+      }
+    ],
+    "instruction_segments": []
+  }
+}
