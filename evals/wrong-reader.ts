@@ -1,5 +1,5 @@
 /**
- * What if the model is wrong? Takes a perfect reading of every invoice that should be ready, breaks one field at a
+ * What if the model is wrong? Takes a perfect reading of every invoice that should be ready, breaks it in one way at a
  * time, and counts how many wrong bills the checks would still call ready. No model is involved.
  * Usage: node evals/wrong-reader.ts
  */
@@ -43,13 +43,13 @@ const table: Record<string, { tried: number; ready: number; fields: Partial<Reco
 for (const label of labels.filter((l) => l.expected.decision === "ready")) {
   const segments = await readSegments(pdfOf(label));
   const truth = readPerfectly(label, segments);
-  const right = decide(truth, checkEvidence(truth, segments), master);
+  const right = decide(truth, segments, master);
   for (const [kind, make] of Object.entries(mistakes)) {
     const row = (table[kind] ??= { tried: 0, ready: 0, fields: {} });
     for (const field of truth.fields.filter((f) => !["currency", "supplier_name"].includes(f.field))) {
       for (const wrong of make(field, segments, truth.fields)) {
         const extraction = { ...truth, fields: truth.fields.map((f) => (f === field ? wrong : f)) };
-        const result = decide(extraction, checkEvidence(extraction, segments), master);
+        const result = decide(extraction, segments, master);
         row.tried += 1;
         if (result.decision === "ready" && JSON.stringify(result.bill) !== JSON.stringify(right.bill)) {
           row.ready += 1;
@@ -60,5 +60,20 @@ for (const label of labels.filter((l) => l.expected.decision === "ready")) {
     }
   }
 }
+// Mistakes that are not about one field.
+const count = (kind: string, ready: boolean) => {
+  const row = (table[kind] ??= { tried: 0, ready: 0, fields: {} });
+  row.tried += 1;
+  row.ready += Number(ready);
+};
+for (const label of labels.filter((l) => !l.scanned)) {
+  const segments = await readSegments(pdfOf(label));
+  const truth = readPerfectly(label, segments);
+  if (label.doc_type !== "invoice") count("Another document called an invoice", decide({ ...truth, doc_type: "invoice" }, segments, master).decision === "ready");
+  if (label.expected.decision !== "ready") continue;
+  const other: Partial<Record<FieldName, FieldName>> = { invoice_date: "due_date", due_date: "invoice_date" };
+  const swapped = truth.fields.map((f) => (other[f.field] ? { ...truth.fields.find((g) => g.field === other[f.field])!, field: f.field } : f));
+  count("Invoice date and due date swapped", decide({ ...truth, fields: swapped }, segments, master).decision === "ready");
+}
 console.log("| Mistake put in on purpose | Tried | Still called ready | Where |\n|---|---|---|---|");
-for (const [kind, { tried, ready, fields }] of Object.entries(table)) console.log(`| ${kind} | ${tried} | ${ready} | ${Object.entries(fields).map(([f, n]) => `${f} (${n})`).join(", ") || "none"} |`);
+for (const [kind, { tried, ready, fields }] of Object.entries(table)) console.log(`| ${kind} | ${tried} | ${ready} | ${Object.entries(fields).map(([f, n]) => `${f} (${n})`).join(", ") || (ready ? "" : "none")} |`);

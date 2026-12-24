@@ -31,7 +31,7 @@ def same(field, value, truth):
             return round(float(value) * 100) == round(float(truth) * 100)
         except ValueError:
             return False
-    return "".join(c for c in value.upper() if c.isalnum()) == "".join(c for c in truth.upper() if c.isalnum())
+    return " ".join(value.split()) == " ".join(truth.split())
 
 
 def score(predictions):
@@ -53,7 +53,8 @@ def score(predictions):
                 fields += 1
                 hit = "currency" in answers and answers["currency"]["value"] == label["currency"]
                 right += hit
-                placed += hit  # Every amount on the page shows the currency, so any accepted quote is a right place.
+                # Every amount on the page shows the currency, so any quote that the product accepted is a right place.
+                placed += hit and answers["currency"]["accepted"]
 
         expected = label["expected"]
         if p["decision"] == "ready" and expected["decision"] != "ready":
@@ -88,6 +89,7 @@ def main():
             predictions = [p for p in run["predictions"] if LABELS[p["id"]]["split"] == split]
             expected = sum(1 for i in LABELS.values() if i["split"] == split)
             if not any(p["duration_ms"] for p in predictions):
+                problems.append(f"{run['model']} {split}: no recorded answer matches the current prompt")
                 continue
             s = score(predictions)
             rows.append((run["model"], split, s))
@@ -100,6 +102,9 @@ def main():
                 value = s[key]
                 if (len(value) > limit) if isinstance(value, list) else (value < limit):
                     problems.append(f"{name}: {key} is {value}, limit {limit}")
+
+    if not any(model == DEFAULT_MODEL for model, _, _ in rows):
+        problems.append(f"{DEFAULT_MODEL} was not scored")
 
     if "--write" in sys.argv:
         pct = lambda x: f"{100 * x:.1f}%"

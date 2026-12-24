@@ -31,18 +31,23 @@ node evals/wrong-reader.ts        # what the checks catch when the reader is wro
 
 ## What the checks catch when the reader is wrong
 
-`wrong-reader.ts` takes a perfect reading of the 18 invoices that should be ready, breaks one field at a time, and
-counts how many wrong bills would still be called ready.
+`wrong-reader.ts` takes a perfect reading of the 18 invoices that should be ready, breaks it in one way at a time, and
+counts how many wrong bills would still be called ready. The last row uses the two documents that are not invoices.
 
 | Mistake put in on purpose | Tried | Still called ready | Where |
 |---|---|---|---|
 | Value changed, quote is real | 165 | 0 | none |
 | Value and quote both invented | 165 | 0 | none |
 | Real value, taken from the wrong place | 909 | 34 | invoice_number (34) |
+| Invoice date and due date swapped | 18 | 0 | none |
+| Another document called an invoice | 2 | 0 | none |
 
 The first version let 168 through. That led to two rules: one piece of text cannot be the evidence for two fields, and an
-amount or a date cannot be an identifier. What is left is an invoice number read from some other code on the page, such as
-a product size. No rule here can know that it is wrong. The person who approves sees the marker on the page.
+amount or a date cannot be an identifier. The last two rows came from a review of the code. Without the rules it led to,
+1 of the 18 swapped dates and both of the other documents were called ready.
+
+What is left is an invoice number read from some other code on the page, such as a product size. No rule here can know
+that it is wrong. The person who approves sees the marker on the page.
 
 ## Limits of these numbers
 
