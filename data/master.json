@@ -1,0 +1,29 @@
+{
+  "as_of": "2026-12-01",
+  "buyer": "Harbor & Pine Supply Co.",
+  "suppliers": [
+    { "id": "SUP-01", "name": "Alder Fastener Works", "tax_id": "47-1180026", "currency": "USD", "bank_account": "US-4417-0093-2210", "date_order": "MDY", "status": "active" },
+    { "id": "SUP-02", "name": "Brightwater Packaging", "tax_id": "36-9042217", "currency": "USD", "bank_account": "US-2081-5540-0917", "date_order": "MDY", "status": "active" },
+    { "id": "SUP-03", "name": "Castellan Tools Ltd", "tax_id": "GB 418 2207 95", "currency": "GBP", "bank_account": "GB-60-1612-3141-5926", "date_order": "DMY", "status": "active" },
+    { "id": "SUP-04", "name": "Dornfeld Klebstoffe GmbH", "tax_id": "DE 281 993 406", "currency": "EUR", "bank_account": "DE-8937-0400-4405-3201", "date_order": "DMY", "status": "active" },
+    { "id": "SUP-05", "name": "Eastgate Freight Lines", "tax_id": "82-6610395", "currency": "USD", "bank_account": "US-9034-7718-6605", "date_order": "MDY", "status": "active" },
+    { "id": "SUP-06", "name": "Fennimore Paper Mill", "tax_id": "59-3127748", "currency": "USD", "bank_account": "US-1120-8846-3379", "date_order": "MDY", "status": "blocked" },
+    { "id": "SUP-07", "name": "Glasswing Lighting Inc.", "tax_id": "14-7729051", "currency": "CAD", "bank_account": "CA-0031-6672-1184", "date_order": "DMY", "status": "active" }
+  ],
+  "purchase_orders": [
+    { "number": "PO-7001", "supplier_id": "SUP-01", "currency": "USD", "open_amount": "18500.00" },
+    { "number": "PO-7002", "supplier_id": "SUP-01", "currency": "USD", "open_amount": "1200.00" },
+    { "number": "PO-7003", "supplier_id": "SUP-02", "currency": "USD", "open_amount": "26000.00" },
+    { "number": "PO-7004", "supplier_id": "SUP-03", "currency": "GBP", "open_amount": "14000.00" },
+    { "number": "PO-7005", "supplier_id": "SUP-04", "currency": "EUR", "open_amount": "22000.00" },
+    { "number": "PO-7006", "supplier_id": "SUP-05", "currency": "USD", "open_amount": "9000.00" },
+    { "number": "PO-7007", "supplier_id": "SUP-06", "currency": "USD", "open_amount": "12500.00" },
+    { "number": "PO-7008", "supplier_id": "SUP-07", "currency": "CAD", "open_amount": "16000.00" }
+  ],
+  "posted_bills": [
+    { "supplier_id": "SUP-01", "invoice_number": "AFW-20418", "invoice_date": "2026-11-04", "currency": "USD", "total": "2316.60" },
+    { "supplier_id": "SUP-02", "invoice_number": "BP/11/0093", "invoice_date": "2026-11-12", "currency": "USD", "total": "4125.33" },
+    { "supplier_id": "SUP-05", "invoice_number": "EFL 55120", "invoice_date": "2026-11-18", "currency": "USD", "total": "1840.00" },
+    { "supplier_id": "SUP-03", "invoice_number": "CT-3390", "invoice_date": "2026-11-09", "currency": "GBP", "total": "1512.00" }
+  ]
+}
