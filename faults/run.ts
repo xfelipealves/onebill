@@ -44,6 +44,11 @@ interface Run {
   release: (save: boolean) => Promise<void>;
   approve: () => Promise<void>;
   settled: () => Promise<void>;
+  isSettled: () => Promise<boolean>;
+  /** Waits until a poster has taken the operation for the nth time, or has finished it. */
+  claimed: (attempt: number) => Promise<void>;
+  /** Kills that hit unfinished work. */
+  kills: number;
 }
 interface Scenario {
   id: string;
@@ -92,14 +97,16 @@ const scenarios: Scenario[] = [
     },
   },
   {
-    id: "killed-at-random", title: "The poster is killed three times, at random moments, while the ERP is slow",
+    id: "killed-at-random", title: "The poster is killed up to three times, at random moments of its work, while the ERP is slow",
     play: async (r) => {
       await r.arm({ mode: "slow", delay_ms: 50, times: 99 });
       await r.approve();
-      for (let i = 0; i < 3; i++) {
+      for (let i = 0; i < 3 && !(await r.isSettled()); i++) {
         const victim = await r.start();
-        await sleep(r.between(0, 200));
+        await r.claimed(i + 1);
+        await sleep(r.between(0, i === 0 ? 130 : 25));
         await victim.stop("SIGKILL");
+        if (!(await r.isSettled())) r.kills += 1;
       }
       return [await r.start()];
     },
@@ -166,6 +173,7 @@ interface Result {
   bills: number;
   state: string;
   attempts: number;
+  kills: number;
   ms: number;
 }
 
@@ -192,7 +200,12 @@ async function play(scenario: Scenario, poster: PosterName, index: number, lane:
   const bill = newBill(number);
   const id = crypto.randomUUID();
   const state = async () => (await sql<{ state: string; attempt: number; bill_id: string }[]>`select state, attempt, bill_id from operations where id = ${id}`)[0];
+  const isSettled = async () => ["posted", "parked", "refused"].includes((await state())?.state ?? "");
   const run: Run = {
+    kills: 0,
+    isSettled,
+    // The naive poster holds its row in an open transaction, so nobody else can see that it started. It does so at once.
+    claimed: (attempt) => (poster === "naive" ? sleep(20) : until(`${number} to be claimed`, async () => (await isSettled()) || ((await state())?.attempt ?? 0) >= attempt)),
     between: randomFor(`${scenario.id}/${index}`),
     start: () =>
       poster === "onebill"
@@ -202,7 +215,7 @@ async function play(scenario: Scenario, poster: PosterName, index: number, lane:
     reached: () => until(`${number} to reach the ERP`, async () => (await erpCall(`/_fault?invoice_number=${encodeURIComponent(number)}`)).reached! > 0),
     finished: () => until(`${number} to be saved late`, async () => (await erpCall(`/_fault?invoice_number=${encodeURIComponent(number)}`)).finished! > 0),
     release: async (save) => void (await erpCall("/_fault/release", { invoice_number: number, save })),
-    settled: () => until(`${number} to settle`, async () => ["posted", "parked", "refused"].includes((await state())?.state ?? "")),
+    settled: () => until(`${number} to settle`, isSettled),
     approve: () =>
       sql.begin(async (tx) => {
         const [invoice] = await tx`insert into invoices ${tx({ filename: number, sha256: number, pdf: Buffer.alloc(0), status: "read" })} returning id`;
@@ -219,7 +232,7 @@ async function play(scenario: Scenario, poster: PosterName, index: number, lane:
   await Promise.all(posters.map((p) => p.stop()));
   const [count] = await erpSql<{ n: number }[]>`select count(*)::int as n from bills where invoice_number = ${number}`;
   const end = await state();
-  return { scenario: scenario.id, poster, run: index, bills: count!.n, state: end!.state, attempts: end!.attempt, ms: Math.round(performance.now() - started) };
+  return { scenario: scenario.id, poster, run: index, bills: count!.n, state: end!.state, attempts: end!.attempt, kills: run.kills, ms: Math.round(performance.now() - started) };
 }
 
 /** Calls the ERP tool with the poster's own token, as if the agent itself had been taken over. */
@@ -265,7 +278,7 @@ const erp = await startService("./erp/server.ts", { ERP_DATABASE_URL: erpDb.url,
 const mcp = await startService("./mcp/server.ts", { ERP_URL: ERP, ERP_API_KEY: "erp-key", GRANT_PUBLIC_KEY: keys.publicKey, MCP_READ_TOKEN: "read", MCP_POST_TOKEN: "post", MCP_PORT: "4192", ...TIMES });
 
 // The first requests of a process are slow. They must not look like a fault.
-for (let i = 0; i < 20; i++) await erpClient(MCP, "read", 5000).findBills({ supplier_id: "SUP-01" });
+for (let i = 0; i < 20; i++) await erpClient(MCP, "read", 5000).findBills({ operation_id: "warm-up" });
 
 const started = Date.now();
 const results: Result[] = [];
@@ -308,6 +321,7 @@ if (cli.write && !cli.only) {
     const [naive, one] = [summary(s.id, "naive"), summary(s.id, "onebill")];
     return `| ${s.title} | ${naive.good}/${RUNS} | ${naive.extra} | **${one.good}/${RUNS}** | ${one.extra} |`;
   };
+  const kills = (poster: PosterName) => results.filter((r) => r.poster === poster).reduce((sum, r) => sum + r.kills, 0);
   const head = "| Fault | Naive: one bill | Naive: paid twice | onebill: one bill | onebill: paid twice |\n|---|---|---|---|---|";
   const report = `<!-- Written by faults/run.ts. Do not edit. -->
 # Fault results
@@ -316,6 +330,7 @@ ${new Date(started).toISOString().slice(0, 10)}, ${RUNS} runs per cell, ${result
 Real processes and real signals. Timeouts are shortened (ERP ${TIMES.ERP_TIMEOUT_MS} ms, lease ${TIMES.LEASE_MS} ms). Every run is in [\`results.json\`](results.json).
 
 "One bill" means exactly one bill in the ERP and the operation recorded as posted.
+In the random kills, ${kills("naive")} kills hit unfinished work of the naive poster and ${kills("onebill")} hit onebill.
 
 ${head}
 ${scenarios.filter((s) => !s.limit).map(row).join("\n")}
