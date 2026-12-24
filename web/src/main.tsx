@@ -1,4 +1,4 @@
-import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/mona-sans/wdth.css";
 import "./style.css";
 import { createRoot } from "react-dom/client";
 import { App } from "./app.tsx";
