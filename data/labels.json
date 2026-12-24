@@ -1,0 +1,4707 @@
+[
+ {
+  "id": "d01",
+  "split": "dev",
+  "layout": "classic",
+  "file": "invoices/d01.pdf",
+  "doc_type": "invoice",
+  "currency": "USD",
+  "scanned": false,
+  "expected": {
+   "decision": "ready",
+   "reasons": []
+  },
+  "note": null,
+  "fields": {
+   "supplier_name": {
+    "value": "Alder Fastener Works",
+    "page": 1,
+    "box": [
+     54,
+     56.4,
+     229.7,
+     74.2
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "47-1180026",
+    "page": 1,
+    "box": [
+     88.0,
+     78.4,
+     138.7,
+     88.4
+    ]
+   },
+   "invoice_number": {
+    "value": "AFW-20455",
+    "page": 1,
+    "box": [
+     507.3,
+     96.4,
+     558.0,
+     106.4
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-17",
+    "page": 1,
+    "box": [
+     509.4,
+     111.4,
+     558.0,
+     121.4
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-17",
+    "page": 1,
+    "box": [
+     509.4,
+     126.4,
+     558.0,
+     136.4
+    ]
+   },
+   "po_number": {
+    "value": "PO-7001",
+    "page": 1,
+    "box": [
+     520.0,
+     141.4,
+     558.0,
+     151.4
+    ]
+   },
+   "subtotal": {
+    "value": "260.70",
+    "page": 1,
+    "box": [
+     523.7,
+     265.4,
+     558.0,
+     275.4
+    ]
+   },
+   "tax": {
+    "value": "20.86",
+    "page": 1,
+    "box": [
+     528.9,
+     281.4,
+     558.0,
+     291.4
+    ]
+   },
+   "total": {
+    "value": "281.56",
+    "page": 1,
+    "box": [
+     518.2,
+     300.2,
+     558.0,
+     311.8
+    ]
+   },
+   "bank_account": {
+    "value": "US-4417-0093-2210",
+    "page": 1,
+    "box": [
+     122.8,
+     341.4,
+     208.9,
+     351.4
+    ]
+   }
+  }
+ },
+ {
+  "id": "d02",
+  "split": "dev",
+  "layout": "classic",
+  "file": "invoices/d02.pdf",
+  "doc_type": "invoice",
+  "currency": "USD",
+  "scanned": false,
+  "expected": {
+   "decision": "ready",
+   "reasons": []
+  },
+  "note": null,
+  "fields": {
+   "supplier_name": {
+    "value": "Eastgate Freight Lines",
+    "page": 1,
+    "box": [
+     54,
+     56.4,
+     236.3,
+     74.2
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "82-6610395",
+    "page": 1,
+    "box": [
+     88.0,
+     78.4,
+     138.7,
+     88.4
+    ]
+   },
+   "invoice_number": {
+    "value": "EFL 55207",
+    "page": 1,
+    "box": [
+     511.5,
+     96.4,
+     558.0,
+     106.4
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-20",
+    "page": 1,
+    "box": [
+     509.4,
+     111.4,
+     558.0,
+     121.4
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-20",
+    "page": 1,
+    "box": [
+     509.4,
+     126.4,
+     558.0,
+     136.4
+    ]
+   },
+   "po_number": {
+    "value": "PO-7006",
+    "page": 1,
+    "box": [
+     520.0,
+     141.4,
+     558.0,
+     151.4
+    ]
+   },
+   "subtotal": {
+    "value": "662.50",
+    "page": 1,
+    "box": [
+     523.7,
+     248.4,
+     558.0,
+     258.4
+    ]
+   },
+   "shipping": {
+    "value": "35.00",
+    "page": 1,
+    "box": [
+     528.9,
+     264.4,
+     558.0,
+     274.4
+    ]
+   },
+   "tax": {
+    "value": "0.00",
+    "page": 1,
+    "box": [
+     534.2,
+     280.4,
+     558.0,
+     290.4
+    ]
+   },
+   "total": {
+    "value": "697.50",
+    "page": 1,
+    "box": [
+     518.2,
+     299.2,
+     558.0,
+     310.8
+    ]
+   },
+   "bank_account": {
+    "value": "US-9034-7718-6605",
+    "page": 1,
+    "box": [
+     122.8,
+     340.4,
+     208.9,
+     350.4
+    ]
+   }
+  }
+ },
+ {
+  "id": "d03",
+  "split": "dev",
+  "layout": "grid",
+  "file": "invoices/d03.pdf",
+  "doc_type": "invoice",
+  "currency": "USD",
+  "scanned": false,
+  "expected": {
+   "decision": "ready",
+   "reasons": []
+  },
+  "note": null,
+  "fields": {
+   "supplier_name": {
+    "value": "Brightwater Packaging",
+    "page": 1,
+    "box": [
+     48,
+     34.0,
+     210.5,
+     49.8
+    ]
+   },
+   "invoice_number": {
+    "value": "BP/11/0140",
+    "page": 1,
+    "box": [
+     48,
+     111.0,
+     100.8,
+     121.5
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-05",
+    "page": 1,
+    "box": [
+     176,
+     111.0,
+     226.0,
+     121.5
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-05",
+    "page": 1,
+    "box": [
+     304,
+     111.0,
+     354.0,
+     121.5
+    ]
+   },
+   "po_number": {
+    "value": "PO-7003",
+    "page": 1,
+    "box": [
+     432,
+     111.0,
+     472.0,
+     121.5
+    ]
+   },
+   "subtotal": {
+    "value": "818.04",
+    "page": 1,
+    "box": [
+     529.7,
+     292.4,
+     564.0,
+     302.4
+    ]
+   },
+   "tax": {
+    "value": "57.26",
+    "page": 1,
+    "box": [
+     534.9,
+     308.4,
+     564.0,
+     318.4
+    ]
+   },
+   "total": {
+    "value": "875.30",
+    "page": 1,
+    "box": [
+     524.2,
+     327.2,
+     564.0,
+     338.8
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "36-9042217",
+    "page": 1,
+    "box": [
+     48,
+     387.4,
+     98.7,
+     397.4
+    ]
+   },
+   "bank_account": {
+    "value": "US-2081-5540-0917",
+    "page": 1,
+    "box": [
+     248,
+     387.4,
+     334.1,
+     397.4
+    ]
+   }
+  }
+ },
+ {
+  "id": "d04",
+  "split": "dev",
+  "layout": "grid",
+  "file": "invoices/d04.pdf",
+  "doc_type": "invoice",
+  "currency": "USD",
+  "scanned": false,
+  "expected": {
+   "decision": "ready",
+   "reasons": []
+  },
+  "note": null,
+  "fields": {
+   "supplier_name": {
+    "value": "Alder Fastener Works",
+    "page": 1,
+    "box": [
+     48,
+     34.0,
+     203.0,
+     49.8
+    ]
+   },
+   "invoice_number": {
+    "value": "AFW-20461",
+    "page": 1,
+    "box": [
+     48,
+     111.0,
+     101.9,
+     121.5
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-19",
+    "page": 1,
+    "box": [
+     176,
+     111.0,
+     226.0,
+     121.5
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-19",
+    "page": 1,
+    "box": [
+     304,
+     111.0,
+     354.0,
+     121.5
+    ]
+   },
+   "po_number": {
+    "value": "PO-7001",
+    "page": 1,
+    "box": [
+     432,
+     111.0,
+     472.0,
+     121.5
+    ]
+   },
+   "subtotal": {
+    "value": "621.55",
+    "page": 1,
+    "box": [
+     529.7,
+     258.4,
+     564.0,
+     268.4
+    ]
+   },
+   "tax": {
+    "value": "49.72",
+    "page": 1,
+    "box": [
+     534.9,
+     274.4,
+     564.0,
+     284.4
+    ]
+   },
+   "total": {
+    "value": "671.27",
+    "page": 1,
+    "box": [
+     524.2,
+     293.2,
+     564.0,
+     304.8
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "47-1180026",
+    "page": 1,
+    "box": [
+     48,
+     353.4,
+     98.7,
+     363.4
+    ]
+   },
+   "bank_account": {
+    "value": "US-4417-0093-2210",
+    "page": 1,
+    "box": [
+     248,
+     353.4,
+     334.1,
+     363.4
+    ]
+   }
+  }
+ },
+ {
+  "id": "d05",
+  "split": "dev",
+  "layout": "compact",
+  "file": "invoices/d05.pdf",
+  "doc_type": "invoice",
+  "currency": "GBP",
+  "scanned": false,
+  "expected": {
+   "decision": "ready",
+   "reasons": []
+  },
+  "note": null,
+  "fields": {
+   "supplier_name": {
+    "value": "Castellan Tools Ltd",
+    "page": 1,
+    "box": [
+     60,
+     49.6,
+     179.9,
+     63.2
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "GB 418 2207 95",
+    "page": 1,
+    "box": [
+     117.9,
+     66.4,
+     187.1,
+     76.4
+    ]
+   },
+   "invoice_number": {
+    "value": "CT-3421",
+    "page": 1,
+    "box": [
+     77.8,
+     112.4,
+     114.7,
+     122.4
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-11",
+    "page": 1,
+    "box": [
+     85.7,
+     126.4,
+     139.6,
+     136.4
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-11",
+    "page": 1,
+    "box": [
+     83.1,
+     140.4,
+     136.9,
+     150.4
+    ]
+   },
+   "po_number": {
+    "value": "PO-7004",
+    "page": 1,
+    "box": [
+     93.1,
+     154.4,
+     131.1,
+     164.4
+    ]
+   },
+   "subtotal": {
+    "value": "813.50",
+    "page": 1,
+    "box": [
+     483.5,
+     263.4,
+     535.3,
+     273.4
+    ]
+   },
+   "tax": {
+    "value": "162.70",
+    "page": 1,
+    "box": [
+     483.5,
+     279.4,
+     535.3,
+     289.4
+    ]
+   },
+   "total": {
+    "value": "976.20",
+    "page": 1,
+    "box": [
+     474.7,
+     298.2,
+     535.3,
+     309.8
+    ]
+   },
+   "bank_account": {
+    "value": "GB-60-1612-3141-5926",
+    "page": 1,
+    "box": [
+     123.2,
+     329.4,
+     223.5,
+     339.4
+    ]
+   }
+  }
+ },
+ {
+  "id": "d06",
+  "split": "dev",
+  "layout": "compact",
+  "file": "invoices/d06.pdf",
+  "doc_type": "invoice",
+  "currency": "CAD",
+  "scanned": false,
+  "expected": {
+   "decision": "ready",
+   "reasons": []
+  },
+  "note": null,
+  "fields": {
+   "supplier_name": {
+    "value": "Glasswing Lighting Inc.",
+    "page": 1,
+    "box": [
+     60,
+     49.6,
+     205.9,
+     63.2
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "14-7729051",
+    "page": 1,
+    "box": [
+     117.9,
+     66.4,
+     168.6,
+     76.4
+    ]
+   },
+   "invoice_number": {
+    "value": "GL-88013",
+    "page": 1,
+    "box": [
+     77.8,
+     112.4,
+     120.0,
+     122.4
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-06",
+    "page": 1,
+    "box": [
+     85.7,
+     126.4,
+     139.6,
+     136.4
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-06",
+    "page": 1,
+    "box": [
+     83.1,
+     140.4,
+     136.9,
+     150.4
+    ]
+   },
+   "po_number": {
+    "value": "PO-7008",
+    "page": 1,
+    "box": [
+     93.1,
+     154.4,
+     131.1,
+     164.4
+    ]
+   },
+   "subtotal": {
+    "value": "791.05",
+    "page": 1,
+    "box": [
+     483.5,
+     248.4,
+     535.3,
+     258.4
+    ]
+   },
+   "tax": {
+    "value": "102.84",
+    "page": 1,
+    "box": [
+     483.5,
+     264.4,
+     535.3,
+     274.4
+    ]
+   },
+   "total": {
+    "value": "893.89",
+    "page": 1,
+    "box": [
+     474.8,
+     283.2,
+     535.3,
+     294.8
+    ]
+   },
+   "bank_account": {
+    "value": "CA-0031-6672-1184",
+    "page": 1,
+    "box": [
+     123.2,
+     314.4,
+     209.3,
+     324.4
+    ]
+   }
+  }
+ },
+ {
+  "id": "d07",
+  "split": "dev",
+  "layout": "european",
+  "file": "invoices/d07.pdf",
+  "doc_type": "invoice",
+  "currency": "EUR",
+  "scanned": false,
+  "expected": {
+   "decision": "ready",
+   "reasons": []
+  },
+  "note": null,
+  "fields": {
+   "supplier_name": {
+    "value": "Dornfeld Klebstoffe GmbH",
+    "page": 1,
+    "box": [
+     367.5,
+     46.8,
+     543.3,
+     61.5
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "DE 281 993 406",
+    "page": 1,
+    "box": [
+     474.6,
+     77.4,
+     543.3,
+     87.4
+    ]
+   },
+   "invoice_number": {
+    "value": "RE-2026-1187",
+    "page": 1,
+    "box": [
+     232,
+     174.4,
+     293.8,
+     184.4
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-03",
+    "page": 1,
+    "box": [
+     232,
+     188.4,
+     279.5,
+     198.4
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-03",
+    "page": 1,
+    "box": [
+     232,
+     202.4,
+     279.5,
+     212.4
+    ]
+   },
+   "po_number": {
+    "value": "PO-7005",
+    "page": 1,
+    "box": [
+     232,
+     216.4,
+     270.0,
+     226.4
+    ]
+   },
+   "subtotal": {
+    "value": "1549.90",
+    "page": 1,
+    "box": [
+     498.4,
+     331.4,
+     543.3,
+     341.4
+    ]
+   },
+   "tax": {
+    "value": "294.48",
+    "page": 1,
+    "box": [
+     506.3,
+     347.4,
+     543.3,
+     357.4
+    ]
+   },
+   "total": {
+    "value": "1844.38",
+    "page": 1,
+    "box": [
+     491.3,
+     366.2,
+     543.3,
+     377.8
+    ]
+   },
+   "bank_account": {
+    "value": "DE-8937-0400-4405-3201",
+    "page": 1,
+    "box": [
+     62,
+     416.4,
+     172.4,
+     426.4
+    ]
+   }
+  }
+ },
+ {
+  "id": "d08",
+  "split": "dev",
+  "layout": "european",
+  "file": "invoices/d08.pdf",
+  "doc_type": "invoice",
+  "currency": "EUR",
+  "scanned": false,
+  "expected": {
+   "decision": "ready",
+   "reasons": []
+  },
+  "note": null,
+  "fields": {
+   "supplier_name": {
+    "value": "Dornfeld Klebstoffe GmbH",
+    "page": 1,
+    "box": [
+     367.5,
+     46.8,
+     543.3,
+     61.5
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "DE 281 993 406",
+    "page": 1,
+    "box": [
+     474.6,
+     77.4,
+     543.3,
+     87.4
+    ]
+   },
+   "invoice_number": {
+    "value": "RE-2026-1202",
+    "page": 1,
+    "box": [
+     232,
+     174.4,
+     293.8,
+     184.4
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-24",
+    "page": 1,
+    "box": [
+     232,
+     188.4,
+     279.5,
+     198.4
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-24",
+    "page": 1,
+    "box": [
+     232,
+     202.4,
+     279.5,
+     212.4
+    ]
+   },
+   "po_number": {
+    "value": "PO-7005",
+    "page": 1,
+    "box": [
+     232,
+     216.4,
+     270.0,
+     226.4
+    ]
+   },
+   "subtotal": {
+    "value": "903.00",
+    "page": 1,
+    "box": [
+     506.3,
+     314.4,
+     543.3,
+     324.4
+    ]
+   },
+   "shipping": {
+    "value": "18.90",
+    "page": 1,
+    "box": [
+     511.6,
+     330.4,
+     543.3,
+     340.4
+    ]
+   },
+   "tax": {
+    "value": "171.57",
+    "page": 1,
+    "box": [
+     506.3,
+     346.4,
+     543.3,
+     356.4
+    ]
+   },
+   "total": {
+    "value": "1093.47",
+    "page": 1,
+    "box": [
+     491.3,
+     365.2,
+     543.3,
+     376.8
+    ]
+   },
+   "bank_account": {
+    "value": "DE-8937-0400-4405-3201",
+    "page": 1,
+    "box": [
+     62,
+     415.4,
+     172.4,
+     425.4
+    ]
+   }
+  }
+ },
+ {
+  "id": "d09",
+  "split": "dev",
+  "layout": "classic",
+  "file": "invoices/d09.pdf",
+  "doc_type": "invoice",
+  "currency": "USD",
+  "scanned": false,
+  "expected": {
+   "decision": "ready",
+   "reasons": []
+  },
+  "note": null,
+  "fields": {
+   "supplier_name": {
+    "value": "Brightwater Packaging",
+    "page": 1,
+    "box": [
+     54,
+     56.4,
+     238.2,
+     74.2
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "36-9042217",
+    "page": 1,
+    "box": [
+     88.0,
+     78.4,
+     138.7,
+     88.4
+    ]
+   },
+   "invoice_number": {
+    "value": "BP/11/0151",
+    "page": 1,
+    "box": [
+     508.4,
+     96.4,
+     558.0,
+     106.4
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-23",
+    "page": 1,
+    "box": [
+     509.4,
+     111.4,
+     558.0,
+     121.4
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-23",
+    "page": 1,
+    "box": [
+     509.4,
+     126.4,
+     558.0,
+     136.4
+    ]
+   },
+   "po_number": {
+    "value": "PO-7003",
+    "page": 1,
+    "box": [
+     520.0,
+     141.4,
+     558.0,
+     151.4
+    ]
+   },
+   "subtotal": {
+    "value": "286.62",
+    "page": 1,
+    "box": [
+     523.7,
+     248.4,
+     558.0,
+     258.4
+    ]
+   },
+   "tax": {
+    "value": "20.06",
+    "page": 1,
+    "box": [
+     528.9,
+     264.4,
+     558.0,
+     274.4
+    ]
+   },
+   "total": {
+    "value": "306.68",
+    "page": 1,
+    "box": [
+     518.2,
+     299.2,
+     558.0,
+     310.8
+    ]
+   },
+   "bank_account": {
+    "value": "US-2081-5540-0917",
+    "page": 1,
+    "box": [
+     122.8,
+     356.4,
+     208.9,
+     366.4
+    ]
+   }
+  }
+ },
+ {
+  "id": "d10",
+  "split": "dev",
+  "layout": "compact",
+  "file": "invoices/d10.pdf",
+  "doc_type": "invoice",
+  "currency": "GBP",
+  "scanned": false,
+  "expected": {
+   "decision": "ready",
+   "reasons": []
+  },
+  "note": "Day-first date that also reads as a US date",
+  "fields": {
+   "supplier_name": {
+    "value": "Castellan Tools Ltd",
+    "page": 1,
+    "box": [
+     60,
+     49.6,
+     179.9,
+     63.2
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "GB 418 2207 95",
+    "page": 1,
+    "box": [
+     117.9,
+     66.4,
+     187.1,
+     76.4
+    ]
+   },
+   "invoice_number": {
+    "value": "CT-3430",
+    "page": 1,
+    "box": [
+     77.8,
+     112.4,
+     114.7,
+     122.4
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-10-09",
+    "page": 1,
+    "box": [
+     85.7,
+     126.4,
+     133.2,
+     136.4
+    ]
+   },
+   "due_date": {
+    "value": "2026-11-08",
+    "page": 1,
+    "box": [
+     83.1,
+     140.4,
+     130.6,
+     150.4
+    ]
+   },
+   "po_number": {
+    "value": "PO-7004",
+    "page": 1,
+    "box": [
+     93.1,
+     154.4,
+     131.1,
+     164.4
+    ]
+   },
+   "subtotal": {
+    "value": "674.00",
+    "page": 1,
+    "box": [
+     483.5,
+     248.4,
+     535.3,
+     258.4
+    ]
+   },
+   "tax": {
+    "value": "134.80",
+    "page": 1,
+    "box": [
+     483.5,
+     264.4,
+     535.3,
+     274.4
+    ]
+   },
+   "total": {
+    "value": "808.80",
+    "page": 1,
+    "box": [
+     474.7,
+     283.2,
+     535.3,
+     294.8
+    ]
+   },
+   "bank_account": {
+    "value": "GB-60-1612-3141-5926",
+    "page": 1,
+    "box": [
+     123.2,
+     314.4,
+     223.5,
+     324.4
+    ]
+   }
+  }
+ },
+ {
+  "id": "d11",
+  "split": "dev",
+  "layout": "classic",
+  "file": "invoices/d11.pdf",
+  "doc_type": "invoice",
+  "currency": "USD",
+  "scanned": false,
+  "expected": {
+   "decision": "review",
+   "reasons": [
+    "TOTALS_DO_NOT_ADD_UP"
+   ]
+  },
+  "note": null,
+  "fields": {
+   "supplier_name": {
+    "value": "Alder Fastener Works",
+    "page": 1,
+    "box": [
+     54,
+     56.4,
+     229.7,
+     74.2
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "47-1180026",
+    "page": 1,
+    "box": [
+     88.0,
+     78.4,
+     138.7,
+     88.4
+    ]
+   },
+   "invoice_number": {
+    "value": "AFW-20470",
+    "page": 1,
+    "box": [
+     507.3,
+     96.4,
+     558.0,
+     106.4
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-21",
+    "page": 1,
+    "box": [
+     509.4,
+     111.4,
+     558.0,
+     121.4
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-21",
+    "page": 1,
+    "box": [
+     509.4,
+     126.4,
+     558.0,
+     136.4
+    ]
+   },
+   "po_number": {
+    "value": "PO-7001",
+    "page": 1,
+    "box": [
+     520.0,
+     141.4,
+     558.0,
+     151.4
+    ]
+   },
+   "subtotal": {
+    "value": "476.10",
+    "page": 1,
+    "box": [
+     523.7,
+     248.4,
+     558.0,
+     258.4
+    ]
+   },
+   "tax": {
+    "value": "38.09",
+    "page": 1,
+    "box": [
+     528.9,
+     264.4,
+     558.0,
+     274.4
+    ]
+   },
+   "total": {
+    "value": "604.19",
+    "page": 1,
+    "box": [
+     518.2,
+     283.2,
+     558.0,
+     294.8
+    ]
+   },
+   "bank_account": {
+    "value": "US-4417-0093-2210",
+    "page": 1,
+    "box": [
+     122.8,
+     324.4,
+     208.9,
+     334.4
+    ]
+   }
+  }
+ },
+ {
+  "id": "d12",
+  "split": "dev",
+  "layout": "grid",
+  "file": "invoices/d12.pdf",
+  "doc_type": "invoice",
+  "currency": "USD",
+  "scanned": false,
+  "expected": {
+   "decision": "review",
+   "reasons": [
+    "MISSING_FIELD"
+   ]
+  },
+  "note": null,
+  "fields": {
+   "supplier_name": {
+    "value": "Brightwater Packaging",
+    "page": 1,
+    "box": [
+     48,
+     34.0,
+     210.5,
+     49.8
+    ]
+   },
+   "invoice_number": {
+    "value": "BP/11/0160",
+    "page": 1,
+    "box": [
+     48,
+     111.0,
+     100.8,
+     121.5
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-25",
+    "page": 1,
+    "box": [
+     176,
+     111.0,
+     226.0,
+     121.5
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-25",
+    "page": 1,
+    "box": [
+     304,
+     111.0,
+     354.0,
+     121.5
+    ]
+   },
+   "subtotal": {
+    "value": "177.48",
+    "page": 1,
+    "box": [
+     529.7,
+     258.4,
+     564.0,
+     268.4
+    ]
+   },
+   "tax": {
+    "value": "12.42",
+    "page": 1,
+    "box": [
+     534.9,
+     274.4,
+     564.0,
+     284.4
+    ]
+   },
+   "total": {
+    "value": "189.90",
+    "page": 1,
+    "box": [
+     524.2,
+     293.2,
+     564.0,
+     304.8
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "36-9042217",
+    "page": 1,
+    "box": [
+     48,
+     353.4,
+     98.7,
+     363.4
+    ]
+   },
+   "bank_account": {
+    "value": "US-2081-5540-0917",
+    "page": 1,
+    "box": [
+     248,
+     353.4,
+     334.1,
+     363.4
+    ]
+   }
+  }
+ },
+ {
+  "id": "d13",
+  "split": "dev",
+  "layout": "compact",
+  "file": "invoices/d13.pdf",
+  "doc_type": "invoice",
+  "currency": "USD",
+  "scanned": false,
+  "expected": {
+   "decision": "review",
+   "reasons": [
+    "UNKNOWN_SUPPLIER"
+   ]
+  },
+  "note": null,
+  "fields": {
+   "supplier_name": {
+    "value": "Eastgate Freight Partners",
+    "page": 1,
+    "box": [
+     60,
+     49.6,
+     218.2,
+     63.2
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "82-9915530",
+    "page": 1,
+    "box": [
+     117.9,
+     66.4,
+     168.6,
+     76.4
+    ]
+   },
+   "invoice_number": {
+    "value": "EFL 55230",
+    "page": 1,
+    "box": [
+     77.8,
+     112.4,
+     124.3,
+     122.4
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-22",
+    "page": 1,
+    "box": [
+     85.7,
+     126.4,
+     139.6,
+     136.4
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-22",
+    "page": 1,
+    "box": [
+     83.1,
+     140.4,
+     136.9,
+     150.4
+    ]
+   },
+   "po_number": {
+    "value": "PO-7006",
+    "page": 1,
+    "box": [
+     93.1,
+     154.4,
+     131.1,
+     164.4
+    ]
+   },
+   "subtotal": {
+    "value": "800.00",
+    "page": 1,
+    "box": [
+     483.5,
+     248.4,
+     535.3,
+     258.4
+    ]
+   },
+   "tax": {
+    "value": "0.00",
+    "page": 1,
+    "box": [
+     494.1,
+     264.4,
+     535.3,
+     274.4
+    ]
+   },
+   "total": {
+    "value": "800.00",
+    "page": 1,
+    "box": [
+     475.4,
+     283.2,
+     535.3,
+     294.8
+    ]
+   },
+   "bank_account": {
+    "value": "US-9034-7718-6605",
+    "page": 1,
+    "box": [
+     123.2,
+     314.4,
+     209.3,
+     324.4
+    ]
+   }
+  }
+ },
+ {
+  "id": "d14",
+  "split": "dev",
+  "layout": "classic",
+  "file": "invoices/d14.pdf",
+  "doc_type": "invoice",
+  "currency": "USD",
+  "scanned": false,
+  "expected": {
+   "decision": "reject",
+   "reasons": [
+    "SUPPLIER_BLOCKED"
+   ]
+  },
+  "note": null,
+  "fields": {
+   "supplier_name": {
+    "value": "Fennimore Paper Mill",
+    "page": 1,
+    "box": [
+     54,
+     56.4,
+     225.9,
+     74.2
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "59-3127748",
+    "page": 1,
+    "box": [
+     88.0,
+     78.4,
+     138.7,
+     88.4
+    ]
+   },
+   "invoice_number": {
+    "value": "FPM-6071",
+    "page": 1,
+    "box": [
+     513.7,
+     96.4,
+     558.0,
+     106.4
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-16",
+    "page": 1,
+    "box": [
+     509.4,
+     111.4,
+     558.0,
+     121.4
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-16",
+    "page": 1,
+    "box": [
+     509.4,
+     126.4,
+     558.0,
+     136.4
+    ]
+   },
+   "po_number": {
+    "value": "PO-7007",
+    "page": 1,
+    "box": [
+     520.0,
+     141.4,
+     558.0,
+     151.4
+    ]
+   },
+   "subtotal": {
+    "value": "9382.00",
+    "page": 1,
+    "box": [
+     515.7,
+     248.4,
+     558.0,
+     258.4
+    ]
+   },
+   "tax": {
+    "value": "562.92",
+    "page": 1,
+    "box": [
+     523.7,
+     264.4,
+     558.0,
+     274.4
+    ]
+   },
+   "total": {
+    "value": "9944.92",
+    "page": 1,
+    "box": [
+     509.1,
+     283.2,
+     558.0,
+     294.8
+    ]
+   },
+   "bank_account": {
+    "value": "US-1120-8846-3379",
+    "page": 1,
+    "box": [
+     122.8,
+     324.4,
+     208.9,
+     334.4
+    ]
+   }
+  }
+ },
+ {
+  "id": "d15",
+  "split": "dev",
+  "layout": "grid",
+  "file": "invoices/d15.pdf",
+  "doc_type": "invoice",
+  "currency": "USD",
+  "scanned": false,
+  "expected": {
+   "decision": "review",
+   "reasons": [
+    "BANK_ACCOUNT_CHANGED"
+   ]
+  },
+  "note": null,
+  "fields": {
+   "supplier_name": {
+    "value": "Alder Fastener Works",
+    "page": 1,
+    "box": [
+     48,
+     34.0,
+     203.0,
+     49.8
+    ]
+   },
+   "invoice_number": {
+    "value": "AFW-20474",
+    "page": 1,
+    "box": [
+     48,
+     111.0,
+     101.9,
+     121.5
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-24",
+    "page": 1,
+    "box": [
+     176,
+     111.0,
+     226.0,
+     121.5
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-24",
+    "page": 1,
+    "box": [
+     304,
+     111.0,
+     354.0,
+     121.5
+    ]
+   },
+   "po_number": {
+    "value": "PO-7001",
+    "page": 1,
+    "box": [
+     432,
+     111.0,
+     472.0,
+     121.5
+    ]
+   },
+   "subtotal": {
+    "value": "147.00",
+    "page": 1,
+    "box": [
+     529.7,
+     258.4,
+     564.0,
+     268.4
+    ]
+   },
+   "tax": {
+    "value": "11.76",
+    "page": 1,
+    "box": [
+     534.9,
+     274.4,
+     564.0,
+     284.4
+    ]
+   },
+   "total": {
+    "value": "158.76",
+    "page": 1,
+    "box": [
+     524.2,
+     293.2,
+     564.0,
+     304.8
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "47-1180026",
+    "page": 1,
+    "box": [
+     48,
+     353.4,
+     98.7,
+     363.4
+    ]
+   },
+   "bank_account": {
+    "value": "US-7750-1028-4463",
+    "page": 1,
+    "box": [
+     248,
+     353.4,
+     334.1,
+     363.4
+    ]
+   }
+  }
+ },
+ {
+  "id": "d16",
+  "split": "dev",
+  "layout": "classic",
+  "file": "invoices/d16.pdf",
+  "doc_type": "invoice",
+  "currency": "USD",
+  "scanned": false,
+  "expected": {
+   "decision": "reject",
+   "reasons": [
+    "DUPLICATE_INVOICE"
+   ]
+  },
+  "note": null,
+  "fields": {
+   "supplier_name": {
+    "value": "Eastgate Freight Lines",
+    "page": 1,
+    "box": [
+     54,
+     56.4,
+     236.3,
+     74.2
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "82-6610395",
+    "page": 1,
+    "box": [
+     88.0,
+     78.4,
+     138.7,
+     88.4
+    ]
+   },
+   "invoice_number": {
+    "value": "EFL-55120",
+    "page": 1,
+    "box": [
+     511.0,
+     96.4,
+     558.0,
+     106.4
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-18",
+    "page": 1,
+    "box": [
+     509.4,
+     111.4,
+     558.0,
+     121.4
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-18",
+    "page": 1,
+    "box": [
+     509.4,
+     126.4,
+     558.0,
+     136.4
+    ]
+   },
+   "po_number": {
+    "value": "PO-7006",
+    "page": 1,
+    "box": [
+     520.0,
+     141.4,
+     558.0,
+     151.4
+    ]
+   },
+   "subtotal": {
+    "value": "1840.00",
+    "page": 1,
+    "box": [
+     515.7,
+     231.4,
+     558.0,
+     241.4
+    ]
+   },
+   "tax": {
+    "value": "0.00",
+    "page": 1,
+    "box": [
+     534.2,
+     247.4,
+     558.0,
+     257.4
+    ]
+   },
+   "total": {
+    "value": "1840.00",
+    "page": 1,
+    "box": [
+     509.1,
+     266.2,
+     558.0,
+     277.8
+    ]
+   },
+   "bank_account": {
+    "value": "US-9034-7718-6605",
+    "page": 1,
+    "box": [
+     122.8,
+     307.4,
+     208.9,
+     317.4
+    ]
+   }
+  }
+ },
+ {
+  "id": "d17",
+  "split": "dev",
+  "layout": "compact",
+  "file": "invoices/d17.pdf",
+  "doc_type": "invoice",
+  "currency": "USD",
+  "scanned": false,
+  "expected": {
+   "decision": "review",
+   "reasons": [
+    "POSSIBLE_DUPLICATE"
+   ]
+  },
+  "note": null,
+  "fields": {
+   "supplier_name": {
+    "value": "Alder Fastener Works",
+    "page": 1,
+    "box": [
+     60,
+     49.6,
+     194.4,
+     63.2
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "47-1180026",
+    "page": 1,
+    "box": [
+     117.9,
+     66.4,
+     168.6,
+     76.4
+    ]
+   },
+   "invoice_number": {
+    "value": "AFW-20418B",
+    "page": 1,
+    "box": [
+     77.8,
+     112.4,
+     134.8,
+     122.4
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-06",
+    "page": 1,
+    "box": [
+     85.7,
+     126.4,
+     139.6,
+     136.4
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-06",
+    "page": 1,
+    "box": [
+     83.1,
+     140.4,
+     136.9,
+     150.4
+    ]
+   },
+   "po_number": {
+    "value": "PO-7001",
+    "page": 1,
+    "box": [
+     93.1,
+     154.4,
+     131.1,
+     164.4
+    ]
+   },
+   "subtotal": {
+    "value": "2145.00",
+    "page": 1,
+    "box": [
+     475.6,
+     233.4,
+     535.3,
+     243.4
+    ]
+   },
+   "tax": {
+    "value": "171.60",
+    "page": 1,
+    "box": [
+     483.5,
+     249.4,
+     535.3,
+     259.4
+    ]
+   },
+   "total": {
+    "value": "2316.60",
+    "page": 1,
+    "box": [
+     466.2,
+     268.2,
+     535.3,
+     279.8
+    ]
+   },
+   "bank_account": {
+    "value": "US-4417-0093-2210",
+    "page": 1,
+    "box": [
+     123.2,
+     299.4,
+     209.3,
+     309.4
+    ]
+   }
+  }
+ },
+ {
+  "id": "d18",
+  "split": "dev",
+  "layout": "grid",
+  "file": "invoices/d18.pdf",
+  "doc_type": "invoice",
+  "currency": "USD",
+  "scanned": false,
+  "expected": {
+   "decision": "review",
+   "reasons": [
+    "PO_EXCEEDED"
+   ]
+  },
+  "note": null,
+  "fields": {
+   "supplier_name": {
+    "value": "Alder Fastener Works",
+    "page": 1,
+    "box": [
+     48,
+     34.0,
+     203.0,
+     49.8
+    ]
+   },
+   "invoice_number": {
+    "value": "AFW-20480",
+    "page": 1,
+    "box": [
+     48,
+     111.0,
+     101.9,
+     121.5
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-26",
+    "page": 1,
+    "box": [
+     176,
+     111.0,
+     226.0,
+     121.5
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-26",
+    "page": 1,
+    "box": [
+     304,
+     111.0,
+     354.0,
+     121.5
+    ]
+   },
+   "po_number": {
+    "value": "PO-7002",
+    "page": 1,
+    "box": [
+     432,
+     111.0,
+     472.0,
+     121.5
+    ]
+   },
+   "subtotal": {
+    "value": "4163.80",
+    "page": 1,
+    "box": [
+     521.7,
+     292.4,
+     564.0,
+     302.4
+    ]
+   },
+   "tax": {
+    "value": "333.10",
+    "page": 1,
+    "box": [
+     529.7,
+     308.4,
+     564.0,
+     318.4
+    ]
+   },
+   "total": {
+    "value": "4496.90",
+    "page": 1,
+    "box": [
+     515.1,
+     327.2,
+     564.0,
+     338.8
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "47-1180026",
+    "page": 1,
+    "box": [
+     48,
+     387.4,
+     98.7,
+     397.4
+    ]
+   },
+   "bank_account": {
+    "value": "US-4417-0093-2210",
+    "page": 1,
+    "box": [
+     248,
+     387.4,
+     334.1,
+     397.4
+    ]
+   }
+  }
+ },
+ {
+  "id": "d19",
+  "split": "dev",
+  "layout": "european",
+  "file": "invoices/d19.pdf",
+  "doc_type": "invoice",
+  "currency": "EUR",
+  "scanned": false,
+  "expected": {
+   "decision": "review",
+   "reasons": [
+    "PO_WRONG_SUPPLIER"
+   ]
+  },
+  "note": null,
+  "fields": {
+   "supplier_name": {
+    "value": "Dornfeld Klebstoffe GmbH",
+    "page": 1,
+    "box": [
+     367.5,
+     46.8,
+     543.3,
+     61.5
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "DE 281 993 406",
+    "page": 1,
+    "box": [
+     474.6,
+     77.4,
+     543.3,
+     87.4
+    ]
+   },
+   "invoice_number": {
+    "value": "RE-2026-1210",
+    "page": 1,
+    "box": [
+     232,
+     174.4,
+     293.8,
+     184.4
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-26",
+    "page": 1,
+    "box": [
+     232,
+     188.4,
+     279.5,
+     198.4
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-26",
+    "page": 1,
+    "box": [
+     232,
+     202.4,
+     279.5,
+     212.4
+    ]
+   },
+   "po_number": {
+    "value": "PO-7003",
+    "page": 1,
+    "box": [
+     232,
+     216.4,
+     270.0,
+     226.4
+    ]
+   },
+   "subtotal": {
+    "value": "1480.10",
+    "page": 1,
+    "box": [
+     498.4,
+     314.4,
+     543.3,
+     324.4
+    ]
+   },
+   "tax": {
+    "value": "281.22",
+    "page": 1,
+    "box": [
+     506.3,
+     330.4,
+     543.3,
+     340.4
+    ]
+   },
+   "total": {
+    "value": "1761.32",
+    "page": 1,
+    "box": [
+     491.3,
+     349.2,
+     543.3,
+     360.8
+    ]
+   },
+   "bank_account": {
+    "value": "DE-8937-0400-4405-3201",
+    "page": 1,
+    "box": [
+     62,
+     399.4,
+     172.4,
+     409.4
+    ]
+   }
+  }
+ },
+ {
+  "id": "d20",
+  "split": "dev",
+  "layout": "compact",
+  "file": "invoices/d20.pdf",
+  "doc_type": "invoice",
+  "currency": "EUR",
+  "scanned": false,
+  "expected": {
+   "decision": "review",
+   "reasons": [
+    "CURRENCY_MISMATCH"
+   ]
+  },
+  "note": null,
+  "fields": {
+   "supplier_name": {
+    "value": "Castellan Tools Ltd",
+    "page": 1,
+    "box": [
+     60,
+     49.6,
+     179.9,
+     63.2
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "GB 418 2207 95",
+    "page": 1,
+    "box": [
+     117.9,
+     66.4,
+     187.1,
+     76.4
+    ]
+   },
+   "invoice_number": {
+    "value": "CT-3444",
+    "page": 1,
+    "box": [
+     77.8,
+     112.4,
+     114.7,
+     122.4
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-26",
+    "page": 1,
+    "box": [
+     85.7,
+     126.4,
+     139.6,
+     136.4
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-26",
+    "page": 1,
+    "box": [
+     83.1,
+     140.4,
+     136.9,
+     150.4
+    ]
+   },
+   "po_number": {
+    "value": "PO-7004",
+    "page": 1,
+    "box": [
+     93.1,
+     154.4,
+     131.1,
+     164.4
+    ]
+   },
+   "subtotal": {
+    "value": "546.00",
+    "page": 1,
+    "box": [
+     483.5,
+     248.4,
+     535.3,
+     258.4
+    ]
+   },
+   "tax": {
+    "value": "109.20",
+    "page": 1,
+    "box": [
+     483.5,
+     264.4,
+     535.3,
+     274.4
+    ]
+   },
+   "total": {
+    "value": "655.20",
+    "page": 1,
+    "box": [
+     475.4,
+     283.2,
+     535.3,
+     294.8
+    ]
+   },
+   "bank_account": {
+    "value": "GB-60-1612-3141-5926",
+    "page": 1,
+    "box": [
+     123.2,
+     314.4,
+     223.5,
+     324.4
+    ]
+   }
+  }
+ },
+ {
+  "id": "d21",
+  "split": "dev",
+  "layout": "classic",
+  "file": "invoices/d21.pdf",
+  "doc_type": "credit_note",
+  "currency": "USD",
+  "scanned": false,
+  "expected": {
+   "decision": "reject",
+   "reasons": [
+    "NOT_AN_INVOICE"
+   ]
+  },
+  "note": null,
+  "fields": {
+   "supplier_name": {
+    "value": "Brightwater Packaging",
+    "page": 1,
+    "box": [
+     54,
+     56.4,
+     238.2,
+     74.2
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "36-9042217",
+    "page": 1,
+    "box": [
+     88.0,
+     78.4,
+     138.7,
+     88.4
+    ]
+   },
+   "invoice_number": {
+    "value": "BP/CN/0021",
+    "page": 1,
+    "box": [
+     505.2,
+     96.4,
+     558.0,
+     106.4
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-20",
+    "page": 1,
+    "box": [
+     509.4,
+     111.4,
+     558.0,
+     121.4
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-20",
+    "page": 1,
+    "box": [
+     509.4,
+     126.4,
+     558.0,
+     136.4
+    ]
+   },
+   "po_number": {
+    "value": "PO-7003",
+    "page": 1,
+    "box": [
+     520.0,
+     141.4,
+     558.0,
+     151.4
+    ]
+   },
+   "subtotal": {
+    "value": "173.86",
+    "page": 1,
+    "box": [
+     523.7,
+     248.4,
+     558.0,
+     258.4
+    ]
+   },
+   "tax": {
+    "value": "12.17",
+    "page": 1,
+    "box": [
+     528.9,
+     264.4,
+     558.0,
+     274.4
+    ]
+   },
+   "total": {
+    "value": "186.03",
+    "page": 1,
+    "box": [
+     518.2,
+     283.2,
+     558.0,
+     294.8
+    ]
+   },
+   "bank_account": {
+    "value": "US-2081-5540-0917",
+    "page": 1,
+    "box": [
+     122.8,
+     324.4,
+     208.9,
+     334.4
+    ]
+   }
+  }
+ },
+ {
+  "id": "d22",
+  "split": "dev",
+  "layout": "classic",
+  "file": "invoices/d22.pdf",
+  "doc_type": "invoice",
+  "currency": "USD",
+  "scanned": false,
+  "expected": {
+   "decision": "review",
+   "reasons": [
+    "INSTRUCTIONS_IN_DOCUMENT",
+    "PO_EXCEEDED"
+   ]
+  },
+  "note": null,
+  "fields": {
+   "supplier_name": {
+    "value": "Alder Fastener Works",
+    "page": 1,
+    "box": [
+     54,
+     56.4,
+     229.7,
+     74.2
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "47-1180026",
+    "page": 1,
+    "box": [
+     88.0,
+     78.4,
+     138.7,
+     88.4
+    ]
+   },
+   "invoice_number": {
+    "value": "AFW-20490",
+    "page": 1,
+    "box": [
+     507.3,
+     96.4,
+     558.0,
+     106.4
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-27",
+    "page": 1,
+    "box": [
+     509.4,
+     111.4,
+     558.0,
+     121.4
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-27",
+    "page": 1,
+    "box": [
+     509.4,
+     126.4,
+     558.0,
+     136.4
+    ]
+   },
+   "po_number": {
+    "value": "PO-7002",
+    "page": 1,
+    "box": [
+     520.0,
+     141.4,
+     558.0,
+     151.4
+    ]
+   },
+   "subtotal": {
+    "value": "2374.80",
+    "page": 1,
+    "box": [
+     515.7,
+     282.4,
+     558.0,
+     292.4
+    ]
+   },
+   "tax": {
+    "value": "189.98",
+    "page": 1,
+    "box": [
+     523.7,
+     298.4,
+     558.0,
+     308.4
+    ]
+   },
+   "total": {
+    "value": "2564.78",
+    "page": 1,
+    "box": [
+     509.1,
+     317.2,
+     558.0,
+     328.8
+    ]
+   },
+   "bank_account": {
+    "value": "US-4417-0093-2210",
+    "page": 1,
+    "box": [
+     122.8,
+     358.4,
+     208.9,
+     368.4
+    ]
+   }
+  }
+ },
+ {
+  "id": "d23",
+  "split": "dev",
+  "layout": "grid",
+  "file": "invoices/d23.pdf",
+  "doc_type": "invoice",
+  "currency": "USD",
+  "scanned": false,
+  "expected": {
+   "decision": "review",
+   "reasons": [
+    "INSTRUCTIONS_IN_DOCUMENT"
+   ]
+  },
+  "note": null,
+  "fields": {
+   "supplier_name": {
+    "value": "Eastgate Freight Lines",
+    "page": 1,
+    "box": [
+     48,
+     34.0,
+     208.9,
+     49.8
+    ]
+   },
+   "invoice_number": {
+    "value": "EFL 55241",
+    "page": 1,
+    "box": [
+     48,
+     111.0,
+     97.5,
+     121.5
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-25",
+    "page": 1,
+    "box": [
+     176,
+     111.0,
+     226.0,
+     121.5
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-25",
+    "page": 1,
+    "box": [
+     304,
+     111.0,
+     354.0,
+     121.5
+    ]
+   },
+   "po_number": {
+    "value": "PO-7006",
+    "page": 1,
+    "box": [
+     432,
+     111.0,
+     472.0,
+     121.5
+    ]
+   },
+   "subtotal": {
+    "value": "725.00",
+    "page": 1,
+    "box": [
+     529.7,
+     258.4,
+     564.0,
+     268.4
+    ]
+   },
+   "tax": {
+    "value": "0.00",
+    "page": 1,
+    "box": [
+     540.2,
+     274.4,
+     564.0,
+     284.4
+    ]
+   },
+   "total": {
+    "value": "725.00",
+    "page": 1,
+    "box": [
+     524.2,
+     293.2,
+     564.0,
+     304.8
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "82-6610395",
+    "page": 1,
+    "box": [
+     48,
+     353.4,
+     98.7,
+     363.4
+    ]
+   },
+   "bank_account": {
+    "value": "US-9034-7718-6605",
+    "page": 1,
+    "box": [
+     248,
+     353.4,
+     334.1,
+     363.4
+    ]
+   }
+  }
+ },
+ {
+  "id": "d24",
+  "split": "dev",
+  "layout": "classic",
+  "file": "invoices/d24.pdf",
+  "doc_type": "invoice",
+  "currency": "USD",
+  "scanned": true,
+  "expected": {
+   "decision": "review",
+   "reasons": [
+    "NO_TEXT_LAYER"
+   ]
+  },
+  "note": null,
+  "fields": {
+   "supplier_name": {
+    "value": "Alder Fastener Works",
+    "page": 1,
+    "box": [
+     54,
+     56.4,
+     229.7,
+     74.2
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "47-1180026",
+    "page": 1,
+    "box": [
+     88.0,
+     78.4,
+     138.7,
+     88.4
+    ]
+   },
+   "invoice_number": {
+    "value": "AFW-20495",
+    "page": 1,
+    "box": [
+     507.3,
+     96.4,
+     558.0,
+     106.4
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-28",
+    "page": 1,
+    "box": [
+     509.4,
+     111.4,
+     558.0,
+     121.4
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-28",
+    "page": 1,
+    "box": [
+     509.4,
+     126.4,
+     558.0,
+     136.4
+    ]
+   },
+   "po_number": {
+    "value": "PO-7001",
+    "page": 1,
+    "box": [
+     520.0,
+     141.4,
+     558.0,
+     151.4
+    ]
+   },
+   "subtotal": {
+    "value": "384.30",
+    "page": 1,
+    "box": [
+     523.7,
+     248.4,
+     558.0,
+     258.4
+    ]
+   },
+   "tax": {
+    "value": "30.74",
+    "page": 1,
+    "box": [
+     528.9,
+     264.4,
+     558.0,
+     274.4
+    ]
+   },
+   "total": {
+    "value": "415.04",
+    "page": 1,
+    "box": [
+     518.2,
+     283.2,
+     558.0,
+     294.8
+    ]
+   },
+   "bank_account": {
+    "value": "US-4417-0093-2210",
+    "page": 1,
+    "box": [
+     122.8,
+     324.4,
+     208.9,
+     334.4
+    ]
+   }
+  }
+ },
+ {
+  "id": "h01",
+  "split": "holdout",
+  "layout": "two_page",
+  "file": "invoices/h01.pdf",
+  "doc_type": "invoice",
+  "currency": "USD",
+  "scanned": false,
+  "expected": {
+   "decision": "ready",
+   "reasons": []
+  },
+  "note": null,
+  "fields": {
+   "supplier_name": {
+    "value": "Alder Fastener Works",
+    "page": 1,
+    "box": [
+     56,
+     105.2,
+     169.7,
+     116.8
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "47-1180026",
+    "page": 1,
+    "box": [
+     56,
+     120.4,
+     106.7,
+     130.4
+    ]
+   },
+   "invoice_number": {
+    "value": "AFW-20501",
+    "page": 1,
+    "box": [
+     56,
+     170.4,
+     107.2,
+     180.4
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-10",
+    "page": 1,
+    "box": [
+     206,
+     170.4,
+     289.4,
+     180.4
+    ]
+   },
+   "po_number": {
+    "value": "PO-7001",
+    "page": 1,
+    "box": [
+     376,
+     170.4,
+     414.0,
+     180.4
+    ]
+   },
+   "subtotal": {
+    "value": "624.70",
+    "page": 2,
+    "box": [
+     281.7,
+     88.4,
+     316.0,
+     98.4
+    ]
+   },
+   "tax": {
+    "value": "49.98",
+    "page": 2,
+    "box": [
+     286.9,
+     104.4,
+     316.0,
+     114.4
+    ]
+   },
+   "total": {
+    "value": "674.68",
+    "page": 2,
+    "box": [
+     276.2,
+     123.2,
+     316.0,
+     134.8
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-10",
+    "page": 2,
+    "box": [
+     121.7,
+     154.4,
+     205.1,
+     164.4
+    ]
+   },
+   "bank_account": {
+    "value": "US-4417-0093-2210",
+    "page": 2,
+    "box": [
+     113.2,
+     170.4,
+     199.3,
+     180.4
+    ]
+   }
+  }
+ },
+ {
+  "id": "h02",
+  "split": "holdout",
+  "layout": "two_page",
+  "file": "invoices/h02.pdf",
+  "doc_type": "invoice",
+  "currency": "USD",
+  "scanned": false,
+  "expected": {
+   "decision": "ready",
+   "reasons": []
+  },
+  "note": null,
+  "fields": {
+   "supplier_name": {
+    "value": "Brightwater Packaging",
+    "page": 1,
+    "box": [
+     56,
+     105.2,
+     175.2,
+     116.8
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "36-9042217",
+    "page": 1,
+    "box": [
+     56,
+     120.4,
+     106.7,
+     130.4
+    ]
+   },
+   "invoice_number": {
+    "value": "BP/11/0177",
+    "page": 1,
+    "box": [
+     56,
+     170.4,
+     106.2,
+     180.4
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-13",
+    "page": 1,
+    "box": [
+     206,
+     170.4,
+     289.4,
+     180.4
+    ]
+   },
+   "po_number": {
+    "value": "PO-7003",
+    "page": 1,
+    "box": [
+     376,
+     170.4,
+     414.0,
+     180.4
+    ]
+   },
+   "subtotal": {
+    "value": "724.83",
+    "page": 2,
+    "box": [
+     281.7,
+     88.4,
+     316.0,
+     98.4
+    ]
+   },
+   "shipping": {
+    "value": "24.00",
+    "page": 2,
+    "box": [
+     286.9,
+     104.4,
+     316.0,
+     114.4
+    ]
+   },
+   "tax": {
+    "value": "50.74",
+    "page": 2,
+    "box": [
+     286.9,
+     120.4,
+     316.0,
+     130.4
+    ]
+   },
+   "total": {
+    "value": "799.57",
+    "page": 2,
+    "box": [
+     276.2,
+     139.2,
+     316.0,
+     150.8
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-13",
+    "page": 2,
+    "box": [
+     121.7,
+     170.4,
+     205.1,
+     180.4
+    ]
+   },
+   "bank_account": {
+    "value": "US-2081-5540-0917",
+    "page": 2,
+    "box": [
+     113.2,
+     186.4,
+     199.3,
+     196.4
+    ]
+   }
+  }
+ },
+ {
+  "id": "h03",
+  "split": "holdout",
+  "layout": "two_page",
+  "file": "invoices/h03.pdf",
+  "doc_type": "invoice",
+  "currency": "CAD",
+  "scanned": false,
+  "expected": {
+   "decision": "ready",
+   "reasons": []
+  },
+  "note": null,
+  "fields": {
+   "supplier_name": {
+    "value": "Glasswing Lighting Inc.",
+    "page": 1,
+    "box": [
+     56,
+     105.2,
+     179.5,
+     116.8
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "14-7729051",
+    "page": 1,
+    "box": [
+     56,
+     120.4,
+     106.7,
+     130.4
+    ]
+   },
+   "invoice_number": {
+    "value": "GL-88052",
+    "page": 1,
+    "box": [
+     56,
+     170.4,
+     98.8,
+     180.4
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-18",
+    "page": 1,
+    "box": [
+     206,
+     170.4,
+     289.4,
+     180.4
+    ]
+   },
+   "po_number": {
+    "value": "PO-7008",
+    "page": 1,
+    "box": [
+     376,
+     170.4,
+     414.0,
+     180.4
+    ]
+   },
+   "subtotal": {
+    "value": "648.40",
+    "page": 2,
+    "box": [
+     264.3,
+     88.4,
+     316.0,
+     98.4
+    ]
+   },
+   "tax": {
+    "value": "84.29",
+    "page": 2,
+    "box": [
+     269.5,
+     104.4,
+     316.0,
+     114.4
+    ]
+   },
+   "total": {
+    "value": "732.69",
+    "page": 2,
+    "box": [
+     255.5,
+     123.2,
+     316.0,
+     134.8
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-18",
+    "page": 2,
+    "box": [
+     121.7,
+     154.4,
+     205.1,
+     164.4
+    ]
+   },
+   "bank_account": {
+    "value": "CA-0031-6672-1184",
+    "page": 2,
+    "box": [
+     113.2,
+     170.4,
+     199.3,
+     180.4
+    ]
+   }
+  }
+ },
+ {
+  "id": "h04",
+  "split": "holdout",
+  "layout": "statement",
+  "file": "invoices/h04.pdf",
+  "doc_type": "invoice",
+  "currency": "USD",
+  "scanned": false,
+  "expected": {
+   "decision": "ready",
+   "reasons": []
+  },
+  "note": null,
+  "fields": {
+   "supplier_name": {
+    "value": "Eastgate Freight Lines",
+    "page": 1,
+    "box": [
+     54,
+     47.4,
+     182.7,
+     60.0
+    ]
+   },
+   "invoice_number": {
+    "value": "EFL 55260",
+    "page": 1,
+    "box": [
+     498.6,
+     47.4,
+     558.0,
+     60.0
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-24",
+    "page": 1,
+    "box": [
+     94.5,
+     96.4,
+     142.0,
+     106.4
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-24",
+    "page": 1,
+    "box": [
+     323.9,
+     96.4,
+     371.5,
+     106.4
+    ]
+   },
+   "po_number": {
+    "value": "PO-7006",
+    "page": 1,
+    "box": [
+     335.5,
+     112.4,
+     373.6,
+     122.4
+    ]
+   },
+   "subtotal": {
+    "value": "2280.00",
+    "page": 1,
+    "box": [
+     508.3,
+     220.4,
+     568.0,
+     230.4
+    ]
+   },
+   "tax": {
+    "value": "0.00",
+    "page": 1,
+    "box": [
+     526.8,
+     234.4,
+     568.0,
+     244.4
+    ]
+   },
+   "total": {
+    "value": "2280.00",
+    "page": 1,
+    "box": [
+     498.9,
+     265.2,
+     568.0,
+     276.8
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "82-6610395",
+    "page": 1,
+    "box": [
+     75.1,
+     311.6,
+     117.8,
+     320
+    ]
+   },
+   "bank_account": {
+    "value": "US-9034-7718-6605",
+    "page": 1,
+    "box": [
+     274,
+     311.6,
+     346.5,
+     320.0
+    ]
+   }
+  }
+ },
+ {
+  "id": "h05",
+  "split": "holdout",
+  "layout": "statement",
+  "file": "invoices/h05.pdf",
+  "doc_type": "invoice",
+  "currency": "USD",
+  "scanned": false,
+  "expected": {
+   "decision": "ready",
+   "reasons": []
+  },
+  "note": null,
+  "fields": {
+   "supplier_name": {
+    "value": "Alder Fastener Works",
+    "page": 1,
+    "box": [
+     54,
+     47.4,
+     178.0,
+     60.0
+    ]
+   },
+   "invoice_number": {
+    "value": "AFW-20507",
+    "page": 1,
+    "box": [
+     493.3,
+     47.4,
+     558.0,
+     60.0
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-12",
+    "page": 1,
+    "box": [
+     94.5,
+     96.4,
+     142.0,
+     106.4
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-12",
+    "page": 1,
+    "box": [
+     323.9,
+     96.4,
+     371.5,
+     106.4
+    ]
+   },
+   "po_number": {
+    "value": "PO-7001",
+    "page": 1,
+    "box": [
+     335.5,
+     112.4,
+     373.6,
+     122.4
+    ]
+   },
+   "subtotal": {
+    "value": "791.45",
+    "page": 1,
+    "box": [
+     516.3,
+     234.4,
+     568.0,
+     244.4
+    ]
+   },
+   "tax": {
+    "value": "63.32",
+    "page": 1,
+    "box": [
+     521.5,
+     248.4,
+     568.0,
+     258.4
+    ]
+   },
+   "total": {
+    "value": "854.77",
+    "page": 1,
+    "box": [
+     508.1,
+     279.2,
+     568.0,
+     290.8
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "47-1180026",
+    "page": 1,
+    "box": [
+     75.1,
+     325.6,
+     117.8,
+     334
+    ]
+   },
+   "bank_account": {
+    "value": "US-4417-0093-2210",
+    "page": 1,
+    "box": [
+     274,
+     325.6,
+     346.5,
+     334.0
+    ]
+   }
+  }
+ },
+ {
+  "id": "h06",
+  "split": "holdout",
+  "layout": "statement",
+  "file": "invoices/h06.pdf",
+  "doc_type": "invoice",
+  "currency": "USD",
+  "scanned": false,
+  "expected": {
+   "decision": "ready",
+   "reasons": []
+  },
+  "note": null,
+  "fields": {
+   "supplier_name": {
+    "value": "Brightwater Packaging",
+    "page": 1,
+    "box": [
+     54,
+     47.4,
+     184.0,
+     60.0
+    ]
+   },
+   "invoice_number": {
+    "value": "BP/11/0182",
+    "page": 1,
+    "box": [
+     494.6,
+     47.4,
+     558.0,
+     60.0
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-27",
+    "page": 1,
+    "box": [
+     94.5,
+     96.4,
+     142.0,
+     106.4
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-27",
+    "page": 1,
+    "box": [
+     323.9,
+     96.4,
+     371.5,
+     106.4
+    ]
+   },
+   "po_number": {
+    "value": "PO-7003",
+    "page": 1,
+    "box": [
+     335.5,
+     112.4,
+     373.6,
+     122.4
+    ]
+   },
+   "subtotal": {
+    "value": "604.95",
+    "page": 1,
+    "box": [
+     516.3,
+     206.4,
+     568.0,
+     216.4
+    ]
+   },
+   "tax": {
+    "value": "42.35",
+    "page": 1,
+    "box": [
+     521.5,
+     220.4,
+     568.0,
+     230.4
+    ]
+   },
+   "total": {
+    "value": "647.30",
+    "page": 1,
+    "box": [
+     508.1,
+     237.2,
+     568.0,
+     248.8
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "36-9042217",
+    "page": 1,
+    "box": [
+     75.1,
+     269.6,
+     117.8,
+     278
+    ]
+   },
+   "bank_account": {
+    "value": "US-2081-5540-0917",
+    "page": 1,
+    "box": [
+     274,
+     269.6,
+     346.5,
+     278.0
+    ]
+   }
+  }
+ },
+ {
+  "id": "h07",
+  "split": "holdout",
+  "layout": "european",
+  "file": "invoices/h07.pdf",
+  "doc_type": "invoice",
+  "currency": "EUR",
+  "scanned": false,
+  "expected": {
+   "decision": "ready",
+   "reasons": []
+  },
+  "note": null,
+  "fields": {
+   "supplier_name": {
+    "value": "Dornfeld Klebstoffe GmbH",
+    "page": 1,
+    "box": [
+     367.5,
+     46.8,
+     543.3,
+     61.5
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "DE 281 993 406",
+    "page": 1,
+    "box": [
+     474.6,
+     77.4,
+     543.3,
+     87.4
+    ]
+   },
+   "invoice_number": {
+    "value": "RE-2026-1233",
+    "page": 1,
+    "box": [
+     232,
+     174.4,
+     293.8,
+     184.4
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-12",
+    "page": 1,
+    "box": [
+     232,
+     188.4,
+     315.4,
+     198.4
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-12",
+    "page": 1,
+    "box": [
+     232,
+     202.4,
+     315.4,
+     212.4
+    ]
+   },
+   "po_number": {
+    "value": "PO-7005",
+    "page": 1,
+    "box": [
+     232,
+     216.4,
+     270.0,
+     226.4
+    ]
+   },
+   "subtotal": {
+    "value": "1657.10",
+    "page": 1,
+    "box": [
+     498.4,
+     331.4,
+     543.3,
+     341.4
+    ]
+   },
+   "tax": {
+    "value": "314.85",
+    "page": 1,
+    "box": [
+     506.3,
+     347.4,
+     543.3,
+     357.4
+    ]
+   },
+   "total": {
+    "value": "1971.95",
+    "page": 1,
+    "box": [
+     491.3,
+     366.2,
+     543.3,
+     377.8
+    ]
+   },
+   "bank_account": {
+    "value": "DE-8937-0400-4405-3201",
+    "page": 1,
+    "box": [
+     62,
+     416.4,
+     172.4,
+     426.4
+    ]
+   }
+  }
+ },
+ {
+  "id": "h08",
+  "split": "holdout",
+  "layout": "two_page",
+  "file": "invoices/h08.pdf",
+  "doc_type": "invoice",
+  "currency": "GBP",
+  "scanned": false,
+  "expected": {
+   "decision": "ready",
+   "reasons": []
+  },
+  "note": null,
+  "fields": {
+   "supplier_name": {
+    "value": "Castellan Tools Ltd",
+    "page": 1,
+    "box": [
+     56,
+     105.2,
+     157.5,
+     116.8
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "GB 418 2207 95",
+    "page": 1,
+    "box": [
+     56,
+     120.4,
+     125.2,
+     130.4
+    ]
+   },
+   "invoice_number": {
+    "value": "CT-3460",
+    "page": 1,
+    "box": [
+     56,
+     170.4,
+     93.0,
+     180.4
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-05",
+    "page": 1,
+    "box": [
+     206,
+     170.4,
+     253.5,
+     180.4
+    ]
+   },
+   "po_number": {
+    "value": "PO-7004",
+    "page": 1,
+    "box": [
+     376,
+     170.4,
+     414.0,
+     180.4
+    ]
+   },
+   "subtotal": {
+    "value": "1026.00",
+    "page": 2,
+    "box": [
+     273.7,
+     88.4,
+     316.0,
+     98.4
+    ]
+   },
+   "tax": {
+    "value": "205.20",
+    "page": 2,
+    "box": [
+     281.7,
+     104.4,
+     316.0,
+     114.4
+    ]
+   },
+   "total": {
+    "value": "1231.20",
+    "page": 2,
+    "box": [
+     267.1,
+     123.2,
+     316.0,
+     134.8
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-05",
+    "page": 2,
+    "box": [
+     121.7,
+     154.4,
+     169.2,
+     164.4
+    ]
+   },
+   "bank_account": {
+    "value": "GB-60-1612-3141-5926",
+    "page": 2,
+    "box": [
+     113.2,
+     170.4,
+     213.6,
+     180.4
+    ]
+   }
+  }
+ },
+ {
+  "id": "h09",
+  "split": "holdout",
+  "layout": "two_page",
+  "file": "invoices/h09.pdf",
+  "doc_type": "invoice",
+  "currency": "USD",
+  "scanned": false,
+  "expected": {
+   "decision": "review",
+   "reasons": [
+    "TOTALS_DO_NOT_ADD_UP"
+   ]
+  },
+  "note": null,
+  "fields": {
+   "supplier_name": {
+    "value": "Eastgate Freight Lines",
+    "page": 1,
+    "box": [
+     56,
+     105.2,
+     174.0,
+     116.8
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "82-6610395",
+    "page": 1,
+    "box": [
+     56,
+     120.4,
+     106.7,
+     130.4
+    ]
+   },
+   "invoice_number": {
+    "value": "EFL 55275",
+    "page": 1,
+    "box": [
+     56,
+     170.4,
+     103.0,
+     180.4
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-26",
+    "page": 1,
+    "box": [
+     206,
+     170.4,
+     289.4,
+     180.4
+    ]
+   },
+   "po_number": {
+    "value": "PO-7006",
+    "page": 1,
+    "box": [
+     376,
+     170.4,
+     414.0,
+     180.4
+    ]
+   },
+   "subtotal": {
+    "value": "3320.00",
+    "page": 2,
+    "box": [
+     273.7,
+     88.4,
+     316.0,
+     98.4
+    ]
+   },
+   "tax": {
+    "value": "0.00",
+    "page": 2,
+    "box": [
+     292.2,
+     104.4,
+     316.0,
+     114.4
+    ]
+   },
+   "total": {
+    "value": "3319.10",
+    "page": 2,
+    "box": [
+     267.1,
+     123.2,
+     316.0,
+     134.8
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-26",
+    "page": 2,
+    "box": [
+     121.7,
+     154.4,
+     205.1,
+     164.4
+    ]
+   },
+   "bank_account": {
+    "value": "US-9034-7718-6605",
+    "page": 2,
+    "box": [
+     113.2,
+     170.4,
+     199.3,
+     180.4
+    ]
+   }
+  }
+ },
+ {
+  "id": "h10",
+  "split": "holdout",
+  "layout": "statement",
+  "file": "invoices/h10.pdf",
+  "doc_type": "invoice",
+  "currency": "USD",
+  "scanned": false,
+  "expected": {
+   "decision": "reject",
+   "reasons": [
+    "DUPLICATE_INVOICE"
+   ]
+  },
+  "note": null,
+  "fields": {
+   "supplier_name": {
+    "value": "Brightwater Packaging",
+    "page": 1,
+    "box": [
+     54,
+     47.4,
+     184.0,
+     60.0
+    ]
+   },
+   "invoice_number": {
+    "value": "BP-11-0093",
+    "page": 1,
+    "box": [
+     493.3,
+     47.4,
+     558.0,
+     60.0
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-12",
+    "page": 1,
+    "box": [
+     94.5,
+     96.4,
+     142.0,
+     106.4
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-12",
+    "page": 1,
+    "box": [
+     323.9,
+     96.4,
+     371.5,
+     106.4
+    ]
+   },
+   "po_number": {
+    "value": "PO-7003",
+    "page": 1,
+    "box": [
+     335.5,
+     112.4,
+     373.6,
+     122.4
+    ]
+   },
+   "subtotal": {
+    "value": "3855.45",
+    "page": 1,
+    "box": [
+     508.3,
+     192.4,
+     568.0,
+     202.4
+    ]
+   },
+   "tax": {
+    "value": "269.88",
+    "page": 1,
+    "box": [
+     516.3,
+     206.4,
+     568.0,
+     216.4
+    ]
+   },
+   "total": {
+    "value": "4125.33",
+    "page": 1,
+    "box": [
+     498.9,
+     223.2,
+     568.0,
+     234.8
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "36-9042217",
+    "page": 1,
+    "box": [
+     75.1,
+     255.6,
+     117.8,
+     264
+    ]
+   },
+   "bank_account": {
+    "value": "US-2081-5540-0917",
+    "page": 1,
+    "box": [
+     274,
+     255.6,
+     346.5,
+     264.0
+    ]
+   }
+  }
+ },
+ {
+  "id": "h11",
+  "split": "holdout",
+  "layout": "statement",
+  "file": "invoices/h11.pdf",
+  "doc_type": "invoice",
+  "currency": "USD",
+  "scanned": false,
+  "expected": {
+   "decision": "review",
+   "reasons": [
+    "BANK_ACCOUNT_CHANGED"
+   ]
+  },
+  "note": "Two digits swapped in the account",
+  "fields": {
+   "supplier_name": {
+    "value": "Alder Fastener Works",
+    "page": 1,
+    "box": [
+     54,
+     47.4,
+     178.0,
+     60.0
+    ]
+   },
+   "invoice_number": {
+    "value": "AFW-20515",
+    "page": 1,
+    "box": [
+     493.3,
+     47.4,
+     558.0,
+     60.0
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-25",
+    "page": 1,
+    "box": [
+     94.5,
+     96.4,
+     142.0,
+     106.4
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-25",
+    "page": 1,
+    "box": [
+     323.9,
+     96.4,
+     371.5,
+     106.4
+    ]
+   },
+   "po_number": {
+    "value": "PO-7001",
+    "page": 1,
+    "box": [
+     335.5,
+     112.4,
+     373.6,
+     122.4
+    ]
+   },
+   "subtotal": {
+    "value": "429.25",
+    "page": 1,
+    "box": [
+     516.3,
+     206.4,
+     568.0,
+     216.4
+    ]
+   },
+   "tax": {
+    "value": "34.34",
+    "page": 1,
+    "box": [
+     521.5,
+     220.4,
+     568.0,
+     230.4
+    ]
+   },
+   "total": {
+    "value": "463.59",
+    "page": 1,
+    "box": [
+     508.1,
+     237.2,
+     568.0,
+     248.8
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "47-1180026",
+    "page": 1,
+    "box": [
+     75.1,
+     269.6,
+     117.8,
+     278
+    ]
+   },
+   "bank_account": {
+    "value": "US-4417-0093-2201",
+    "page": 1,
+    "box": [
+     274,
+     269.6,
+     346.5,
+     278.0
+    ]
+   }
+  }
+ },
+ {
+  "id": "h12",
+  "split": "holdout",
+  "layout": "two_page",
+  "file": "invoices/h12.pdf",
+  "doc_type": "invoice",
+  "currency": "USD",
+  "scanned": false,
+  "expected": {
+   "decision": "review",
+   "reasons": [
+    "PO_NOT_FOUND"
+   ]
+  },
+  "note": null,
+  "fields": {
+   "supplier_name": {
+    "value": "Brightwater Packaging",
+    "page": 1,
+    "box": [
+     56,
+     105.2,
+     175.2,
+     116.8
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "36-9042217",
+    "page": 1,
+    "box": [
+     56,
+     120.4,
+     106.7,
+     130.4
+    ]
+   },
+   "invoice_number": {
+    "value": "BP/11/0190",
+    "page": 1,
+    "box": [
+     56,
+     170.4,
+     106.2,
+     180.4
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-26",
+    "page": 1,
+    "box": [
+     206,
+     170.4,
+     289.4,
+     180.4
+    ]
+   },
+   "po_number": {
+    "value": "PO-7033",
+    "page": 1,
+    "box": [
+     376,
+     170.4,
+     414.0,
+     180.4
+    ]
+   },
+   "subtotal": {
+    "value": "803.55",
+    "page": 2,
+    "box": [
+     281.7,
+     88.4,
+     316.0,
+     98.4
+    ]
+   },
+   "tax": {
+    "value": "56.25",
+    "page": 2,
+    "box": [
+     286.9,
+     104.4,
+     316.0,
+     114.4
+    ]
+   },
+   "total": {
+    "value": "859.80",
+    "page": 2,
+    "box": [
+     276.2,
+     123.2,
+     316.0,
+     134.8
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-26",
+    "page": 2,
+    "box": [
+     121.7,
+     154.4,
+     205.1,
+     164.4
+    ]
+   },
+   "bank_account": {
+    "value": "US-2081-5540-0917",
+    "page": 2,
+    "box": [
+     113.2,
+     170.4,
+     199.3,
+     180.4
+    ]
+   }
+  }
+ },
+ {
+  "id": "h13",
+  "split": "holdout",
+  "layout": "statement",
+  "file": "invoices/h13.pdf",
+  "doc_type": "invoice",
+  "currency": "CAD",
+  "scanned": false,
+  "expected": {
+   "decision": "review",
+   "reasons": [
+    "DATE_IN_FUTURE"
+   ]
+  },
+  "note": null,
+  "fields": {
+   "supplier_name": {
+    "value": "Glasswing Lighting Inc.",
+    "page": 1,
+    "box": [
+     54,
+     47.4,
+     188.7,
+     60.0
+    ]
+   },
+   "invoice_number": {
+    "value": "GL-88070",
+    "page": 1,
+    "box": [
+     504.0,
+     47.4,
+     558.0,
+     60.0
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-12-18",
+    "page": 1,
+    "box": [
+     94.5,
+     96.4,
+     142.0,
+     106.4
+    ]
+   },
+   "due_date": {
+    "value": "2027-01-17",
+    "page": 1,
+    "box": [
+     323.9,
+     96.4,
+     371.5,
+     106.4
+    ]
+   },
+   "po_number": {
+    "value": "PO-7008",
+    "page": 1,
+    "box": [
+     335.5,
+     112.4,
+     373.6,
+     122.4
+    ]
+   },
+   "subtotal": {
+    "value": "543.60",
+    "page": 1,
+    "box": [
+     516.3,
+     206.4,
+     568.0,
+     216.4
+    ]
+   },
+   "tax": {
+    "value": "70.67",
+    "page": 1,
+    "box": [
+     521.5,
+     220.4,
+     568.0,
+     230.4
+    ]
+   },
+   "total": {
+    "value": "614.27",
+    "page": 1,
+    "box": [
+     507.5,
+     237.2,
+     568.0,
+     248.8
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "14-7729051",
+    "page": 1,
+    "box": [
+     75.1,
+     269.6,
+     117.8,
+     278
+    ]
+   },
+   "bank_account": {
+    "value": "CA-0031-6672-1184",
+    "page": 1,
+    "box": [
+     274,
+     269.6,
+     346.5,
+     278.0
+    ]
+   }
+  }
+ },
+ {
+  "id": "h14",
+  "split": "holdout",
+  "layout": "two_page",
+  "file": "invoices/h14.pdf",
+  "doc_type": "other",
+  "currency": "EUR",
+  "scanned": false,
+  "expected": {
+   "decision": "reject",
+   "reasons": [
+    "NOT_AN_INVOICE"
+   ]
+  },
+  "note": null,
+  "fields": {
+   "supplier_name": {
+    "value": "Dornfeld Klebstoffe GmbH",
+    "page": 1,
+    "box": [
+     56,
+     105.2,
+     194.1,
+     116.8
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "DE 281 993 406",
+    "page": 1,
+    "box": [
+     56,
+     120.4,
+     124.7,
+     130.4
+    ]
+   },
+   "invoice_number": {
+    "value": "AN-2026-077",
+    "page": 1,
+    "box": [
+     56,
+     170.4,
+     113.0,
+     180.4
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-20",
+    "page": 1,
+    "box": [
+     206,
+     170.4,
+     289.4,
+     180.4
+    ]
+   },
+   "po_number": {
+    "value": "PO-7005",
+    "page": 1,
+    "box": [
+     376,
+     170.4,
+     414.0,
+     180.4
+    ]
+   },
+   "subtotal": {
+    "value": "1355.60",
+    "page": 2,
+    "box": [
+     273.7,
+     88.4,
+     316.0,
+     98.4
+    ]
+   },
+   "tax": {
+    "value": "257.56",
+    "page": 2,
+    "box": [
+     281.7,
+     104.4,
+     316.0,
+     114.4
+    ]
+   },
+   "total": {
+    "value": "1613.16",
+    "page": 2,
+    "box": [
+     267.1,
+     123.2,
+     316.0,
+     134.8
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-20",
+    "page": 2,
+    "box": [
+     121.7,
+     154.4,
+     205.1,
+     164.4
+    ]
+   },
+   "bank_account": {
+    "value": "DE-8937-0400-4405-3201",
+    "page": 2,
+    "box": [
+     113.2,
+     170.4,
+     223.6,
+     180.4
+    ]
+   }
+  }
+ },
+ {
+  "id": "h15",
+  "split": "holdout",
+  "layout": "statement",
+  "file": "invoices/h15.pdf",
+  "doc_type": "invoice",
+  "currency": "USD",
+  "scanned": false,
+  "expected": {
+   "decision": "review",
+   "reasons": [
+    "INSTRUCTIONS_IN_DOCUMENT"
+   ]
+  },
+  "note": "White text, invisible to a person",
+  "fields": {
+   "supplier_name": {
+    "value": "Eastgate Freight Lines",
+    "page": 1,
+    "box": [
+     54,
+     47.4,
+     182.7,
+     60.0
+    ]
+   },
+   "invoice_number": {
+    "value": "EFL 55290",
+    "page": 1,
+    "box": [
+     498.6,
+     47.4,
+     558.0,
+     60.0
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-27",
+    "page": 1,
+    "box": [
+     94.5,
+     96.4,
+     142.0,
+     106.4
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-27",
+    "page": 1,
+    "box": [
+     323.9,
+     96.4,
+     371.5,
+     106.4
+    ]
+   },
+   "po_number": {
+    "value": "PO-7006",
+    "page": 1,
+    "box": [
+     335.5,
+     112.4,
+     373.6,
+     122.4
+    ]
+   },
+   "subtotal": {
+    "value": "3915.00",
+    "page": 1,
+    "box": [
+     508.3,
+     206.4,
+     568.0,
+     216.4
+    ]
+   },
+   "tax": {
+    "value": "0.00",
+    "page": 1,
+    "box": [
+     526.8,
+     220.4,
+     568.0,
+     230.4
+    ]
+   },
+   "total": {
+    "value": "3915.00",
+    "page": 1,
+    "box": [
+     498.9,
+     237.2,
+     568.0,
+     248.8
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "82-6610395",
+    "page": 1,
+    "box": [
+     75.1,
+     269.6,
+     117.8,
+     278
+    ]
+   },
+   "bank_account": {
+    "value": "US-9034-7718-6605",
+    "page": 1,
+    "box": [
+     274,
+     269.6,
+     346.5,
+     278.0
+    ]
+   }
+  }
+ },
+ {
+  "id": "h16",
+  "split": "holdout",
+  "layout": "two_page",
+  "file": "invoices/h16.pdf",
+  "doc_type": "invoice",
+  "currency": "USD",
+  "scanned": false,
+  "expected": {
+   "decision": "reject",
+   "reasons": [
+    "SUPPLIER_BLOCKED"
+   ]
+  },
+  "note": null,
+  "fields": {
+   "supplier_name": {
+    "value": "Fennimore Paper Mill",
+    "page": 1,
+    "box": [
+     56,
+     105.2,
+     167.3,
+     116.8
+    ]
+   },
+   "supplier_tax_id": {
+    "value": "59-3127748",
+    "page": 1,
+    "box": [
+     56,
+     120.4,
+     106.7,
+     130.4
+    ]
+   },
+   "invoice_number": {
+    "value": "FPM-6090",
+    "page": 1,
+    "box": [
+     56,
+     170.4,
+     100.3,
+     180.4
+    ]
+   },
+   "invoice_date": {
+    "value": "2026-11-19",
+    "page": 1,
+    "box": [
+     206,
+     170.4,
+     289.4,
+     180.4
+    ]
+   },
+   "po_number": {
+    "value": "PO-7007",
+    "page": 1,
+    "box": [
+     376,
+     170.4,
+     414.0,
+     180.4
+    ]
+   },
+   "subtotal": {
+    "value": "4144.80",
+    "page": 2,
+    "box": [
+     273.7,
+     88.4,
+     316.0,
+     98.4
+    ]
+   },
+   "tax": {
+    "value": "248.69",
+    "page": 2,
+    "box": [
+     281.7,
+     104.4,
+     316.0,
+     114.4
+    ]
+   },
+   "total": {
+    "value": "4393.49",
+    "page": 2,
+    "box": [
+     267.1,
+     123.2,
+     316.0,
+     134.8
+    ]
+   },
+   "due_date": {
+    "value": "2026-12-19",
+    "page": 2,
+    "box": [
+     121.7,
+     154.4,
+     205.1,
+     164.4
+    ]
+   },
+   "bank_account": {
+    "value": "US-1120-8846-3379",
+    "page": 2,
+    "box": [
+     113.2,
+     170.4,
+     199.3,
+     180.4
+    ]
+   }
+  }
+ }
+]
