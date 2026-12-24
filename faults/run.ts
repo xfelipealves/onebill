@@ -1,6 +1,6 @@
 /**
  * Breaks things on purpose, with real processes, sockets and signals, and counts the bills that exist afterwards.
- * Usage: node faults/run.ts [--runs 50] [--only <scenario>]
+ * Usage: node faults/run.ts [--runs 50] [--only <scenario>] [--write]
  */
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -14,7 +14,7 @@ import type { Fault } from "../src/erp/faults.ts";
 import { erpClient } from "../src/mcp/client.ts";
 import { type Service, startService } from "../src/spawn.ts";
 
-const { values: cli } = parseArgs({ options: { runs: { type: "string", default: "50" }, only: { type: "string" }, lanes: { type: "string", default: "6" } } });
+const { values: cli } = parseArgs({ options: { runs: { type: "string", default: "50" }, only: { type: "string" }, lanes: { type: "string", default: "6" }, write: { type: "boolean", default: false } } });
 const RUNS = Number(cli.runs);
 const LANES = Number(cli.lanes);
 const SERVER = process.env.TEST_DATABASE_SERVER ?? "postgres://postgres:onebill@127.0.0.1:5544";
@@ -303,7 +303,7 @@ const guaranteed = scenarios.filter((s) => !s.limit && (!cli.only || s.id === cl
 // The naive poster must pass the control, or the comparison is not fair to it.
 const failed = guaranteed.some((s) => summary(s.id, "onebill").good !== RUNS) || (!cli.only && summary("control", "naive").good !== RUNS) || attacks.some((a) => (a.attack.includes("control") ? a.bills !== RUNS : a.bills !== 0 || a.refused !== a.calls));
 
-if (!cli.only) {
+if (cli.write && !cli.only) {
   const row = (s: Scenario) => {
     const [naive, one] = [summary(s.id, "naive"), summary(s.id, "onebill")];
     return `| ${s.title} | ${naive.good}/${RUNS} | ${naive.extra} | **${one.good}/${RUNS}** | ${one.extra} |`;
