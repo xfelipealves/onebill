@@ -62,10 +62,9 @@ async function attempt(op: Claim, erp: Erp, log: (kind: string, detail: string) 
   }
   const result = await erp.postBill(op.id, op.bill, op.grant_token);
   if (result.outcome === "unknown") return { state: "unknown", detail: result.reason ?? "no answer" };
-  if (result.outcome === "refused" || !result.bill_id) {
-    // An expired grant is not a wrong action. A person can approve it again.
-    return { state: result.reason === "grant expired" ? "parked" : "refused", detail: result.reason ?? "refused" };
-  }
+  // Nothing was sent. The grant may only have expired, so a person can approve the same bill again.
+  if (result.outcome === "not_approved") return { state: "parked", detail: `The approval was not accepted: ${result.reason}.` };
+  if (result.outcome === "refused" || !result.bill_id) return { state: "refused", detail: result.reason ?? "refused" };
   return { state: "posted", billId: result.bill_id, detail: result.outcome === "posted" ? `Bill ${result.bill_id} created.` : `Bill ${result.bill_id} was already there for this operation.` };
 }
 

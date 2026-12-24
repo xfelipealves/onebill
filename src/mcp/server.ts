@@ -30,7 +30,7 @@ export function buildMcp(options: McpOptions) {
 
   async function postBill(operationId: string, bill: BillArgs, grant: string): Promise<PostBillResult> {
     const check = verifyGrant(grant, operationId, bill, options.publicKey);
-    if (!check.ok) return { outcome: "refused", bill_id: null, reason: check.reason };
+    if (!check.ok) return { outcome: "not_approved", bill_id: null, reason: check.reason };
     try {
       const response = await erp("/bills", { method: "POST", body: JSON.stringify({ external_ref: operationId, bill }) });
       if (response.status === 201 || response.status === 200) {

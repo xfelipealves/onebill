@@ -81,6 +81,20 @@ describe("posting", () => {
   });
 });
 
+it("asks the person again when the approval expired before the bill was sent", async () => {
+  const { desk, invoiceId, decision, number } = await approved("h01");
+  const { id } = await s.operation(invoiceId);
+  const expired = signGrant({ operation_id: id, args_hash: decision.args_hash!, approver: "Dana", expires_at: "2020-01-01T00:00:00Z" }, s.privateKey);
+  await s.sql`update operations set grant_token = ${expired} where id = ${id}`;
+  await drain();
+  expect(await s.operation(invoiceId)).toMatchObject({ state: "parked" });
+  expect(await s.billsFor(number)).toBe(0);
+  await desk.approve(invoiceId, { args_hash: decision.args_hash!, approver: "Dana" });
+  await drain();
+  expect(await s.operation(invoiceId)).toMatchObject({ id, state: "posted" });
+  expect(await s.billsFor(number)).toBe(1);
+});
+
 describe("approval", () => {
   it("refuses a bill that is not the one on the screen", async () => {
     const { desk, invoiceId } = await s.handIn("d05");
@@ -135,7 +149,7 @@ describe("ERP tools", () => {
       ["op-1", { ...bill, total_cents: 990_001 }, good],
       ["op-1", { ...bill, bank_account: "US-0000" }, good],
     ];
-    for (const [operation, args, token] of attacks) expect((await s.poster.postBill(operation, args, token)).outcome).toBe("refused");
+    for (const [operation, args, token] of attacks) expect((await s.poster.postBill(operation, args, token)).outcome).toBe("not_approved");
     expect(await s.billsFor("FORGED-1")).toBe(0);
     expect((await s.poster.postBill("op-1", bill, good)).outcome).toBe("posted");
     expect((await s.poster.postBill("op-1", bill, good)).outcome).toBe("already_posted");
