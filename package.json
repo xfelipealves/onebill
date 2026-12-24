@@ -9,8 +9,14 @@
     "node": ">=24"
   },
   "scripts": {
+    "start": "vite build web --logLevel warn && node src/dev.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build": "vite build web --logLevel warn",
+    "eval": "node evals/run.ts && python3 evals/score.py",
+    "faults": "node faults/run.ts",
+    "e2e": "node e2e/run.ts",
+    "check": "npm run typecheck && npm test && npm run eval && npm run build && npm run e2e && npm run faults -- --runs 5"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
