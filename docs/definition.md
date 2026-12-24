@@ -20,6 +20,8 @@ PDF ──▶ extract ──▶ check evidence ──▶ rules ──▶ person 
         (model)     (code)             (code)    (signed grant)      (code)     (verifies grant)
 ```
 
+The maps are in [architecture.md](architecture.md).
+
 - The model only reads. It returns each value with the place on the page it came from.
 - Code confirms that the quoted text is really there and really means that value.
 - Fixed rules answer `ready`, `review` or `reject`, always with reason codes.
@@ -33,7 +35,7 @@ These are what the tests attack.
 
 | # | Invariant | Enforced by |
 |---|---|---|
-| I1 | One approved invoice creates at most one bill | Unique operation per invoice, unique key in the ERP, look-up after an unknown outcome |
+| I1 | One approved invoice creates at most one bill | One operation per supplier and invoice number, unique key in the ERP, look-up after an unknown outcome |
 | I2 | No bill exists without a valid grant for its exact arguments | Ed25519 signature checked in the MCP server, which holds only the public key |
 | I3 | No value reaches the rules without evidence on the page | Evidence check in code, after the model |
 | I4 | The model cannot post, approve or skip a rule | The model has no tools and its output is data |

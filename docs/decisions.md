@@ -21,6 +21,10 @@ where the first request is still travelling and lands after the look-up: the ERP
 copy and returns the first bill. **Rejected:** retry only (hides what happened from the clerk) and look-up only
 (loses the race above).
 
+The unique key is what makes this safe. [The fault runs](../faults/RESULTS.md) show it: against an ERP that ignores
+the reference, a late save still creates a second bill. Before connecting a real ERP, check how long it keeps the
+reference and what it does with a repeated one.
+
 ## 4. The model quotes, the code checks
 
 The model receives numbered pieces of text and answers with a value, the piece number and the exact quote. Code
@@ -37,3 +41,22 @@ purchase order. **Rejected:** a tool-calling loop for the posting path.
 
 Labels and scoring are in Python, the product is in TypeScript. A shared parser with a bug would make wrong
 answers look right.
+
+## 7. An invoice is a supplier and a number, not a file
+
+The same invoice can arrive twice as two different PDFs, and both can be approved before either is posted. The
+database allows one operation per supplier and invoice number. Approvals run one at a time, so two invoices cannot
+both use what is left on a purchase order. **Rejected:** relying on the duplicate rule alone. It asks the ERP, and the
+ERP does not know about a bill that is still waiting.
+
+## 8. Who approves cannot post, and who posts cannot approve
+
+The approval API has the signing key and a read-only token. The poster has a token that can post and no key. The MCP
+server has the ERP's API key, so it is the part to trust and to keep small. **Rejected:** one service with every
+secret. It is simpler, but then a bug in the part that reads strangers' PDFs can also pay them.
+
+## 9. One piece of text answers one question
+
+`evals/wrong-reader.ts` breaks a perfect reading on purpose. The first run showed that a wrong invoice number passed
+every check when it was some other code on the page. Now the same text cannot support two fields, and an amount or a
+date cannot be an identifier. That took the misses from 168 to 34. The rest is left to the person, who sees the marker.
