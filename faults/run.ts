@@ -330,6 +330,7 @@ ${new Date(started).toISOString().slice(0, 10)}, ${RUNS} runs per cell, ${result
 Real processes and real signals. Timeouts are shortened (ERP ${TIMES.ERP_TIMEOUT_MS} ms, lease ${TIMES.LEASE_MS} ms). Every run is in [\`results.json\`](results.json).
 
 "One bill" means exactly one bill in the ERP and the operation recorded as posted.
+The [naive poster](naive.ts) locks its row, has a timeout and retries on error. It sends no reference that the ERP can recognise.
 In the random kills, ${kills("naive")} kills hit unfinished work of the naive poster and ${kills("onebill")} hit onebill.
 
 ${head}

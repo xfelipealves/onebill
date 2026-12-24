@@ -13,8 +13,9 @@ answer. Now nobody knows if the bill exists. A plain retry pays the supplier twi
 
 ## Does it hold?
 
-Each fault ran 50 times with real processes and real signals, against onebill and against a poster that locks its row,
-has a timeout and retries on error.
+Each fault ran 50 times with real processes and real signals, against onebill and against the poster most people write
+first. [That one](faults/naive.ts) locks its row, has a timeout and retries on error, but sends no reference that the ERP
+can recognise.
 
 | Fault | Retrying poster: one bill | paid twice | onebill: one bill | paid twice |
 |---|---|---|---|---|

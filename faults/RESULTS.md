@@ -5,6 +5,7 @@
 Real processes and real signals. Timeouts are shortened (ERP 1000 ms, lease 1800 ms). Every run is in [`results.json`](results.json).
 
 "One bill" means exactly one bill in the ERP and the operation recorded as posted.
+The [naive poster](naive.ts) locks its row, has a timeout and retries on error. It sends no reference that the ERP can recognise.
 In the random kills, 150 kills hit unfinished work of the naive poster and 150 hit onebill.
 
 | Fault | Naive: one bill | Naive: paid twice | onebill: one bill | onebill: paid twice |
