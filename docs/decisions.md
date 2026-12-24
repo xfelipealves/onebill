@@ -73,3 +73,10 @@ then cover another one that nobody saw.
 No quote proves that a page is an invoice, so a credit note that the model calls an invoice would pass the evidence
 check. Code looks for the titles of other documents and sends those pages to a person. The list is in English. For
 another language only the model's answer is left, so the list has to grow with the languages.
+
+## 12. The screen shows where the problem is and what can be done
+
+The right-hand side is a copy of an office form, and its colour is the answer: white can go, yellow can go with a reason,
+pink cannot go. A line joins each value to its place on the page, and a stopped invoice opens with that line already on
+the place that stopped it. The attempts of the poster all point to one box, "In the ERP", with the number of bills in it.
+**Rejected:** a table with status badges. It shows what the system thinks, and the clerk still has to look for why.

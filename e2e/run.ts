@@ -52,8 +52,8 @@ try {
     await page.locator(`.mark[title="${field}"]`).hover();
     await page.locator(".fields button[data-active]", { hasText: field }).waitFor();
     await page.locator('.thread[data-shown="true"]').waitFor();
-    if (record && field === "Total") await page.screenshot({ path: `${media}ready.png` });
     await pause(page, 900);
+    if (record && field === "Total") await page.screenshot({ path: `${media}ready.png` });
   }
   await page.getByLabel("Your name").pressSequentially("Dana Reyes", { delay: record ? 60 : 0 });
   await page.getByLabel(/Kill the poster/).check();
