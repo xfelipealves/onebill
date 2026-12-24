@@ -1,3 +1,4 @@
+import type { BillArgs } from "./bill.ts";
 import { type DateOrder, readDate } from "./dates.ts";
 import { type CheckedField, type Extraction, type FieldName, normalizeId, REQUIRED } from "./invoice.ts";
 import { type Cents, formatCents, parseMoney } from "./money.ts";
@@ -59,18 +60,6 @@ export interface Reason {
   severity: (typeof SEVERITY)[ReasonCode];
   detail: string;
   fields: FieldName[];
-}
-
-/** The exact action a person approves. */
-export interface BillArgs {
-  supplier_id: string;
-  invoice_number: string;
-  invoice_date: string;
-  due_date: string;
-  po_number: string;
-  currency: string;
-  total_cents: Cents;
-  bank_account: string;
 }
 
 export interface Decision {
@@ -142,8 +131,8 @@ export function decide(extraction: Extraction | null, fields: readonly CheckedFi
 
   if (invoiceDate && invoiceDate > ctx.as_of) add("DATE_IN_FUTURE", `The invoice is dated ${invoiceDate}.`, "invoice_date");
 
+  const order = po ? ctx.purchase_orders.find((o) => normalizeId(o.number) === normalizeId(po)) : undefined;
   if (po) {
-    const order = ctx.purchase_orders.find((o) => normalizeId(o.number) === normalizeId(po));
     if (!order) add("PO_NOT_FOUND", `There is no purchase order ${po}.`, "po_number");
     else if (supplier && order.supplier_id !== supplier.id) add("PO_WRONG_SUPPLIER", `${order.number} belongs to another supplier.`, "po_number");
     else {
@@ -153,9 +142,9 @@ export function decide(extraction: Extraction | null, fields: readonly CheckedFi
     }
   }
 
-  if (!supplier || !invoiceNumber || !invoiceDate || !dueDate || !po || !currency || total === null) return finish(null);
+  if (!supplier || !order || !invoiceNumber || !invoiceDate || !dueDate || !currency || total === null || total <= 0) return finish(null);
   return finish({
     supplier_id: supplier.id, invoice_number: invoiceNumber, invoice_date: invoiceDate, due_date: dueDate,
-    po_number: po, currency, total_cents: total, bank_account: supplier.bank_account,
+    po_number: order.number, currency, total_cents: total, bank_account: supplier.bank_account,
   });
 }

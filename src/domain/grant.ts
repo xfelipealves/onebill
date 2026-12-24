@@ -1,5 +1,5 @@
 import { createHash, createPrivateKey, createPublicKey, generateKeyPairSync, type KeyObject, sign, verify } from "node:crypto";
-import type { BillArgs } from "./rules.ts";
+import type { BillArgs } from "./bill.ts";
 
 /** A person's approval of one exact action. */
 export interface Grant {

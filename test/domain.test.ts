@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
+import type { BillArgs } from "../src/domain/bill.ts";
 import { readDate } from "../src/domain/dates.ts";
 import { checkEvidence } from "../src/domain/evidence.ts";
 import { hashArgs, loadPrivateKey, loadPublicKey, newKeyPair, signGrant, verifyGrant } from "../src/domain/grant.ts";
 import type { Extraction, FieldName, Segment } from "../src/domain/invoice.ts";
 import { formatCents, parseMoney } from "../src/domain/money.ts";
-import { type BillArgs, decide, type RuleContext } from "../src/domain/rules.ts";
+import { decide, type RuleContext } from "../src/domain/rules.ts";
 
 describe("money", () => {
   it.each([
