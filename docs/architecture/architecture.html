@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Who can sign and who can post</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { padding: 32px; background: #e9ebf2; color: #171b2e; font-family: 'Mona Sans Variable', system-ui, sans-serif; }
+    h1 { max-width: 960px; margin: 0 auto 16px; font-size: 28px; font-weight: 750; font-stretch: 112%; letter-spacing: -0.02em; }
+    .diagram-container { max-width: 960px; margin: 0 auto; overflow-x: auto; }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <h1>Who can sign and who can post</h1>
+  <div class="diagram-container">
+    <svg viewBox="0 0 960 528" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-title architecture-desc" font-family="'Mona Sans Variable', system-ui, sans-serif">
+      <title id="architecture-title">Who can sign and who can post</title>
+      <desc id="architecture-desc">The approval API holds the signing key and cannot post. The poster holds the posting token and cannot sign. Both meet in Postgres and at the MCP server, which checks every approval before the ERP.</desc>
+      <defs>
+        <marker id="arrow" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0, 9 4, 0 8" fill="#535a75"/></marker>
+        <marker id="arrow-accent" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0, 11 5, 0 10" fill="#2438a6"/></marker>
+      </defs>
+      <rect width="100%" height="100%" fill="#e9ebf2"/>
+      <path d="M152,88 H264" fill="none" stroke="#535a75" stroke-width="1.4" marker-end="url(#arrow)"/>
+      <path d="M472,72 H792" fill="none" stroke="#535a75" stroke-width="1.4" marker-end="url(#arrow)"/>
+      <path d="M472,104 H604 Q612,104 612,112 V216" fill="none" stroke="#535a75" stroke-width="1.4" marker-end="url(#arrow)"/>
+      <path d="M368,136 V232" fill="none" stroke="#535a75" stroke-width="1.4" marker-end="url(#arrow)"/>
+      <path d="M368,392 V296" fill="none" stroke="#535a75" stroke-width="1.4" marker-end="url(#arrow)"/>
+      <path d="M472,440 H604 Q612,440 612,432 V312" fill="none" stroke="#535a75" stroke-width="1.4" marker-end="url(#arrow)"/>
+      <path d="M716,264 H792" fill="none" stroke="#535a75" stroke-width="1.4" marker-end="url(#arrow)"/>
+      <text x="208" y="78" font-size="13" font-weight="450" fill="#171b2e" text-anchor="middle">PDF, approval</text>
+      <text x="632" y="62" font-size="13" font-weight="450" fill="#171b2e" text-anchor="middle">text of the page</text>
+      <text x="626" y="158" font-size="13" font-weight="600" fill="#171b2e" text-anchor="start">find_bill</text>
+      <text x="626" y="176" font-size="13" font-weight="450" fill="#535a75" text-anchor="start">read only</text>
+      <text x="382" y="180" font-size="13" font-weight="450" fill="#171b2e" text-anchor="start">the approval,</text>
+      <text x="382" y="198" font-size="13" font-weight="450" fill="#171b2e" text-anchor="start">signed</text>
+      <text x="382" y="340" font-size="13" font-weight="450" fill="#171b2e" text-anchor="start">claim, then</text>
+      <text x="382" y="358" font-size="13" font-weight="450" fill="#171b2e" text-anchor="start">the result</text>
+      <text x="626" y="366" font-size="13" font-weight="600" fill="#171b2e" text-anchor="start">post_bill</text>
+      <text x="626" y="384" font-size="13" font-weight="450" fill="#535a75" text-anchor="start">with the signed approval</text>
+      <text x="754" y="254" font-size="13" font-weight="450" fill="#171b2e" text-anchor="middle">save, find</text>
+      <rect x="40" y="56" width="112" height="64" rx="2" fill="#e9ebf2" stroke="#71788f" stroke-dasharray="4 3"/>
+      <text x="56" y="83" font-size="16" font-weight="650" fill="#171b2e" text-anchor="start">Clerk</text>
+      <text x="56" y="103" font-size="12" font-weight="450" fill="#535a75" text-anchor="start">browser</text>
+      <rect x="264" y="40" width="208" height="96" rx="2" fill="#ffffff" stroke="#171b2e"/>
+      <text x="280" y="67" font-size="16" font-weight="650" fill="#171b2e" text-anchor="start">Approval API</text>
+      <text x="280" y="87" font-size="12" font-weight="450" fill="#535a75" text-anchor="start">can sign, cannot post</text>
+      <rect x="280" y="100" width="112" height="24" rx="2" fill="#2438a6" stroke="#2438a6"/>
+      <g fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="293" cy="112" r="3.6"/><path d="M296.6,112 h8 v3.4 M301,112 v2.6"/></g>
+      <text x="311" y="116.5" font-size="12" font-weight="600" fill="#ffffff" text-anchor="start">signing key</text>
+      <rect x="792" y="40" width="128" height="64" rx="2" fill="#e9ebf2" stroke="#71788f" stroke-dasharray="4 3"/>
+      <text x="808" y="67" font-size="16" font-weight="650" fill="#171b2e" text-anchor="start">Claude API</text>
+      <text x="808" y="87" font-size="12" font-weight="450" fill="#535a75" text-anchor="start">has no tools</text>
+      <rect x="264" y="232" width="208" height="64" rx="2" fill="#dde0eb" stroke="#71788f"/>
+      <text x="280" y="259" font-size="16" font-weight="650" fill="#171b2e" text-anchor="start">Postgres</text>
+      <text x="280" y="279" font-size="12" font-weight="450" fill="#535a75" text-anchor="start">invoices, approvals, events</text>
+      <rect x="508" y="216" width="208" height="96" rx="2" fill="#ffffff" stroke="#171b2e"/>
+      <text x="524" y="243" font-size="16" font-weight="650" fill="#171b2e" text-anchor="start">MCP server</text>
+      <text x="524" y="263" font-size="12" font-weight="450" fill="#535a75" text-anchor="start">checks every approval</text>
+      <rect x="524" y="276" width="176" height="24" rx="2" fill="#ffffff" stroke="#71788f"/>
+      <g fill="none" stroke="#171b2e" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="537" cy="288" r="3.6"/><path d="M540.6,288 h8 v3.4 M545,288 v2.6"/></g>
+      <text x="555" y="292.5" font-size="12" font-weight="600" fill="#171b2e" text-anchor="start">public key, ERP key</text>
+      <rect x="792" y="232" width="128" height="64" rx="2" fill="#e9ebf2" stroke="#71788f" stroke-dasharray="4 3"/>
+      <text x="808" y="259" font-size="16" font-weight="650" fill="#171b2e" text-anchor="start">ERP (mock)</text>
+      <text x="808" y="279" font-size="12" font-weight="450" fill="#535a75" text-anchor="start">one bill per ID</text>
+      <rect x="264" y="392" width="208" height="96" rx="2" fill="#ffffff" stroke="#171b2e"/>
+      <text x="280" y="419" font-size="16" font-weight="650" fill="#171b2e" text-anchor="start">Poster</text>
+      <text x="280" y="439" font-size="12" font-weight="450" fill="#535a75" text-anchor="start">can post, cannot sign</text>
+      <rect x="280" y="452" width="124" height="24" rx="2" fill="#2438a6" stroke="#2438a6"/>
+      <g fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="293" cy="464" r="3.6"/><path d="M296.6,464 h8 v3.4 M301,464 v2.6"/></g>
+      <text x="311" y="468.5" font-size="12" font-weight="600" fill="#ffffff" text-anchor="start">posting token</text>
+    </svg>
+  </div>
+</body>
+</html>

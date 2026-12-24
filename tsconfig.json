@@ -14,5 +14,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src", "evals", "faults", "test", "*.ts"]
+  "include": ["src", "evals", "faults", "test", "e2e", "docs", "*.ts"]
 }
