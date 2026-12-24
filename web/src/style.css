@@ -56,11 +56,11 @@ h1, h2, h3 { text-wrap: balance; }
 .notice { margin: 0 12px 12px; padding: 9px 12px; border-radius: 6px; background: var(--pink); color: var(--pink-ink); font-size: var(--text-s); font-weight: 600; }
 .queue nav { flex: 1; min-height: 0; overflow-y: auto; padding: 0 12px 16px; }
 .queue section + section { margin-top: 22px; }
-.queue h2 { padding: 0 8px 6px; font-size: var(--text-s); font-weight: 650; color: var(--soft); }
+.queue h2 { position: sticky; top: 0; z-index: 1; padding: 0 8px 6px; background: var(--tray); font-size: var(--text-s); font-weight: 650; color: var(--soft); }
 .queue h2 span { margin-left: 4px; font-weight: 400; }
 .queue li a { display: grid; grid-template-columns: 18px minmax(0, 1fr); column-gap: 10px; row-gap: 1px; padding: 8px; border-radius: 6px; text-decoration: none; }
 .queue li a:hover { background: #dde0eb; }
-.queue li a { scroll-margin: 12px; }
+.queue li a { scroll-margin: 32px 0 12px; }
 .queue li a[aria-current] { background: var(--white); box-shadow: 0 1px 2px #171b2e33; }
 .queue .state { grid-row: 1 / 3; margin-top: 2px; }
 .line { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
@@ -174,7 +174,7 @@ li[data-ended="silent"] .outcome, li[data-ended="unclear"] .outcome, li[data-end
 .stub input:not([type]), .stub textarea { width: 100%; padding: 9px 11px; font-weight: 400; background: #fff; border: 1px solid #71788f; border-radius: 6px; resize: vertical; }
 .stub :is(input:not([type]), textarea):hover { border-color: var(--ink); }
 .stub :is(input:not([type]), textarea):focus { border-color: var(--carbon); outline: 2px solid var(--carbon); outline-offset: -1px; }
-.stub .switch { grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 9px 11px; font-size: var(--text-s); font-weight: 500; line-height: 1.3; border: 1px dashed #71788f; border-radius: 6px; cursor: pointer; }
+.stub .switch { text-wrap: balance; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 9px 11px; font-size: var(--text-s); font-weight: 500; line-height: 1.3; border: 1px dashed #71788f; border-radius: 6px; cursor: pointer; }
 .switch input { width: 18px; height: 18px; }
 .switch svg { width: 18px; height: 18px; color: var(--soft); }
 .switch:has(:checked) { border-color: var(--pink-ink); }
@@ -205,6 +205,7 @@ li[data-ended="silent"] .outcome, li[data-ended="unclear"] .outcome, li[data-end
   .desk[data-view="list"] { display: block; height: auto; }
   .desk[data-view="list"] :is(.sheet, .copy), .desk[data-view="invoice"] .queue, .desk[data-view="list"] .thread { display: none; }
   .desk[data-view="list"] .queue { max-width: 720px; min-height: 100dvh; margin: 0 auto; }
+  .queue nav { overflow: visible; }
   .queue li a { padding-block: 11px; }
   .desk[data-view="list"] .queue li a[aria-current] { background: none; box-shadow: none; }
   .sheet-head { flex-wrap: wrap; row-gap: 4px; }
