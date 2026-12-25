@@ -1,6 +1,7 @@
-import { afterAll, beforeAll, expect, it } from "vitest";
+import { afterAll, beforeAll, expect, it, vi } from "vitest";
 import { openDesk } from "../src/agent/desk.ts";
 import { buildApi, type InvoiceDetail } from "../src/api/server.ts";
+import type { Erp } from "../src/mcp/client.ts";
 import { labels, master, pdfOf, perfectExtractor } from "./perfect-reader.ts";
 import { type Stack, startStack } from "./stack.ts";
 
@@ -45,4 +46,30 @@ it("refuses files that are not PDFs and pages that are not its own", async () =>
   expect((await app.inject({ url: "/api/invoices", headers: { origin: "https://evil.example" } })).statusCode).toBe(403);
   expect((await app.inject({ url: "/api/invoices", headers: { host: "evil.example" } })).statusCode).toBe(403);
   expect((await app.inject("/api/invoices")).statusCode).toBe(200);
+});
+
+/** Reads one invoice with an ERP that fails the first few times. */
+async function readWith(id: string, failures: number) {
+  let calls = 0;
+  const erp: Pick<Erp, "findBills"> = { findBills: async (query) => (calls++ < failures ? Promise.reject(new Error("The ERP tools did not answer in time.")) : s.reader.findBills(query)) };
+  const other = labels.find((l) => l.id === id)!;
+  const desk = openDesk({ sql: s.sql, erp, extract: perfectExtractor(other), master, privateKey: s.privateKey, grantTtlMs: 60_000, maxTries: 3, lookAgainMs: [1, 1] });
+  const { id: invoiceId } = await desk.receive(other.file, pdfOf(other));
+  await desk.read(invoiceId);
+  return { desk, invoiceId };
+}
+
+it("looks again when the ERP is slow for a moment", async () => {
+  const { invoiceId } = await readWith("d02", 2);
+  expect(await detail(invoiceId)).toMatchObject({ status: "read", decision: { decision: "ready" } });
+});
+
+it("says in plain words that it could not read, and can try again", async () => {
+  const quiet = vi.spyOn(console, "error").mockImplementation(() => {});
+  const { desk, invoiceId } = await readWith("d03", 3);
+  expect(quiet).toHaveBeenCalledOnce();
+  quiet.mockRestore();
+  expect(await detail(invoiceId)).toMatchObject({ status: "failed", decision: null, error: "The ERP tools did not answer in time." });
+  await desk.read(invoiceId);
+  expect(await detail(invoiceId)).toMatchObject({ status: "read", error: null });
 });

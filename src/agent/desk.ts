@@ -1,4 +1,5 @@
 import { createHash, type KeyObject } from "node:crypto";
+import { setTimeout as sleep } from "node:timers/promises";
 import postgres from "postgres";
 import type { Sql } from "../db.ts";
 import type { BillArgs } from "../domain/bill.ts";
@@ -21,6 +22,8 @@ export interface DeskOptions {
   privateKey: KeyObject;
   grantTtlMs: number;
   maxTries: number;
+  /** How long to wait before each new look into the ERP, when it did not answer while an invoice was read. */
+  lookAgainMs?: number[];
 }
 
 export interface StoredDecision extends Decision {
@@ -34,7 +37,7 @@ const no = (status: 404 | 409 | 422, error: string) => ({ ok: false, status, err
 const APPROVALS_LOCK = 7_001;
 
 /** Everything a person does with an invoice: hand it in, approve it, reject it. It never posts. */
-export function openDesk({ sql, erp, extract, master, privateKey, grantTtlMs, maxTries }: DeskOptions) {
+export function openDesk({ sql, erp, extract, master, privateKey, grantTtlMs, maxTries, lookAgainMs = [500, 2000] }: DeskOptions) {
   const log = (tx: Pick<Sql, "unsafe">, invoiceId: string, kind: string, actor: string, detail = "") =>
     tx.unsafe("insert into events (invoice_id, kind, actor, detail) values ($1, $2, $3, $4)", [invoiceId, kind, actor, detail]);
 
@@ -65,6 +68,18 @@ export function openDesk({ sql, erp, extract, master, privateKey, grantTtlMs, ma
     return { ...decision, seen: createHash("sha256").update(JSON.stringify([decision.bill && hashArgs(decision.bill), decision.reasons])).digest("hex") };
   }
 
+  /** An ERP that is slow for a moment should not cost a person a click. Looking twice changes nothing in it. */
+  async function assessPatiently(...args: Parameters<typeof assess>): Promise<StoredDecision> {
+    for (const wait of lookAgainMs) {
+      try {
+        return await assess(...args);
+      } catch {
+        await sleep(wait);
+      }
+    }
+    return assess(...args);
+  }
+
   /** Reads one invoice. A reading that was already paid for is not repeated. */
   async function read(invoiceId: string): Promise<void> {
     const [invoice] = await sql<{ pdf: Buffer; segments: Segment[] | null; extraction: Extraction | null; reader: ReaderInfo | null }[]>`
@@ -78,12 +93,13 @@ export function openDesk({ sql, erp, extract, master, privateKey, grantTtlMs, ma
         else reader = { source: "none", model: null, prompt_version: null, cost_usd: null, duration_ms: null };
         await sql`update invoices set segments = ${sql.json(segments as never)}, extraction = ${extraction && sql.json(extraction as never)}, reader = ${sql.json(reader as never)} where id = ${invoiceId}`;
       }
-      const decision = await assess(sql, invoiceId, extraction, segments);
+      const decision = await assessPatiently(sql, invoiceId, extraction, segments);
       await sql.begin(async (tx) => {
         await tx`update invoices set status = 'read', error = null, decision = ${tx.json(decision as never)} where id = ${invoiceId}`;
         await log(tx, invoiceId, "read", reader.model ?? "no model", decision.reasons.map((r) => r.code).join(", ") || "No problems found.");
       });
     } catch (error) {
+      console.error(`invoice ${invoiceId} was not read:`, error);
       const detail = error instanceof Error ? error.message : String(error);
       await sql.begin(async (tx) => {
         await tx`update invoices set status = 'failed', error = ${detail} where id = ${invoiceId}`;
