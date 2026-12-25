@@ -19,6 +19,9 @@ export interface McpOptions {
 
 const sha256 = (text: string): string => createHash("sha256").update(text).digest("hex");
 
+/** Why a call to the ERP has no result, in words for the person who reads the log on the screen. */
+const trouble = (error: unknown): string => (error instanceof Error && error.name === "TimeoutError" ? "the ERP did not answer in time" : "the ERP gave no usable answer");
+
 /** The only way to the ERP. It refuses to post a bill without a person's grant for that exact bill. */
 export function buildMcp(options: McpOptions) {
   const erp = (path: string, init: RequestInit = {}) =>
@@ -41,7 +44,7 @@ export function buildMcp(options: McpOptions) {
       return { outcome: "unknown", bill_id: null, reason: `the ERP answered ${response.status}` };
     } catch (error) {
       // The request may have been saved before the connection failed, so this is not a failure to post.
-      return { outcome: "unknown", bill_id: null, reason: `no answer from the ERP (${error instanceof Error ? error.name : "error"})` };
+      return { outcome: "unknown", bill_id: null, reason: trouble(error) };
     }
   }
 
@@ -64,8 +67,10 @@ export function buildMcp(options: McpOptions) {
         if (supplier_id) query.set("supplier_id", supplier_id);
         if (invoice_number) query.set("invoice_number", invoice_number);
         if (total_cents !== undefined) query.set("total_cents", String(total_cents));
-        const response = await erp(`/bills?${query}`);
-        if (!response.ok) throw new Error(`The ERP answered ${response.status}.`);
+        const response = await erp(`/bills?${query}`).catch((error: unknown) => {
+          throw new Error(trouble(error), { cause: error });
+        });
+        if (!response.ok) throw new Error(`the ERP answered ${response.status}`);
         const found = FindBillResult.parse(await response.json());
         return { structuredContent: found, content: [{ type: "text", text: JSON.stringify(found) }] };
       },

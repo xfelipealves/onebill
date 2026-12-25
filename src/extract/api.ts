@@ -17,6 +17,9 @@ export function apiExtractor(model: string, client = new Anthropic({ timeout: 12
       messages: [{ role: "user", content: userMessage(segments) }],
       output_config: { effort: EFFORT, format: zodOutputFormat(Extraction) },
       ...fallback,
+    }).catch((error: unknown) => {
+      // The message of the SDK is the raw answer of the API. The log has it, the screen does not need it.
+      throw error instanceof Anthropic.APIError ? new Error(error.status ? `The Claude API answered ${error.status}.` : "The Claude API did not answer.", { cause: error }) : error;
     });
     if (response.stop_reason !== "end_turn" || !response.parsed_output) throw new Error(`The model gave no usable answer (${response.stop_reason}).`);
     return {

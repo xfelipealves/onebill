@@ -92,6 +92,9 @@ export const REASON_TITLE: Record<string, string> = {
   TITLE_OF_ANOTHER_DOCUMENT: "Looks like another document",
 };
 
+/** A message of the system as a sentence, however it was written. */
+export const asSentence = (text: string): string => text.trim().replace(/^./, (first) => first.toUpperCase()).replace(/([^.!?])$/, "$1.");
+
 /** `1844.38` as `1,844.38`. The text of the page is shown when it is not a plain amount. */
 export const grouped = (amount: string): string => (/^\d+\.\d{2}$/.test(amount) ? amount.replace(/\B(?=(\d{3})+\.)/g, ",") : amount);
 export const money = (cents: number, currency: string): string => new Intl.NumberFormat("en-US", { style: "currency", currency, currencyDisplay: "code" }).format(cents / 100).replace(/\u00a0/g, " ");
