@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
 import { attemptsOf, outcomeOf } from "../web/src/story.ts";
+import { asSentence } from "../web/src/words.ts";
 
 const story = (...kinds: string[]) => attemptsOf(["received", "read", "approved", ...kinds].map((kind) => ({ kind })));
 
@@ -28,4 +29,10 @@ test("an attempt whose look-up fails did not send anything", () => {
 
 test("approving again after a stop continues the count", () => {
   expect(story("attempt", "parked", "approved", "attempt").map((a) => [a.number, a.ended])).toEqual([[1, "stopped"], [2, "running"]]);
+});
+
+test("a message of the system reads as one sentence", () => {
+  expect(asSentence("the ERP answered 503")).toBe("The ERP answered 503.");
+  expect(asSentence("The bill may exist.")).toBe("The bill may exist.");
+  expect(asSentence("")).toBe("");
 });

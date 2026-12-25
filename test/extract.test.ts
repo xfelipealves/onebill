@@ -40,6 +40,11 @@ it.each([
   await expect(apiExtractor("claude-opus-5-6", sdk(reply).client)(segments)).rejects.toThrow();
 });
 
+it("does not put the raw answer of the API on the screen", async () => {
+  const client = new Anthropic({ apiKey: "test", maxRetries: 0, fetch: async () => Response.json({ type: "error", error: { type: "authentication_error", message: "invalid x-api-key" } }, { status: 401 }) });
+  await expect(apiExtractor("claude-opus-5-6", client)(segments)).rejects.toThrow(/^The Claude API answered 401\.$/);
+});
+
 it("replays an answer only for the same page, prompt and model", async () => {
   const replay = replayExtractor("claude-opus-5-6", new URL("../evals/recordings/claude-opus-5-6/", import.meta.url));
   const page = await readSegments(pdfOf(labels[0]!));

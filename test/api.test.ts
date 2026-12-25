@@ -1,7 +1,10 @@
+import type { AddressInfo } from "node:net";
 import { afterAll, beforeAll, expect, it, vi } from "vitest";
 import { openDesk } from "../src/agent/desk.ts";
 import { buildApi, type InvoiceDetail } from "../src/api/server.ts";
-import type { Erp } from "../src/mcp/client.ts";
+import { loadPublicKey, newKeyPair } from "../src/domain/grant.ts";
+import { type Erp, erpClient } from "../src/mcp/client.ts";
+import { buildMcp } from "../src/mcp/server.ts";
 import { labels, master, pdfOf, perfectExtractor } from "./perfect-reader.ts";
 import { type Stack, startStack } from "./stack.ts";
 
@@ -72,4 +75,15 @@ it("says in plain words that it could not read, and can try again", async () => 
   expect(await detail(invoiceId)).toMatchObject({ status: "failed", decision: null, error: "The ERP tools did not answer in time." });
   await desk.read(invoiceId);
   expect(await detail(invoiceId)).toMatchObject({ status: "read", error: null });
+});
+
+it("never shows the raw error of a tool", async () => {
+  const mcp = buildMcp({ erpUrl: "http://127.0.0.1:1", erpApiKey: "x", erpTimeoutMs: 200, publicKey: loadPublicKey(newKeyPair().publicKey), tokens: [{ token: "read", clientId: "test", scopes: ["ap:read"] }] });
+  await new Promise<void>((resolve) => mcp.listen(0, "127.0.0.1", resolve));
+  const url = `http://127.0.0.1:${(mcp.address() as AddressInfo).port}/`;
+  const look = (token: string) => erpClient(url, token, 2000).findBills({ operation_id: "op" });
+  await expect(look("read")).rejects.toThrow(/^the ERP gave no usable answer$/);
+  await expect(look("stranger")).rejects.toThrow(/^The ERP tools gave no usable answer\.$/);
+  mcp.closeAllConnections();
+  mcp.close();
 });

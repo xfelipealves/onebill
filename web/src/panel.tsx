@@ -4,7 +4,7 @@ import { type InvoiceDetail, send } from "./api.ts";
 import type { Pointer } from "./app.tsx";
 import { Passage } from "./passage.tsx";
 import { StateIcon } from "./state-icon.tsx";
-import { FIELD_GROUPS, FIELD_LABEL, grouped, money, placeOf, REASON_TITLE, statusOf, type Tone } from "./words.ts";
+import { asSentence, FIELD_GROUPS, FIELD_LABEL, grouped, money, placeOf, REASON_TITLE, statusOf, type Tone } from "./words.ts";
 
 interface Props {
   invoice: InvoiceDetail;
@@ -53,12 +53,12 @@ function Verdict({ invoice, tone }: { invoice: InvoiceDetail; tone: Tone }) {
     if (rejected_by && operation) return ["Closed", `By ${rejected_by}. onebill will not send it again.`];
     if (rejected_by) return ["Rejected", `By ${rejected_by}. Nothing was posted.`];
     if (operation?.state === "posted") return [`Posted as bill ${operation.bill_id}`, `Approved by ${operation.approver}.`];
-    if (operation?.state === "parked") return ["Stopped, needs you", operation.last_error ?? ""];
-    if (operation?.state === "refused") return ["The ERP refused this bill", operation.last_error ?? ""];
-    if (operation?.state === "unknown") return ["Did it post? Checking", operation.last_error ?? ""];
+    if (operation?.state === "parked") return ["Stopped, needs you", asSentence(operation.last_error ?? "")];
+    if (operation?.state === "refused") return ["The ERP refused this bill", asSentence(operation.last_error ?? "")];
+    if (operation?.state === "unknown") return ["Did it post? Checking", asSentence(operation.last_error ?? "")];
     if (operation) return ["Posting", `Approved by ${operation.approver}.`];
     if (status === "reading") return ["Reading", "This takes a few seconds."];
-    if (status === "failed") return ["Not read", error ?? ""];
+    if (status === "failed") return ["Not read", asSentence(error ?? "")];
     if (decision?.decision === "ready") return ["Ready to approve", "Every rule passed."];
     if (decision?.decision === "review") return ["Needs a person", decision.bill ? "You can approve it if you say why it is fine." : "It cannot be posted as it is."];
     return ["Do not pay", "The rules refuse this document."];
@@ -139,7 +139,9 @@ function sentence({ kind, actor, detail }: InvoiceDetail["events"][number]): str
     case "rejected":
       return `Rejected by ${actor}. ${detail}`;
     case "unknown":
-      return `No clear answer: ${detail}.`;
+      return `No clear answer. ${asSentence(detail)}`;
+    case "read_failed":
+      return `Could not read it. ${asSentence(detail)}`;
     default:
       return detail;
   }
